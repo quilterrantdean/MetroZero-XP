@@ -76,9 +76,26 @@ else()
     target_compile_options(metrozero_update_core PRIVATE -Wall -Wextra)
 endif()
 
-# Display post-processing (scaling layout, GBA colors, frame blending, overlays). No SDL.
-add_library(metrozero_display STATIC src/options/display.cpp)
+# Pixel-art upscaling filters: xBRZ (GPL-3.0) and HQx (LGPL-2.1+). See third_party/README.md.
+add_library(scalers STATIC
+    third_party/xbrz/xbrz.cpp
+    third_party/hqx/hq2x.c
+    third_party/hqx/hq3x.c
+    third_party/hqx/hq4x.c)
+target_include_directories(scalers SYSTEM PUBLIC third_party/xbrz third_party/hqx)
+set_target_properties(scalers PROPERTIES C_STANDARD 99)
+if(MSVC)
+    target_compile_options(scalers PRIVATE /W0)
+else()
+    target_compile_options(scalers PRIVATE -w)
+endif()
+
+# Display post-processing (scaling layout, GBA colors, frame blending, overlays, upscaling
+# filters). No SDL.
+find_package(Threads REQUIRED)
+add_library(metrozero_display STATIC src/options/display.cpp src/options/upscale.cpp)
 target_include_directories(metrozero_display PUBLIC src)
+target_link_libraries(metrozero_display PRIVATE scalers Threads::Threads)
 if(MSVC)
     target_compile_options(metrozero_display PRIVATE /W4)
 else()
@@ -216,7 +233,7 @@ if(TARGET SDL3::SDL3)
         COMMENT "Embedding the MetroZero app icon")
     list(APPEND metrozero_font_cpp "${out}")
     # License texts compiled in (shown in F1 > About and by --licenses).
-    foreach(pair "license;LICENSE" "notices;THIRD_PARTY_NOTICES.md" "dmsans_ofl;assets/fonts/DMSans-OFL.txt")
+    foreach(pair "license;LICENSE" "notices;THIRD_PARTY_NOTICES.md" "dmsans_ofl;assets/fonts/DMSans-OFL.txt" "gpl3;third_party/xbrz/License.txt")
         list(GET pair 0 name)
         list(GET pair 1 file)
         set(out "${CMAKE_CURRENT_BINARY_DIR}/text_${name}.cpp")
@@ -319,6 +336,7 @@ if(TARGET SDL3::SDL3)
         install(FILES "${metrozero_png}" DESTINATION share/icons/hicolor/256x256/apps)
         install(FILES LICENSE THIRD_PARTY_NOTICES.md packaging/README-Linux.txt DESTINATION share/doc/metrozero)
         install(FILES assets/fonts/DMSans-OFL.txt assets/fonts/Lucide-LICENSE.txt DESTINATION share/doc/metrozero)
+        install(FILES third_party/xbrz/License.txt DESTINATION share/doc/metrozero RENAME GPL-3.0.txt)
     endif()
 else()
     message(WARNING "SDL3 not found and METROZERO_FETCH_SDL is OFF: only building metrozero_core")
