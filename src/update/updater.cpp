@@ -11,6 +11,8 @@
 #include <vector>
 
 #include "update/http.h"
+#include "update/fork_policy.h"
+#include "update/fork_install.h"
 #include "update/sha256.h"
 #include "update/update_core.h"
 
@@ -31,7 +33,7 @@ namespace fs = std::filesystem;
 
 namespace {
 
-constexpr const char* kRepo = "sweatyeggs69/MetroZero";
+constexpr const char* kRepo = kForkRepo;
 constexpr const char* kBundleId = "tech.mcclain.metrozero";
 
 std::string env(const char* name) {
@@ -68,14 +70,6 @@ bool is_local_test_feed(const std::string& url) {
 #endif
 }
 
-bool folder_writable(const fs::path& dir) {
-    std::error_code ec;
-    fs::path probe = dir / (".metrozero-write-test-" + std::to_string(SDL_GetTicksNS()));
-    if (!fs::create_directory(probe, ec) || ec) return false;
-    fs::remove(probe, ec);
-    return true;
-}
-
 // Where this copy of MetroZero lives and where the new version is staged before the swap.
 struct Plan {
     bool ok = false;
@@ -87,63 +81,27 @@ struct Plan {
 
 Plan make_plan() {
     Plan p;
-    Platform platform = current_platform();
-#if defined(__APPLE__)
-    fs::path exe = running_executable();
-    fs::path bundle = exe.parent_path().parent_path().parent_path();  // MetroZero.app/Contents/MacOS/MetroZero
-    if (exe.empty() || bundle.extension() != ".app" || exe.parent_path().filename() != "MacOS") {
-        p.reason = "This copy of MetroZero isn't an app bundle, so it can't update itself.";
+#if defined(_WIN32)
+    p.target = running_executable();
+    if (p.target.empty()) {
+        p.reason = "Couldn't find the running executable.";
         return p;
     }
-    std::string b = bundle.string();
-    if (b.find("/AppTranslocation/") != std::string::npos) {
-        p.reason = "macOS is running MetroZero from a temporary location. Move MetroZero to your Applications "
-                   "folder, open it from there, and it can update itself.";
-        return p;
-    }
-    p.target = bundle;
-    p.dir = bundle.parent_path();
-    p.stage = p.dir / ".MetroZero-update.app";
-    if (!folder_writable(p.dir)) {
-        p.reason = b.rfind("/Volumes/", 0) == 0
-                       ? "MetroZero is running from the disk image. Drag it to Applications to get automatic updates."
-                       : "MetroZero can't write to " + p.dir.string() + ", so it can't update itself there.";
-        return p;
-    }
-#elif defined(_WIN32)
-    fs::path exe = running_executable();
-    if (exe.empty()) {
-        p.reason = "Couldn't find the MetroZero program on disk.";
-        return p;
-    }
-    p.target = exe;
-    p.dir = exe.parent_path();
-    p.stage = exe;
-    p.stage += ".new";  // the new MetroZero.exe is downloaded next to the running one (same disk)
-    if (!folder_writable(p.dir)) {
-        p.reason = "MetroZero can't write to its folder (" + u8(p.dir) + "), so it can't update itself there.";
-        return p;
-    }
-#else
-    if (platform != Platform::LinuxX64) {
-        p.reason = "There are no MetroZero downloads for this kind of computer yet.";
-        return p;
-    }
-    std::string appimage = env("APPIMAGE");
-    if (appimage.empty()) {
-        p.reason = "Only the AppImage version of MetroZero updates itself. Update this copy the way you installed it.";
-        return p;
-    }
-    p.target = fs::path(appimage);
     p.dir = p.target.parent_path();
-    p.stage = p.dir / ".MetroZero-update.AppImage";
-    if (!folder_writable(p.dir)) {
-        p.reason = "MetroZero can't write to " + p.dir.string() + ", so it can't update itself there.";
+    p.stage = p.target;
+    p.stage += ".new";
+    // Stage and rename on the same filesystem. A read-only folder still gets notifications.
+    const fs::path probe = p.dir / (".metrozero-write-test-" + std::to_string(SDL_GetTicksNS()));
+    std::error_code ec;
+    if (!fs::create_directory(probe, ec) || ec) {
+        p.reason = "MetroZero can't write to its folder, so it can't install updates there.";
         return p;
     }
-#endif
-    (void)platform;
+    fs::remove(probe, ec);
     p.ok = true;
+#else
+    p.reason = "This fork publishes Windows XP x86 builds only.";
+#endif
     return p;
 }
 
@@ -190,7 +148,7 @@ struct Updater::Shared {
     std::string feed;
     bool trusted_feed = true;  // the real GitHub feed: downloads must come from this repo's releases
     // From the last check:
-    std::string asset_url, sums_url, asset_digest;
+    std::string asset_url, sums_url, asset_digest, ca_url;
     // Prepared by download():
 
     template <class F> void update(F&& f) {
@@ -216,16 +174,16 @@ struct Updater::Shared {
 
 std::string Updater::feed_url() {
     std::string over = env("METROZERO_UPDATE_URL");
-    if (!over.empty() && (over.rfind("https://", 0) == 0 || is_local_test_feed(over))) return over;
-    return std::string("https://api.github.com/repos/") + kRepo + "/releases/latest";
+    if (over == kForkFeed || is_local_test_feed(over)) return over;
+    return kForkFeed;
 }
 
-std::string Updater::releases_page() { return std::string("https://github.com/") + kRepo + "/releases/latest"; }
+std::string Updater::releases_page() { return kForkReleasesPage; }
 
 Updater::Updater(std::string current_version) : s_(std::make_shared<Shared>()) {
     s_->status.current = std::move(current_version);
     s_->feed = feed_url();
-    s_->trusted_feed = s_->feed.rfind("https://api.github.com/repos/", 0) == 0;
+    s_->trusted_feed = !is_local_test_feed(s_->feed);
     s_->plan = make_plan();
     s_->status.can_install = s_->plan.ok;
     s_->status.install_note = s_->plan.reason;
@@ -296,31 +254,34 @@ void Updater::check(bool manual) {
             s->fail(err);
             return;
         }
-        auto latest = parse_version(rel->tag);
-        auto current = parse_version(s->status.current);
+        auto latest = parse_fork_version(rel->tag);
+        auto current = parse_fork_version(s->status.current);
         if (!latest || !current) {
             s->fail("Couldn't understand the version number \"" + rel->tag + "\".");
             return;
         }
         bool newer = !rel->draft && !rel->prerelease && compare_versions(*latest, *current) > 0;
-        const Asset* asset = pick_asset(*rel, current_platform());
+        const Asset* asset = pick_fork_asset(*rel, current_platform());
         const Asset* sums = rel->find("SHA256SUMS.txt");
+        const Asset* ca = rel->find("cacert.pem");
         std::string bad_url;
         if (s->trusted_feed) {
             std::string prefix = std::string("https://github.com/") + kRepo + "/releases/download/";
             if (asset && asset->url.rfind(prefix, 0) != 0) bad_url = asset->url;
             if (sums && sums->url.rfind(prefix, 0) != 0) bad_url = sums->url;
+            if (ca && ca->url.rfind(prefix, 0) != 0) bad_url = ca->url;
         }
         {
             std::lock_guard<std::mutex> lock(s->mutex);
             s->asset_url = asset ? asset->url : std::string();
             s->asset_digest = asset ? asset->sha256 : std::string();
             s->sums_url = sums ? sums->url : std::string();
+            s->ca_url = ca ? ca->url : std::string();
         }
         s->update([&](Status& st) {
             st.latest = to_string(*latest);
             st.notes = rel->notes;
-            st.page_url = rel->page_url.empty() ? Updater::releases_page() : rel->page_url;
+            st.page_url = Updater::releases_page();  // Always open this fork, not a feed-provided URL.
             st.asset = asset ? asset->name : std::string();
             st.size = asset ? asset->size : 0;
             st.progress = -1;
@@ -328,6 +289,7 @@ void Updater::check(bool manual) {
             st.state = newer ? State::Available : State::UpToDate;
             if (newer && !asset) st.message = "This release has no download for your computer.";
             else if (newer && !sums) st.message = "This release has no checksum file, so it can't be installed automatically.";
+            else if (newer && !ca) st.message = "This release has no certificate bundle, so it cannot be installed automatically.";
             else if (newer && !bad_url.empty()) st.message = "This release's download is hosted somewhere unexpected, so it won't be installed automatically.";
         });
     });
@@ -337,11 +299,16 @@ void Updater::download() {
     {
         std::lock_guard<std::mutex> lock(s_->mutex);
         if (s_->status.state != State::Available && s_->status.state != State::Failed) return;
-        if (s_->status.asset.empty() || s_->asset_url.empty() || s_->sums_url.empty() || !s_->plan.ok) return;
-        if (s_->status.state == State::Available && !s_->status.message.empty()) return;  // can't install this one
+        if (s_->status.asset.empty() || s_->asset_url.empty() || s_->sums_url.empty() || s_->ca_url.empty() || !s_->plan.ok) return;
+        if (s_->trusted_feed) {
+            const std::string prefix = std::string("https://github.com/") + kRepo + "/releases/download/";
+            if (s_->asset_url.rfind(prefix, 0) != 0 || s_->sums_url.rfind(prefix, 0) != 0 ||
+                s_->ca_url.rfind(prefix, 0) != 0) return;
+        }
+        if (s_->status.state == State::Available && !s_->status.message.empty()) return;
     }
     start([](const std::shared_ptr<Shared>& s) {
-        std::string asset_name, asset_url, sums_url, digest;
+        std::string asset_name, asset_url, sums_url, digest, ca_url;
         std::uint64_t size;
         Plan plan;
         {
@@ -349,6 +316,7 @@ void Updater::download() {
             asset_name = s->status.asset;
             asset_url = s->asset_url;
             sums_url = s->sums_url;
+            ca_url = s->ca_url;
             digest = s->asset_digest;
             size = s->status.size;
             plan = s->plan;
@@ -364,8 +332,9 @@ void Updater::download() {
             return;
         }
         std::string expected = checksum_for(sums, asset_name);
-        if (expected.empty()) {
-            s->fail("The release's checksum file doesn't list " + asset_name + ", so it won't be installed.");
+        const std::string expected_ca = checksum_for(sums, "cacert.pem");
+        if (expected.empty() || expected_ca.empty()) {
+            s->fail("The release must list checksums for both the XP executable and cacert.pem.");
             return;
         }
 
@@ -436,17 +405,24 @@ void Updater::download() {
             return;
         }
 #elif defined(_WIN32)
-        // A single self-contained MetroZero.exe: check it is a Windows executable (MZ / PE header).
-        {
-            char head[2] = {};
-            std::ifstream f(file, std::ios::binary);
-            f.read(head, sizeof head);
-            if (!f || head[0] != 'M' || head[1] != 'Z') {
-                f.close();
-                fs::remove(file, ec);
-                s->fail("The download isn't a Windows program.");
-                return;
-            }
+        if (!validate_xp_executable(file, &err)) {
+            fs::remove(file, ec);
+            s->fail(err);
+            return;
+        }
+        fs::path ca_stage = plan.dir / "cacert.pem.new";
+        // HTTPS still uses the current CA bundle until installation succeeds.
+        if (!http_download(ca_url, ca_stage, s->http(), &err)) {
+            fs::remove(file, ec);
+            fs::remove(ca_stage, ec);
+            s->fail("Couldn't download the certificate bundle: " + err);
+            return;
+        }
+        if (sha256_file_hex(ca_stage) != expected_ca || fs::file_size(ca_stage, ec) == 0 || ec) {
+            fs::remove(file, ec);
+            fs::remove(ca_stage, ec);
+            s->fail("The certificate bundle did not match its SHA-256 checksum. Nothing was installed.");
+            return;
         }
         fs::remove_all(work, ec);
 #else
@@ -502,19 +478,7 @@ bool Updater::install(std::string* error) {
         return fail("Couldn't put the new version in place: " + ec.message());
     }
 #elif defined(_WIN32)
-    // Windows lets a running program be renamed: MetroZero.exe becomes MetroZero.exe.old (deleted on the
-    // next start) and the verified MetroZero.exe.new takes its place.
-    fs::path old = plan.target;
-    old += ".old";
-    fs::remove(old, ec);
-    fs::rename(plan.target, old, ec);
-    if (ec) return fail("Couldn't move the current version aside: " + ec.message());
-    fs::rename(plan.stage, plan.target, ec);
-    if (ec) {
-        std::error_code e;
-        fs::rename(old, plan.target, e);
-        return fail("Couldn't put the new version in place: " + ec.message());
-    }
+    if (!install_xp_update(plan.target, error)) return false;
 #else
     fs::rename(plan.stage, plan.target, ec);
     if (ec) return fail("Couldn't replace the AppImage: " + ec.message());
@@ -568,6 +532,8 @@ void Updater::cleanup_leftovers() {
     leftover = exe;
     leftover += ".old";
     fs::remove(leftover, ec);
+    fs::remove(dir / "cacert.pem.new", ec);
+    fs::remove(dir / "cacert.pem.old", ec);
     fs::path manifest = dir / ".metrozero-update-old.txt";
     std::ifstream f(manifest);
     if (!f) return;

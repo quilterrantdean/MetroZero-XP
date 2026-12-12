@@ -8,13 +8,11 @@
 //   install()   swaps the staged version in (main thread); the app then quits and relaunch()
 //               starts the new version after saves are flushed
 //
-// Only the app itself is replaced: MetroZero.app (macOS), the single MetroZero.exe (Windows), or the
-// AppImage file (Linux). Settings, saves, save states, the ROM and the BIOS
-// live elsewhere and are never touched. A copy that can't replace itself (read-only folder,
-// running from the disk image, not an AppImage) still gets notified and is pointed at the
-// release page.
+// This fork installs the XP x86 executable and cacert.pem from its own releases as a pair.
+// Settings, saves, save states, ROM and BIOS files are never touched (including portable mode).
+// Read-only folders and non-Windows platforms get notifications and the fork release page.
 //
-// Testing: METROZERO_UPDATE_URL overrides the release feed (plain http allowed for localhost only).
+// Testing: METROZERO_UPDATE_URL may override the feed for local test servers only.
 
 #include <atomic>
 #include <cstdint>

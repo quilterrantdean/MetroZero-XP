@@ -2,6 +2,14 @@
 
 Last verified: 2026-11-26 (release runs and build history via `gh`; SDL patch regression tests locally; XP runtime behaviour reported by the owner).
 
+## Fork application updater (2026-11-26)
+
+Owner explicitly requires **in-app download and installation from the fork**, not a manual-only replacement. The first PR #24 implementation misunderstood this and has been corrected: fork feed, exact XP exe selection, SHA-256 checks for exe and cacert.pem, i386/PE32/subsystem 5.1 validation, and paired installation with rollback on filesystem errors. The release workflow publishes standalone exe + CA + checksums alongside the ZIP. Both workflows run native updater regression tests. Tests and Linux syntax checks pass; full XP build/download/running-exe rename/relaunch remain unverified. See `upstream-and-releases.md` for the current policy. Historical upstream/manual-only references below are superseded.
+
+## Release notes and test preparation
+
+Owner requested identical upstream/fork release text and a previous-version artifact for testing in-app updates before merging PR #25. The publisher now copies the matching upstream release body verbatim instead of synthesizing generic XP notes; existing four fork releases (v1.5.0-xp through v1.7.1-xp) had titles/bodies synchronized and verified, with assets/tags unchanged. The session branch remains version 1.6.1 and can produce a test-only artifact using the corrected updater. Target v1.7.1-xp still needs republishing from the merged workflow to expose exe + CA + checksums. See `upstream-and-releases.md` for the test procedure.
+
 ## Release follow-up (2026-11-26)
 
 - PR #22 integrated upstream v1.6.1 into `main`, taking the upstream README while preserving XP changes. Build run 45903938960 succeeded; the owner reports the executable looks good in their testing.

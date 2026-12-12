@@ -181,6 +181,16 @@ jobs:
           fi
           echo "Tree is at v${version}, matching upstream release ${TAG}."
 
+      - name: Test fork updater logic
+        run: |
+          g++ -std=c++20 -Wall -Wextra -Werror -Isrc \
+            -DMETROZERO_HAVE_ZLIB=0 \
+            -DMETROZERO_TEST_DATA=\"$GITHUB_WORKSPACE/tests/data\" \
+            tests/update_test.cpp src/update/update_core.cpp \
+            src/update/sha256.cpp src/update/fork_install.cpp \
+            -o "$RUNNER_TEMP/metrozero-update-test"
+          "$RUNNER_TEMP/metrozero-update-test"
+
       - name: Install MinGW-w64 cross-compiler
         timeout-minutes: 10
         run: |
@@ -761,7 +771,11 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: MetroZero-Windows-XP-x86-Prescott
-          path: dist/MetroZero-*-Windows-XP-x86-Prescott.zip
+          path: |
+            dist/MetroZero-*-Windows-XP-x86-Prescott.zip
+            dist/MetroZero-*-Windows-XP-x86-Prescott.exe
+            dist/cacert.pem
+            dist/SHA256SUMS.txt
           if-no-files-found: error
 
       - name: Save dependency cache
@@ -799,7 +813,6 @@ jobs:
 
           gh api "repos/$UPSTREAM/releases/tags/$TAG" > up.json
           name=$(jq -r '.name // empty' up.json); [ -n "$name" ] || name="$TAG"
-          url=$(jq -r '.html_url' up.json)
 
           shopt -s nullglob
           zips=(dist/MetroZero-*.zip)
@@ -808,13 +821,9 @@ jobs:
             exit 1
           fi
 
-          {
-            echo "**Unofficial Windows XP (32-bit) build** of [\`${TAG}\`](${url}) from \`${UPSTREAM}\`."
-            echo ""
-            echo "Statically linked OpenSSL 3.x and libcurl provide HTTPS on Windows XP (RetroAchievements included); certificates are verified against the bundled cacert.pem."
-            echo ""
-            echo "Requires 32-bit Windows XP SP3; Pentium 4 Prescott (\`-march=prescott\`, SSE3) and fully static. Changes: see the [upstream release notes](${url})."
-          } > notes.md
+          # Copy the matching upstream release body verbatim. The in-app
+          # updater displays this same body from the fork's release API.
+          jq -j '.body // ""' up.json > notes.md
 
           if [ "${FORCE:-}" = "true" ]; then
             gh release delete "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
@@ -823,7 +832,7 @@ jobs:
           latest_up=$(gh api "repos/$UPSTREAM/releases/latest" --jq '.tag_name')
           if [ "$TAG" = "$latest_up" ]; then latest=true; else latest=false; fi
 
-          gh release create "$RELEASE_TAG" "${zips[@]}" \
+          gh release create "$RELEASE_TAG" "${zips[@]}" dist/MetroZero-*-Windows-XP-x86-Prescott.exe dist/cacert.pem dist/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --target "$SYNCED_SHA" \
             --title "$name" \
