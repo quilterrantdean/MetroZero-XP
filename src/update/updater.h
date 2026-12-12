@@ -5,8 +5,8 @@
 //   download()  fetches this platform's file and SHA256SUMS.txt, verifies the SHA-256 (and
 //               GitHub's own asset digest when present), and stages the new version next to
 //               the installed one
-//   install()   swaps the staged version in (main thread); the app then quits and relaunch()
-//               starts the new version after saves are flushed
+//   install()   schedules a helper; the app exits normally to flush saves. The helper waits
+//               for process exit, installs the exe and CA bundle, then restarts the app.
 //
 // This fork installs the XP x86 executable and cacert.pem from its own releases as a pair.
 // Settings, saves, save states, ROM and BIOS files are never touched (including portable mode).
@@ -63,11 +63,11 @@ public:
     void download();  // after Available
     void cancel();
 
-    // After Ready. Replaces the installed app with the staged one; on failure everything is
-    // put back as it was. The caller then quits normally and calls relaunch() at the very end.
-    bool install(std::string* error);
+    // After Ready. On Windows schedule the post-exit installer, then quit normally.
+    // restart=false is used by the update CLI, which should install without relaunching.
+    bool install(std::string* error, bool restart = true);
     bool installed() const { return installed_; }
-    // Starts the (new) app. Call after the old one has saved and shut down.
+    // Legacy non-Windows relaunch hook; on Windows the post-exit helper owns restart.
     void relaunch();
 
     // Removes leftovers of a previous update (old app copy, staging files). Call at startup.

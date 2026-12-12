@@ -13,6 +13,7 @@
 #include "update/http.h"
 #include "update/fork_policy.h"
 #include "update/fork_install.h"
+#include "update/fork_helper.h"
 #include "update/sha256.h"
 #include "update/update_core.h"
 
@@ -88,8 +89,7 @@ Plan make_plan() {
         return p;
     }
     p.dir = p.target.parent_path();
-    p.stage = p.target;
-    p.stage += ".new";
+    p.stage = p.dir / "MetroZero.exe.new";
     // Stage and rename on the same filesystem. A read-only folder still gets notifications.
     const fs::path probe = p.dir / (".metrozero-write-test-" + std::to_string(SDL_GetTicksNS()));
     std::error_code ec;
@@ -149,6 +149,7 @@ struct Updater::Shared {
     bool trusted_feed = true;  // the real GitHub feed: downloads must come from this repo's releases
     // From the last check:
     std::string asset_url, sums_url, asset_digest, ca_url;
+    std::string verified_exe_sha256, verified_ca_sha256;
     // Prepared by download():
 
     template <class F> void update(F&& f) {
@@ -446,6 +447,11 @@ void Updater::download() {
         fs::remove_all(work, ec);
 #endif
         if (s->cancel) return;
+        {
+            std::lock_guard<std::mutex> lock(s->mutex);
+            s->verified_exe_sha256 = expected;
+            s->verified_ca_sha256 = expected_ca;
+        }
         s->update([](Status& st) {
             st.state = State::Ready;
             st.progress = 1;
@@ -453,14 +459,17 @@ void Updater::download() {
     });
 }
 
-bool Updater::install(std::string* error) {
+bool Updater::install(std::string* error, bool restart) {
     auto fail = [&](const std::string& why) {
         if (error) *error = why;
         return false;
     };
     Plan plan;
+    std::string exe_hash, ca_hash;
     {
         std::lock_guard<std::mutex> lock(s_->mutex);
+        exe_hash = s_->verified_exe_sha256;
+        ca_hash = s_->verified_ca_sha256;
         if (s_->status.state != State::Ready) return fail("The update isn't ready yet.");
         plan = s_->plan;
     }
@@ -478,16 +487,21 @@ bool Updater::install(std::string* error) {
         return fail("Couldn't put the new version in place: " + ec.message());
     }
 #elif defined(_WIN32)
-    if (!install_xp_update(plan.target, error)) return false;
+    if (!schedule_xp_update(plan.target, exe_hash, ca_hash, restart, error)) return false;
 #else
     fs::rename(plan.stage, plan.target, ec);
     if (ec) return fail("Couldn't replace the AppImage: " + ec.message());
 #endif
+    (void)restart;
     installed_ = true;
     return true;
 }
 
 void Updater::relaunch() {
+#if defined(_WIN32)
+    // The helper owns restart and must wait for this entire process to exit.
+    return;
+#endif
     if (!installed_) return;
     Plan plan;
     {
@@ -532,6 +546,8 @@ void Updater::cleanup_leftovers() {
     leftover = exe;
     leftover += ".old";
     fs::remove(leftover, ec);
+    fs::remove(dir / "MetroZero.exe.new", ec);
+    fs::remove(dir / ".metrozero-update-helper.exe", ec);
     fs::remove(dir / "cacert.pem.new", ec);
     fs::remove(dir / "cacert.pem.old", ec);
     fs::path manifest = dir / ".metrozero-update-old.txt";

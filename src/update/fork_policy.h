@@ -27,7 +27,9 @@ inline const Asset* pick_fork_asset(const Release& release, Platform platform) {
     if (platform != Platform::Windows) return nullptr;
     auto version = parse_fork_version(release.tag);
     if (!version) return nullptr;
-    // Exact naming prevents offering an upstream x64 executable or an unrelated executable.
+    // Stable public name. Exact legacy XP names remain readable for old releases;
+    // never fall back to an upstream x64 executable.
+    if (const Asset* asset = release.find("MetroZero.exe")) return asset;
     return release.find("MetroZero-" + to_string(*version) + "-Windows-XP-x86-Prescott.exe");
 }
 

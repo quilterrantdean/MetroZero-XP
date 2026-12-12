@@ -2,6 +2,10 @@
 
 Last verified: 2026-11-26 (release runs and build history via `gh`; SDL patch regression tests locally; XP runtime behaviour reported by the owner).
 
+## Post-exit updater follow-up
+
+Owner tested the previous updater on XP: fork detection, notes, download and checksum verification work, but renaming the still-running exe fails with permission denied. The previous assumption about Windows image renames was wrong. Current changes defer installation to a temporary copy of the app running in helper mode, waiting for the parent's exact process handle before replacing exe + CA and restarting. Hashes are rechecked after exit; bounded lock retries and paired rollback are retained. Helper errors are logged and shown without entering normal app startup. Executable assets, artifacts and ZIP contents are now named `MetroZero.exe` (ZIP filename stays versioned). Legacy exact XP asset names remain readable; legacy installed names migrate without overwriting an unrelated canonical exe. Native/ASan/UBSan tests pass. CI run **48990294653** on `b6ef887` succeeded: full XP build + PE checks + 1.6.1 artifact, and real-Windows 32-bit helper smoke tests (parent exit, paired replacement/restart and locked-CA retry). Real XP end-to-end helper validation remains for the owner. See `upstream-and-releases.md` for deployment details.
+
 ## Fork application updater (2026-11-26)
 
 Owner explicitly requires **in-app download and installation from the fork**, not a manual-only replacement. The first PR #24 implementation misunderstood this and has been corrected: fork feed, exact XP exe selection, SHA-256 checks for exe and cacert.pem, i386/PE32/subsystem 5.1 validation, and paired installation with rollback on filesystem errors. The release workflow publishes standalone exe + CA + checksums alongside the ZIP. Both workflows run native updater regression tests. Tests and Linux syntax checks pass; full XP build/download/running-exe rename/relaunch remain unverified. See `upstream-and-releases.md` for the current policy. Historical upstream/manual-only references below are superseded.

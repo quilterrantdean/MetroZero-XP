@@ -32,6 +32,7 @@
 #include "rom.h"
 #include "sha1.h"
 #include "update/updater.h"
+#include "update/fork_helper.h"
 
 namespace {
 constexpr const char* kRetailBiosSha1 = "300c20df6731a33952ded8c436f7f186d25d3492";
@@ -107,6 +108,8 @@ void attach_console(bool force) {
 #endif
 
 int main(int argc, char** argv) {
+    const int helper_result = metrozero::update::run_xp_update_helper(argc, argv);
+    if (helper_result >= 0) return helper_result;
 #if defined(_WIN32)
     bool force_console = false, prepare = false;
     for (int i = 1; i < argc; ++i) {
@@ -238,8 +241,8 @@ int main(int argc, char** argv) {
         st = wait();
         if (st.state != State::Ready) { fail(st.message, false); return 1; }
         std::string err;
-        if (!u.install(&err)) { fail(err, false); return 1; }
-        std::printf("Installed MetroZero %s. Open MetroZero again to use it.\n", st.latest.c_str());
+        if (!u.install(&err, false)) { fail(err, false); return 1; }
+        std::printf("MetroZero %s will be installed after this process exits. Open MetroZero again afterwards.\n", st.latest.c_str());
         return 0;
     }
 

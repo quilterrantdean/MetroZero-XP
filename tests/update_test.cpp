@@ -8,6 +8,7 @@
 #include "update/sha256.h"
 #include "update/fork_policy.h"
 #include "update/fork_install.h"
+#include "update/fork_helper.h"
 #include "update/update_core.h"
 
 namespace fs = std::filesystem;
@@ -85,6 +86,37 @@ int main() {
     CHECK(pick_fork_asset(fork_release, Platform::Windows) == nullptr);
     fork_release.tag = "invalid";
     CHECK(pick_fork_asset(fork_release, Platform::Windows) == nullptr);
+
+    // Stable public asset name wins; exact historical XP names remain readable.
+    fork_release.tag = "v1.6.1-xp";
+    fork_release.assets.push_back({"MetroZero.exe", "https://example.invalid/stable", 3, ""});
+    CHECK(pick_fork_asset(fork_release, Platform::Windows)->name == "MetroZero.exe");
+
+    // Helper protocol never puts paths/Unicode/shell characters into a shell command.
+    const std::string hash(64, 'a');
+    XPHelperRequest helper_request;
+    std::vector<std::string> helper_args = {"123", encode_helper_filename("old versão & test.exe"), hash, hash, "1"};
+    std::string helper_error;
+    CHECK(parse_xp_helper_request(helper_args, &helper_request, &helper_error));
+    CHECK(helper_request.filename == "old versão & test.exe" && helper_request.parent_handle == 123 && helper_request.restart);
+    helper_args[4] = "0";
+    CHECK(parse_xp_helper_request(helper_args, &helper_request, &helper_error) && !helper_request.restart);
+    for (const std::string bad_name : {"../MetroZero.exe", "C:\\MetroZero.exe", "sub/MetroZero.exe", ".metrozero-update-helper.exe", "wrong.txt"}) {
+        auto bad = helper_args;
+        bad[1] = encode_helper_filename(bad_name);
+        CHECK(!parse_xp_helper_request(bad, &helper_request, &helper_error));
+    }
+    for (const std::string bad_handle : {"0", "-1", "123abc", "184467440737095516160"}) {
+        auto bad = helper_args;
+        bad[0] = bad_handle;
+        CHECK(!parse_xp_helper_request(bad, &helper_request, &helper_error));
+    }
+    auto bad_helper = helper_args;
+    bad_helper[2] = "not a checksum";
+    CHECK(!parse_xp_helper_request(bad_helper, &helper_request, &helper_error));
+    bad_helper = helper_args;
+    bad_helper[1] = "zz";
+    CHECK(!parse_xp_helper_request(bad_helper, &helper_request, &helper_error));
 
     // Release JSON (shape of GitHub's /releases/latest).
     const char* json = R"({
@@ -201,6 +233,20 @@ int main() {
         write(ca_new, "next CA");
         CHECK(!install_xp_update(exe, &err));
         CHECK(read(exe) == pe && read(ca) == "new CA");
+        fs::remove_all(dir / "cacert.pem.old");
+        // Migration from a versioned executable to the stable installed name.
+        fs::remove(dir / "MetroZero.exe.old");
+        const fs::path legacy = dir / "MetroZero-1.6.1-Windows-XP-x86-Prescott.exe";
+        fs::rename(exe, legacy);
+        CHECK(install_xp_update(legacy, &err));
+        CHECK(read(exe) == pe && read(ca) == "next CA");
+        CHECK(!fs::exists(legacy) && fs::exists(fs::path(legacy.string() + ".old")));
+        // Never overwrite a different pre-existing canonical executable.
+        write(legacy, "another old exe");
+        write(staged, pe);
+        write(ca_new, "future CA");
+        CHECK(!install_xp_update(legacy, &err));
+        CHECK(read(legacy) == "another old exe" && read(exe) == pe && read(ca) == "next CA");
         fs::remove_all(dir, cleanup);
     }
 

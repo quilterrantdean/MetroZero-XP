@@ -39,7 +39,7 @@ jobs:
             -DMETROZERO_HAVE_ZLIB=0 \
             -DMETROZERO_TEST_DATA=\"$GITHUB_WORKSPACE/tests/data\" \
             tests/update_test.cpp src/update/update_core.cpp \
-            src/update/sha256.cpp src/update/fork_install.cpp \
+            src/update/sha256.cpp src/update/fork_install.cpp src/update/fork_helper.cpp \
             -o "$RUNNER_TEMP/metrozero-update-test"
           "$RUNNER_TEMP/metrozero-update-test"
 
@@ -531,15 +531,28 @@ jobs:
 
           mkdir -p dist
           cp "$XP_BUILD/MetroZero.exe" \
-            "dist/MetroZero-${version}-Windows-XP-x86-Prescott.exe"
+            "dist/MetroZero.exe"
           test -s dist/cacert.pem
-          sha256sum dist/MetroZero-*.exe dist/cacert.pem | tee dist/SHA256SUMS.txt
+          (cd dist && sha256sum MetroZero.exe cacert.pem) | tee dist/SHA256SUMS.txt
 
       - uses: actions/upload-artifact@v6
         with:
           name: MetroZero-Windows-XP-x86-Prescott
           path: |
-            dist/MetroZero-*-Windows-XP-x86-Prescott.exe
+            dist/MetroZero.exe
             dist/cacert.pem
             dist/SHA256SUMS.txt
           if-no-files-found: error
+
+  update-helper-windows:
+    name: Post-exit updater (Windows process locks)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build 32-bit helper smoke test
+        run: |
+          cmake -S tests/update-helper-windows -B build-helper-smoke -A Win32
+          cmake --build build-helper-smoke --config Release
+      - name: Test wait, paired replacement, lock retry and restart
+        run: ctest --test-dir build-helper-smoke -C Release --output-on-failure

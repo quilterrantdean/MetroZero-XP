@@ -187,7 +187,7 @@ jobs:
             -DMETROZERO_HAVE_ZLIB=0 \
             -DMETROZERO_TEST_DATA=\"$GITHUB_WORKSPACE/tests/data\" \
             tests/update_test.cpp src/update/update_core.cpp \
-            src/update/sha256.cpp src/update/fork_install.cpp \
+            src/update/sha256.cpp src/update/fork_install.cpp src/update/fork_helper.cpp \
             -o "$RUNNER_TEMP/metrozero-update-test"
           "$RUNNER_TEMP/metrozero-update-test"
 
@@ -758,7 +758,7 @@ jobs:
           after=$(stat -c %s "$XP_BUILD/MetroZero.exe")
           echo "MetroZero.exe: $before bytes -> $after bytes after strip"
 
-          exe="MetroZero-${version}-Windows-XP-x86-Prescott.exe"
+          exe="MetroZero.exe"
           cp "$XP_BUILD/MetroZero.exe" "dist/$exe"
           # cacert.pem was downloaded into dist/ in the CA bundle step; it must
           # ship next to the exe (verification is mandatory in this build).
@@ -773,7 +773,7 @@ jobs:
           name: MetroZero-Windows-XP-x86-Prescott
           path: |
             dist/MetroZero-*-Windows-XP-x86-Prescott.zip
-            dist/MetroZero-*-Windows-XP-x86-Prescott.exe
+            dist/MetroZero.exe
             dist/cacert.pem
             dist/SHA256SUMS.txt
           if-no-files-found: error
@@ -832,7 +832,7 @@ jobs:
           latest_up=$(gh api "repos/$UPSTREAM/releases/latest" --jq '.tag_name')
           if [ "$TAG" = "$latest_up" ]; then latest=true; else latest=false; fi
 
-          gh release create "$RELEASE_TAG" "${zips[@]}" dist/MetroZero-*-Windows-XP-x86-Prescott.exe dist/cacert.pem dist/SHA256SUMS.txt \
+          gh release create "$RELEASE_TAG" "${zips[@]}" dist/MetroZero.exe dist/cacert.pem dist/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --target "$SYNCED_SHA" \
             --title "$name" \
