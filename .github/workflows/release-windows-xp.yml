@@ -181,6 +181,16 @@ jobs:
           fi
           echo "Tree is at v${version}, matching upstream release ${TAG}."
 
+      - name: Test fork updater logic
+        run: |
+          g++ -std=c++20 -Wall -Wextra -Werror -Isrc \
+            -DMETROZERO_HAVE_ZLIB=0 \
+            -DMETROZERO_TEST_DATA=\"$GITHUB_WORKSPACE/tests/data\" \
+            tests/update_test.cpp src/update/update_core.cpp \
+            src/update/sha256.cpp src/update/fork_install.cpp \
+            -o "$RUNNER_TEMP/metrozero-update-test"
+          "$RUNNER_TEMP/metrozero-update-test"
+
       - name: Install MinGW-w64 cross-compiler
         timeout-minutes: 10
         run: |
@@ -761,7 +771,11 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: MetroZero-Windows-XP-x86-Prescott
-          path: dist/MetroZero-*-Windows-XP-x86-Prescott.zip
+          path: |
+            dist/MetroZero-*-Windows-XP-x86-Prescott.zip
+            dist/MetroZero-*-Windows-XP-x86-Prescott.exe
+            dist/cacert.pem
+            dist/SHA256SUMS.txt
           if-no-files-found: error
 
       - name: Save dependency cache
@@ -823,7 +837,7 @@ jobs:
           latest_up=$(gh api "repos/$UPSTREAM/releases/latest" --jq '.tag_name')
           if [ "$TAG" = "$latest_up" ]; then latest=true; else latest=false; fi
 
-          gh release create "$RELEASE_TAG" "${zips[@]}" \
+          gh release create "$RELEASE_TAG" "${zips[@]}" dist/MetroZero-*-Windows-XP-x86-Prescott.exe dist/cacert.pem dist/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --target "$SYNCED_SHA" \
             --title "$name" \

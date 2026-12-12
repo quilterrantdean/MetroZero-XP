@@ -4,7 +4,7 @@ Last verified: 2026-11-26 (release runs and build history via `gh`; SDL patch re
 
 ## Fork application updater (2026-11-26)
 
-Owner requested that application updates use this fork. The default feed and download-page link now target `quilterrantdean/MetroZero-XP`; XP tags normalize the distribution suffix before version comparison. Only the exact Windows XP Prescott ZIP is selected, never an upstream x64 exe. In-app installation is explicitly disabled because the package includes `cacert.pem`; users open the fork release page and extract manually. The diagnostic feed environment override remains supported. Native update-core tests passed; full XP build and hardware behaviour are not yet verified. See `upstream-and-releases.md` for current policy; older references below to upstream checks are historical.
+Owner explicitly requires **in-app download and installation from the fork**, not a manual-only replacement. The first PR #24 implementation misunderstood this and has been corrected: fork feed, exact XP exe selection, SHA-256 checks for exe and cacert.pem, i386/PE32/subsystem 5.1 validation, and paired installation with rollback on filesystem errors. The release workflow publishes standalone exe + CA + checksums alongside the ZIP. Both workflows run native updater regression tests. Tests and Linux syntax checks pass; full XP build/download/running-exe rename/relaunch remain unverified. See `upstream-and-releases.md` for the current policy. Historical upstream/manual-only references below are superseded.
 
 ## Release follow-up (2026-11-26)
 

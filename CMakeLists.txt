@@ -116,7 +116,7 @@ if(METROZERO_STATIC_LIBCURL)
 endif()
 
 # Updates from GitHub Releases: versions, release JSON, SHA-256, zip unpacking. No SDL.
-add_library(metrozero_update_core STATIC src/update/sha256.cpp src/update/update_core.cpp)
+add_library(metrozero_update_core STATIC src/update/sha256.cpp src/update/update_core.cpp src/update/fork_install.cpp)
 target_include_directories(metrozero_update_core PUBLIC src)
 if(ZLIB_FOUND)
     target_link_libraries(metrozero_update_core PRIVATE ZLIB::ZLIB)

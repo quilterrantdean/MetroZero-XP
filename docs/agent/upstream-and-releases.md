@@ -5,25 +5,30 @@ Last verified: 2026-11-26.
 ## Repository roles
 
 - `sweatyeggs69/MetroZero` supplies upstream application releases.
-- `quilterrantdean/MetroZero-XP` publishes the XP-specific builds. `main` is the release branch; `windows-xp-pentium4` is the older line.
-- `.github/workflows/release-windows-xp.yml` polls upstream and supports manual dispatch. It syncs the selected upstream release, builds and verifies the XP executable, then publishes a fork release tagged `<upstream-tag>-xp`. `force` replaces an existing release; it does not clear dependency caches.
+- `quilterrantdean/MetroZero-XP` publishes XP builds. `main` is the release branch; `windows-xp-pentium4` is the older line.
+- `release-windows-xp.yml` polls upstream and supports manual dispatch. It syncs the selected upstream release, builds/verifies XP binaries, then publishes a fork release tagged `<upstream-tag>-xp`. `force` replaces an existing release; it does not clear dependency caches.
 
-## Application update policy (owner-approved 2026-11-26)
+## In-application updates (owner-approved 2026-11-26)
 
-The application checks **the fork**, not upstream. `src/update/fork_policy.h` owns the repository, default API feed, release-page URL, version normalization and package selection. `Updater::feed_url()` defaults to:
+**Keep Download and install functional, using this fork's XP binaries, never upstream x64.** The previous manual-download-only implementation misunderstood the request and is superseded.
+
+`src/update/fork_policy.h` owns the repository, default API feed, release-page URL, version normalization and asset selection:
 
 `https://api.github.com/repos/quilterrantdean/MetroZero-XP/releases/latest`
 
-The existing `METROZERO_UPDATE_URL` environment override remains available for diagnostics. The GUI download-page action always opens the fork's latest release page, even with an overridden feed.
+- The GUI release-page action opens this fork. Feed overrides are restricted to the fork feed or local diagnostic servers; arbitrary HTTPS upstream overrides cannot redirect normal update checks.
+- `v1.6.1-xp` equals executable version `1.6.1`: `-xp` identifies the distribution, not a prerelease. Real prerelease labels and GitHub draft/prerelease filtering remain intact.
+- Select only `MetroZero-<version>-Windows-XP-x86-Prescott.exe`, never a fallback x64 binary. Checksums and `cacert.pem` are mandatory; normal asset URLs must belong to this fork's release downloads.
+- Download exe and CA bundle to adjacent `.new` files, verify SHA-256 against the release's `SHA256SUMS.txt`, and verify the executable's i386/PE32/GUI/subsystem 5.1 headers. The running binary's current CA bundle remains in use for TLS during both downloads.
+- `src/update/fork_install.cpp` installs exe and CA together using backups/rollback on reported filesystem errors; the application then relaunches through the existing flow. Old files are removed on the next launch. This is not power-loss-atomic. No ROM, BIOS, portable userdata, saves or settings are replaced.
+- Read-only locations and non-Windows builds cannot self-install. Older ZIP-only releases are not auto-installable; the UI must not fall back to upstream.
+- The release workflow now publishes the standalone XP exe, `cacert.pem`, and `SHA256SUMS.txt` as well as the existing ZIP. The ZIP contents and checksum format stay unchanged.
+- `--check-update` and the existing install CLI use the same updater path.
 
-- `v1.6.1-xp` compares equal to executable version `1.6.1`: `-xp` identifies the distribution, not a prerelease. Real prerelease labels are retained, and GitHub draft/prerelease filtering is unchanged.
-- Windows package selection requires `MetroZero-<version>-Windows-XP-x86-Prescott.zip`. It never falls back to an upstream x64 executable.
-- **Manual installation only.** The installation plan remains disabled, so the GUI offers the download page rather than Download and install. The ZIP contains the executable, `cacert.pem` and `SHA256SUMS.txt`; extract the package and keep its executable and CA bundle together. The release does not expose a standalone checksum file for automatic installation.
-- `--check-update` uses the same fork check. `--update install` cannot install a bundle automatically.
-- Republishing the same numeric version does not create a new update notification. A newer numeric version is required.
-
-Only newly compiled binaries include this policy. Existing installed binaries continue using their previous feed and must be replaced manually once.
+Installed older binaries retain their compiled-in behaviour and need replacing manually once. Republishing the same numeric version does not trigger a newer-version notification. To test a real update, use an older version of the new updater and a newer fork release with the required assets.
 
 ## Validation
 
-`tests/update_test.cpp` covers fork URLs, equal/newer/older XP tags, prerelease preservation, invalid tags and XP ZIP selection with x64 rejection. Native updater-core tests pass without zlib (the deflated ZIP test is skipped); this is not a full XP binary or hardware validation. GitHub Actions and owner hardware testing remain required.
+`tests/update_test.cpp` covers fork URLs, equal/newer/older XP tags, real prereleases, exact XP executable selection and x64 rejection, PE header rejection, paired exe/CA installation, and missing-stage/non-removable-backup failures without changing installed files. Both XP workflows run these native tests. They pass locally without optional zlib (deflated ZIP test skipped). Updater syntax also passes with SDL 3.2.26 headers on Linux. Address/undefined-behaviour sanitizer tests passed. Linux rename fault injection confirmed rollback after a denied final exe rename, both with and without an existing CA bundle.
+
+Full Windows compilation, HTTPS download, renaming the running executable, relaunch and rollback under real Windows locks still need GitHub Actions/XP hardware validation. Do not describe local filesystem tests as XP end-to-end validation.

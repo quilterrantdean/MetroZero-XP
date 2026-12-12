@@ -7,6 +7,7 @@
 
 #include "update/sha256.h"
 #include "update/fork_policy.h"
+#include "update/fork_install.h"
 #include "update/update_core.h"
 
 namespace fs = std::filesystem;
@@ -61,7 +62,7 @@ int main() {
     CHECK(cmp("1.0.0", "1.0.0-rc.1") > 0);
     CHECK(cmp("1.0.1-beta", "1.0.0") > 0);
 
-    // Fork update policy: release source, distribution suffix and XP ZIP selection.
+    // Fork update policy: release source, distribution suffix and XP executable selection.
     CHECK(std::string(kForkRepo) == "quilterrantdean/MetroZero-XP");
     CHECK(std::string(kForkFeed) == "https://api.github.com/repos/quilterrantdean/MetroZero-XP/releases/latest");
     CHECK(std::string(kForkReleasesPage) == "https://github.com/quilterrantdean/MetroZero-XP/releases/latest");
@@ -75,10 +76,10 @@ int main() {
     fork_release.tag = "v1.6.1-xp";
     fork_release.assets = {
         {"MetroZero-1.6.1-Windows-x64.exe", "https://example.invalid/x64", 1, ""},
-        {"MetroZero-1.6.1-Windows-XP-x86-Prescott.zip", "https://example.invalid/xp", 2, ""},
+        {"MetroZero-1.6.1-Windows-XP-x86-Prescott.exe", "https://example.invalid/xp", 2, ""},
     };
     const Asset* xp = pick_fork_asset(fork_release, Platform::Windows);
-    CHECK(xp && xp->name == "MetroZero-1.6.1-Windows-XP-x86-Prescott.zip");
+    CHECK(xp && xp->name == "MetroZero-1.6.1-Windows-XP-x86-Prescott.exe");
     CHECK(pick_fork_asset(fork_release, Platform::LinuxX64) == nullptr);
     fork_release.assets.pop_back();
     CHECK(pick_fork_asset(fork_release, Platform::Windows) == nullptr);
@@ -147,6 +148,61 @@ int main() {
     CHECK(checksum_for(sums, "MetroZero-1.2.0-Linux-x64.AppImage") == "248d6a61d20638b8e5c0262693c3d0f4ad1c8b80a4da07ec7e15e0f47b3f5f59");
     CHECK(checksum_for(sums, "MetroZero-1.2.0-macOS.dm").empty());
     CHECK(checksum_for(sums, "missing").empty());
+
+    // XP executable validation and paired exe/CA installation (no SDL or Win32 required).
+    {
+        fs::path dir = fs::temp_directory_path() / "metrozero_xp_install_test";
+        std::error_code cleanup;
+        fs::remove_all(dir, cleanup);
+        fs::create_directories(dir);
+        const fs::path exe = dir / "MetroZero.exe";
+        const fs::path staged = dir / "MetroZero.exe.new";
+        const fs::path ca = dir / "cacert.pem";
+        const fs::path ca_new = dir / "cacert.pem.new";
+        auto write = [](const fs::path& file, const std::string& bytes) {
+            std::ofstream out(file, std::ios::binary);
+            out.write(bytes.data(), bytes.size());
+        };
+        // Synthetic PE header, not a runnable program or game-derived content.
+        std::string pe(158, '\0');
+        pe[0] = 'M'; pe[1] = 'Z'; pe[60] = 64;
+        pe[64] = 'P'; pe[65] = 'E';
+        pe[68] = '\x4c'; pe[69] = '\x01'; // i386
+        pe[84] = 70; // optional-header size
+        pe[88] = '\x0b'; pe[89] = '\x01'; // PE32
+        pe[136] = 5; pe[138] = 1; // subsystem 5.1
+        pe[156] = 2; // GUI
+        write(staged, pe);
+        CHECK(validate_xp_executable(staged, &err));
+        for (size_t offset : {size_t(0), size_t(64), size_t(68), size_t(88), size_t(136), size_t(138), size_t(156)}) {
+            std::string bad = pe;
+            bad[offset] = '\x7f';
+            write(staged, bad);
+            CHECK(!validate_xp_executable(staged, &err));
+        }
+        write(staged, "MZ");
+        CHECK(!validate_xp_executable(staged, &err));
+        write(exe, "old executable");
+        write(ca, "old CA");
+        write(staged, pe);
+        CHECK(!install_xp_update(exe, &err)); // missing CA stage: neither installed file changes
+        CHECK(read(exe) == "old executable" && read(ca) == "old CA");
+        write(ca_new, "new CA");
+        CHECK(install_xp_update(exe, &err));
+        CHECK(read(exe) == pe && read(ca) == "new CA");
+        CHECK(read(dir / "MetroZero.exe.old") == "old executable");
+        CHECK(read(dir / "cacert.pem.old") == "old CA");
+        CHECK(!fs::exists(staged) && !fs::exists(ca_new));
+        // A locked/non-removable backup must not damage the installed files.
+        fs::remove(dir / "cacert.pem.old");
+        fs::create_directory(dir / "cacert.pem.old");
+        write(dir / "cacert.pem.old" / "occupied", "keep");
+        write(staged, pe);
+        write(ca_new, "next CA");
+        CHECK(!install_xp_update(exe, &err));
+        CHECK(read(exe) == pe && read(ca) == "new CA");
+        fs::remove_all(dir, cleanup);
+    }
 
     // Zip unpacking (the Windows release zip is made by `cmake -E tar --format=zip`).
     fs::path data = METROZERO_TEST_DATA;
