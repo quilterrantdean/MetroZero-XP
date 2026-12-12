@@ -27,6 +27,14 @@ Last verified: 2026-11-26.
 
 Installed older binaries retain their compiled-in behaviour and need replacing manually once. Republishing the same numeric version does not trigger a newer-version notification. To test a real update, use an older version of the new updater and a newer fork release with the required assets.
 
+## Release notes and update test
+
+Release titles and bodies mirror the **matching upstream tag**, not a generic XP description and not necessarily upstream latest. The workflow writes `.body` directly with `jq -j`, preserving Markdown and trailing newlines. The updater already displays that fork release body, so no separate upstream request or binary-side text is needed. Existing v1.5.0-xp, v1.6.1-xp, v1.7.0-xp and v1.7.1-xp release titles/bodies were synchronized and checked against upstream; their ZIP assets and tags were not replaced.
+
+For the owner-requested end-to-end test, compile the current session branch (project version 1.6.1, with the corrected updater). This is a normal build-only run, not a release, and does not overwrite a published version. After merging PR #25, start a **new** release-workflow dispatch on `main`, tag `v1.7.1`, `force=true`, to publish the required standalone exe/CA/checksums as well as the ZIP. If a newer upstream version exists by then, use that matching tag instead.
+
+Extract the 1.6.1 test artifact (exe plus its CA bundle) to a separate writable folder. Run it and check for updates: it should show the real upstream notes and offer Download and install for the newer fork version. Then Restart and update; confirm the new version launches and reports up to date. Before the release is republished with standalone assets, a no-download warning is still expected. Saves/settings may live in a shared user-data folder, so back them up before testing; do not assume that merely using a separate executable folder isolates user data.
+
 ## Validation
 
 `tests/update_test.cpp` covers fork URLs, equal/newer/older XP tags, real prereleases, exact XP executable selection and x64 rejection, PE header rejection, paired exe/CA installation, and missing-stage/non-removable-backup failures without changing installed files. Both XP workflows run these native tests. They pass locally without optional zlib (deflated ZIP test skipped). Updater syntax also passes with SDL 3.2.26 headers on Linux. Address/undefined-behaviour sanitizer tests passed. Linux rename fault injection confirmed rollback after a denied final exe rename, both with and without an existing CA bundle.

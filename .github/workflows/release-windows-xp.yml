@@ -813,7 +813,6 @@ jobs:
 
           gh api "repos/$UPSTREAM/releases/tags/$TAG" > up.json
           name=$(jq -r '.name // empty' up.json); [ -n "$name" ] || name="$TAG"
-          url=$(jq -r '.html_url' up.json)
 
           shopt -s nullglob
           zips=(dist/MetroZero-*.zip)
@@ -822,13 +821,9 @@ jobs:
             exit 1
           fi
 
-          {
-            echo "**Unofficial Windows XP (32-bit) build** of [\`${TAG}\`](${url}) from \`${UPSTREAM}\`."
-            echo ""
-            echo "Statically linked OpenSSL 3.x and libcurl provide HTTPS on Windows XP (RetroAchievements included); certificates are verified against the bundled cacert.pem."
-            echo ""
-            echo "Requires 32-bit Windows XP SP3; Pentium 4 Prescott (\`-march=prescott\`, SSE3) and fully static. Changes: see the [upstream release notes](${url})."
-          } > notes.md
+          # Copy the matching upstream release body verbatim. The in-app
+          # updater displays this same body from the fork's release API.
+          jq -j '.body // ""' up.json > notes.md
 
           if [ "${FORCE:-}" = "true" ]; then
             gh release delete "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
