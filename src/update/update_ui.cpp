@@ -133,7 +133,7 @@ void draw_panel(Updater& u, Config& config, bool popup) {
                 ui().install_error.clear();
                 if (ui().on_restart) ui().on_restart();
             } else {
-                ui().install_error = "Couldn't install the update: " + err + " Nothing was changed.";
+                ui().install_error = "Couldn't prepare the update: " + err;
             }
         }
     } else if (st.state == State::Failed) {

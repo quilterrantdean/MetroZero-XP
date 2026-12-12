@@ -35,13 +35,18 @@ bool install_xp_update(const fs::path& exe, std::string* error) {
         if (error) *error = message;
         return false;
     };
-    fs::path staged = exe; staged += ".new";
+    const fs::path target = exe.parent_path() / "MetroZero.exe";
+    fs::path staged = target; staged += ".new";
     fs::path old = exe; old += ".old";
     const fs::path ca = exe.parent_path() / "cacert.pem";
     fs::path ca_new = ca; ca_new += ".new";
     fs::path ca_old = ca; ca_old += ".old";
     std::error_code ec;
     if (!validate_xp_executable(staged, error)) return false;
+    const bool target_exists = fs::exists(target, ec);
+    if (ec) return fail("Couldn't inspect the update destination: " + ec.message());
+    if (target_exists && (!fs::equivalent(exe, target, ec) || ec))
+        return fail("Another MetroZero.exe already exists in this folder; nothing was installed.");
     if (!fs::is_regular_file(ca_new, ec) || fs::file_size(ca_new, ec) == 0 || ec)
         return fail("The verified certificate bundle is missing; nothing was installed.");
     const bool had_ca = fs::exists(ca, ec);
@@ -72,7 +77,7 @@ bool install_xp_update(const fs::path& exe, std::string* error) {
     fs::rename(ca_new, ca, ec);
     if (ec) return rollback("Couldn't install the new certificate bundle: " + ec.message());
     installed_ca = true;
-    fs::rename(staged, exe, ec);
+    fs::rename(staged, target, ec);
     if (ec) return rollback("Couldn't install the new executable: " + ec.message());
     return true;
 }

@@ -20,7 +20,7 @@ Windows XP SP3 (x86, Intel Pentium 4 Prescott) compatibility branch of **MetroZe
 - RetroAchievements **sign-in works** on the owner's XP machine via the rebuilt static libcurl+OpenSSL transport (owner-verified 2026-11-24). The achievement-unlock path and badge images are not yet verified. See `docs/agent/network-connectivity.md`.
 - Update check: GUI notifications work; `--check-update` CLI also confirmed working (2026-11-24).
 - XP artifact ships `MetroZero-<version>-Windows-XP-x86-Prescott.exe` plus `cacert.pem` (both covered by SHA256SUMS.txt). The exe requires `cacert.pem` next to it. The artifact exe is not stripped (the `main` release workflow strips with `--strip-all`).
-- In-app install of updates: untested, not wanted. Releases are made manually by the owner from this repo.
+- Current owner-approved updater/release policy supersedes the historical notes above: in-app updates must install this fork’s XP exe and CA bundle. Installation must happen after process exit via a helper, not by renaming the running image. See `docs/agent/upstream-and-releases.md`.
 
 ## Hard rules
 
