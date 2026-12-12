@@ -1,40 +1,29 @@
 # Upstream and releases
 
-Last verified: 2026-11-24.
+Last verified: 2026-11-26.
 
-## The relationship in one paragraph
+## Repository roles
 
-This fork (`quilterrantdean/MetroZero-XP`) tracks the application from upstream ([sweatyeggs69/MetroZero](https://github.com/sweatyeggs69/MetroZero)) and ships XP-specific builds. Upstream owns the app; this repo owns the XP target (toolchain, patches, packaging, docs). The owner merges upstream changes deliberately, on `windows-xp-pentium4`, and cuts fork releases manually. `main` additionally carries an automatic upstream-following release workflow that the owner has rejected (see below).
+- `sweatyeggs69/MetroZero` supplies upstream application releases.
+- `quilterrantdean/MetroZero-XP` publishes the XP-specific builds. `main` is the release branch; `windows-xp-pentium4` is the older line.
+- `.github/workflows/release-windows-xp.yml` polls upstream and supports manual dispatch. It syncs the selected upstream release, builds and verifies the XP executable, then publishes a fork release tagged `<upstream-tag>-xp`. `force` replaces an existing release; it does not clear dependency caches.
 
-## What the update check does on this build
+## Application update policy (owner-approved 2026-11-26)
 
-`src/update/updater.cpp` hardcodes `kRepo = "sweatyeggs69/MetroZero"`. The check GETs `https://api.github.com/repos/sweatyeggs69/MetroZero/releases/latest` and compares the latest release tag against the running version (`METROZERO_VERSION`). Reported working by the owner on XP (2026-11-24).
+The application checks **the fork**, not upstream. `src/update/fork_policy.h` owns the repository, default API feed, release-page URL, version normalization and package selection. `Updater::feed_url()` defaults to:
 
-Two properties to be clear about:
+`https://api.github.com/repos/quilterrantdean/MetroZero-XP/releases/latest`
 
-1. **The offered download is not an XP build.** For this platform, `asset_name` produces `MetroZero-<version>-Windows-x64.exe` (`src/update/update_core.cpp`). That upstream binary needs 64-bit Windows and will not run on XP SP3. The check is therefore a *"is there a newer upstream release?"* signal, not a usable self-update path on XP.
-2. **Install is out of scope by owner decision.** The owner maintains this fork's releases manually and does not want the in-app install flow used or "fixed" to point at XP assets. The GUI install path remains in the binary because it is shared with upstream; it is untested and unsupported here.
+The existing `METROZERO_UPDATE_URL` environment override remains available for diagnostics. The GUI download-page action always opens the fork's latest release page, even with an overridden feed.
 
-`--check-update` (CLI) exercises the same `Updater::check` path with a terminal printout; useful for on-machine diagnostics (see `network-connectivity.md`).
+- `v1.6.1-xp` compares equal to executable version `1.6.1`: `-xp` identifies the distribution, not a prerelease. Real prerelease labels are retained, and GitHub draft/prerelease filtering is unchanged.
+- Windows package selection requires `MetroZero-<version>-Windows-XP-x86-Prescott.zip`. It never falls back to an upstream x64 executable.
+- **Manual installation only.** The installation plan remains disabled, so the GUI offers the download page rather than Download and install. The ZIP contains the executable, `cacert.pem` and `SHA256SUMS.txt`; extract the package and keep its executable and CA bundle together. The release does not expose a standalone checksum file for automatic installation.
+- `--check-update` uses the same fork check. `--update install` cannot install a bundle automatically.
+- Republishing the same numeric version does not create a new update notification. A newer numeric version is required.
 
-## Release policy (owner decision, 2026-11)
+Only newly compiled binaries include this policy. Existing installed binaries continue using their previous feed and must be replaced manually once.
 
-- Fork releases are manual by policy, but the owner approved keeping the automatic upstream-following workflow (2026-11-24, see `docs/agent/state.md`, Open questions 1): `release-windows-xp.yml` stays on `main`, **aligned with the XP pipeline** (static OpenSSL/libcurl build steps, `METROZERO_STATIC_LIBCURL`, `cacert.pem` in the package; `strip --strip-all` kept). It polls upstream every 6 h (and supports a manual `force=true` dispatch to republish a tag). A new upstream release now publishes automatically with the XP fix; replacing an existing `-xp` release is the owner's call.
-- `main` carries `.github/workflows/release-windows-xp.yml` (from the previous agent session, merged via PRs #9 and #10): polls upstream every 6 h, syncs the upstream tag with `GITHUB_TOKEN`, builds the XP binaries, and publishes a fork release with an `-xp` suffix (e.g. `v1.5.0-xp`). It predates the TLS rewrite and does **not** build the static stack or ship `cacert.pem`; a release published from it would not carry the sign-in fix.
-- Do not enable, modify or imitate it without the owner's explicit instruction. Do not push to `main` without the owner's explicit instruction.
-- XP release assets (whenever cut) follow the CI artifact names: `MetroZero-<version>-Windows-XP-x86-Prescott.exe` **plus `cacert.pem`**, covered by `SHA256SUMS.txt`.
+## Validation
 
-## Syncing with upstream (manual, current practice)
-
-1. Fetch upstream releases (`git fetch` against upstream or the GitHub API) and inspect what changed.
-2. Merge or cherry-pick onto `windows-xp-pentium4` (never directly onto `main`).
-3. Let CI verify the XP baseline; fix XP-specific breakage with targeted patches (precedent: SDL3 pen-input patch, rcheevos secure-CRT patch, winpthreads rebuild).
-4. Owner cuts the fork release by hand when satisfied.
-
-## Do / don't
-
-| Do | Don't |
-|---|---|
-| Keep `kRepo = sweatyeggs69/MetroZero` (upstream is the version source) | Point the updater at this fork or at XP assets without owner approval |
-| Report upstream version drift in `state.md` when noticed | Auto-merge or auto-release |
-| Treat CI green as necessary, not sufficient (hardware testing still required) | Claim hardware compatibility from CI alone |
+`tests/update_test.cpp` covers fork URLs, equal/newer/older XP tags, prerelease preservation, invalid tags and XP ZIP selection with x64 rejection. Native updater-core tests pass without zlib (the deflated ZIP test is skipped); this is not a full XP binary or hardware validation. GitHub Actions and owner hardware testing remain required.

@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "update/http.h"
+#include "update/fork_policy.h"
 #include "update/sha256.h"
 #include "update/update_core.h"
 
@@ -31,7 +32,7 @@ namespace fs = std::filesystem;
 
 namespace {
 
-constexpr const char* kRepo = "sweatyeggs69/MetroZero";
+constexpr const char* kRepo = kForkRepo;
 constexpr const char* kBundleId = "tech.mcclain.metrozero";
 
 std::string env(const char* name) {
@@ -68,14 +69,6 @@ bool is_local_test_feed(const std::string& url) {
 #endif
 }
 
-bool folder_writable(const fs::path& dir) {
-    std::error_code ec;
-    fs::path probe = dir / (".metrozero-write-test-" + std::to_string(SDL_GetTicksNS()));
-    if (!fs::create_directory(probe, ec) || ec) return false;
-    fs::remove(probe, ec);
-    return true;
-}
-
 // Where this copy of MetroZero lives and where the new version is staged before the swap.
 struct Plan {
     bool ok = false;
@@ -87,63 +80,8 @@ struct Plan {
 
 Plan make_plan() {
     Plan p;
-    Platform platform = current_platform();
-#if defined(__APPLE__)
-    fs::path exe = running_executable();
-    fs::path bundle = exe.parent_path().parent_path().parent_path();  // MetroZero.app/Contents/MacOS/MetroZero
-    if (exe.empty() || bundle.extension() != ".app" || exe.parent_path().filename() != "MacOS") {
-        p.reason = "This copy of MetroZero isn't an app bundle, so it can't update itself.";
-        return p;
-    }
-    std::string b = bundle.string();
-    if (b.find("/AppTranslocation/") != std::string::npos) {
-        p.reason = "macOS is running MetroZero from a temporary location. Move MetroZero to your Applications "
-                   "folder, open it from there, and it can update itself.";
-        return p;
-    }
-    p.target = bundle;
-    p.dir = bundle.parent_path();
-    p.stage = p.dir / ".MetroZero-update.app";
-    if (!folder_writable(p.dir)) {
-        p.reason = b.rfind("/Volumes/", 0) == 0
-                       ? "MetroZero is running from the disk image. Drag it to Applications to get automatic updates."
-                       : "MetroZero can't write to " + p.dir.string() + ", so it can't update itself there.";
-        return p;
-    }
-#elif defined(_WIN32)
-    fs::path exe = running_executable();
-    if (exe.empty()) {
-        p.reason = "Couldn't find the MetroZero program on disk.";
-        return p;
-    }
-    p.target = exe;
-    p.dir = exe.parent_path();
-    p.stage = exe;
-    p.stage += ".new";  // the new MetroZero.exe is downloaded next to the running one (same disk)
-    if (!folder_writable(p.dir)) {
-        p.reason = "MetroZero can't write to its folder (" + u8(p.dir) + "), so it can't update itself there.";
-        return p;
-    }
-#else
-    if (platform != Platform::LinuxX64) {
-        p.reason = "There are no MetroZero downloads for this kind of computer yet.";
-        return p;
-    }
-    std::string appimage = env("APPIMAGE");
-    if (appimage.empty()) {
-        p.reason = "Only the AppImage version of MetroZero updates itself. Update this copy the way you installed it.";
-        return p;
-    }
-    p.target = fs::path(appimage);
-    p.dir = p.target.parent_path();
-    p.stage = p.dir / ".MetroZero-update.AppImage";
-    if (!folder_writable(p.dir)) {
-        p.reason = "MetroZero can't write to " + p.dir.string() + ", so it can't update itself there.";
-        return p;
-    }
-#endif
-    (void)platform;
-    p.ok = true;
+    // Never stage a ZIP as an executable or update only the exe without cacert.pem.
+    p.reason = kForkInstallNote;
     return p;
 }
 
@@ -217,10 +155,10 @@ struct Updater::Shared {
 std::string Updater::feed_url() {
     std::string over = env("METROZERO_UPDATE_URL");
     if (!over.empty() && (over.rfind("https://", 0) == 0 || is_local_test_feed(over))) return over;
-    return std::string("https://api.github.com/repos/") + kRepo + "/releases/latest";
+    return kForkFeed;
 }
 
-std::string Updater::releases_page() { return std::string("https://github.com/") + kRepo + "/releases/latest"; }
+std::string Updater::releases_page() { return kForkReleasesPage; }
 
 Updater::Updater(std::string current_version) : s_(std::make_shared<Shared>()) {
     s_->status.current = std::move(current_version);
@@ -296,14 +234,14 @@ void Updater::check(bool manual) {
             s->fail(err);
             return;
         }
-        auto latest = parse_version(rel->tag);
-        auto current = parse_version(s->status.current);
+        auto latest = parse_fork_version(rel->tag);
+        auto current = parse_fork_version(s->status.current);
         if (!latest || !current) {
             s->fail("Couldn't understand the version number \"" + rel->tag + "\".");
             return;
         }
         bool newer = !rel->draft && !rel->prerelease && compare_versions(*latest, *current) > 0;
-        const Asset* asset = pick_asset(*rel, current_platform());
+        const Asset* asset = pick_fork_asset(*rel, current_platform());
         const Asset* sums = rel->find("SHA256SUMS.txt");
         std::string bad_url;
         if (s->trusted_feed) {
@@ -320,14 +258,14 @@ void Updater::check(bool manual) {
         s->update([&](Status& st) {
             st.latest = to_string(*latest);
             st.notes = rel->notes;
-            st.page_url = rel->page_url.empty() ? Updater::releases_page() : rel->page_url;
+            st.page_url = Updater::releases_page();  // Always open this fork, not a feed-provided URL.
             st.asset = asset ? asset->name : std::string();
             st.size = asset ? asset->size : 0;
             st.progress = -1;
             st.message.clear();
             st.state = newer ? State::Available : State::UpToDate;
             if (newer && !asset) st.message = "This release has no download for your computer.";
-            else if (newer && !sums) st.message = "This release has no checksum file, so it can't be installed automatically.";
+            else if (newer && !sums && s->plan.ok) st.message = "This release has no checksum file, so it can't be installed automatically.";
             else if (newer && !bad_url.empty()) st.message = "This release's download is hosted somewhere unexpected, so it won't be installed automatically.";
         });
     });

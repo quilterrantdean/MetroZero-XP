@@ -6,6 +6,7 @@
 #include <string>
 
 #include "update/sha256.h"
+#include "update/fork_policy.h"
 #include "update/update_core.h"
 
 namespace fs = std::filesystem;
@@ -59,6 +60,30 @@ int main() {
     CHECK(cmp("1.0.0-rc.1", "1.0.0") < 0);
     CHECK(cmp("1.0.0", "1.0.0-rc.1") > 0);
     CHECK(cmp("1.0.1-beta", "1.0.0") > 0);
+
+    // Fork update policy: release source, distribution suffix and XP ZIP selection.
+    CHECK(std::string(kForkRepo) == "quilterrantdean/MetroZero-XP");
+    CHECK(std::string(kForkFeed) == "https://api.github.com/repos/quilterrantdean/MetroZero-XP/releases/latest");
+    CHECK(std::string(kForkReleasesPage) == "https://github.com/quilterrantdean/MetroZero-XP/releases/latest");
+    CHECK(compare_versions(*parse_fork_version("v1.6.1-xp"), *parse_fork_version("1.6.1")) == 0);
+    CHECK(compare_versions(*parse_fork_version("v1.6.2-xp"), *parse_fork_version("1.6.1")) > 0);
+    CHECK(compare_versions(*parse_fork_version("v1.5.0-xp"), *parse_fork_version("1.6.1")) < 0);
+    CHECK(compare_versions(*parse_fork_version("v1.7.0-rc.1-xp"), *parse_fork_version("1.7.0")) < 0);
+    CHECK(to_string(*parse_fork_version("v1.6.1-xp+build5")) == "1.6.1");
+    CHECK(!parse_fork_version("invalid"));
+    Release fork_release;
+    fork_release.tag = "v1.6.1-xp";
+    fork_release.assets = {
+        {"MetroZero-1.6.1-Windows-x64.exe", "https://example.invalid/x64", 1, ""},
+        {"MetroZero-1.6.1-Windows-XP-x86-Prescott.zip", "https://example.invalid/xp", 2, ""},
+    };
+    const Asset* xp = pick_fork_asset(fork_release, Platform::Windows);
+    CHECK(xp && xp->name == "MetroZero-1.6.1-Windows-XP-x86-Prescott.zip");
+    CHECK(pick_fork_asset(fork_release, Platform::LinuxX64) == nullptr);
+    fork_release.assets.pop_back();
+    CHECK(pick_fork_asset(fork_release, Platform::Windows) == nullptr);
+    fork_release.tag = "invalid";
+    CHECK(pick_fork_asset(fork_release, Platform::Windows) == nullptr);
 
     // Release JSON (shape of GitHub's /releases/latest).
     const char* json = R"({
