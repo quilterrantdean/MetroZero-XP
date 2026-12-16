@@ -29,7 +29,7 @@ static int dump_selftest() {
     using Bytes = std::vector<std::uint8_t>;
     const std::size_t size = 64 * 1024;
     std::uint8_t header[32];
-    metrozero::canonical_header(header);
+    metrozero::canonical_header(metrozero::game::kReleases[0], header);
     Bytes rom(size, 0xFF);
     std::uint32_t x = 12345;
     for (std::size_t i = 0; i < size - 4096; ++i) { x = x * 1103515245u + 12345u; rom[i] = std::uint8_t(x >> 16); }
@@ -107,6 +107,7 @@ int main(int argc, char** argv) {
                 h.title.c_str(), h.game_code.c_str(), h.maker.c_str(), h.version,
                 r.rom.data.size(), r.rom.sha1.c_str(), r.rom.file_sha1.c_str(), r.rom.hash_matches ? "yes" : "no");
     if (!r.rom.fixes.empty()) std::printf("fixes=%s\n", r.rom.fixes.c_str());
+    if (r.rom.release) std::printf("release=%s\n", r.rom.release->id);
     if (!r.rom.other_release.empty()) std::printf("other_release=%s\n", r.rom.other_release.c_str());
     return r.rom.hash_matches ? 0 : 2;
 }

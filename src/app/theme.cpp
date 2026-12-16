@@ -2,10 +2,24 @@
 
 #include <imgui_internal.h>
 
+#include "app/i18n.h"
+
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
+#include <fstream>
+#include <iterator>
+#include <map>
+#include <string>
 #include <string_view>
 #include <unordered_map>
+#include <vector>
+
+// ImGui's copy of stb_truetype, compiled privately here to check which characters a system font
+// has (ImGui's own copy is static to imgui_draw.cpp).
+#define STBTT_STATIC
+#define STB_TRUETYPE_IMPLEMENTATION
+#include <imstb_truetype.h>
 
 extern const unsigned char metrozero_font_dmsans_regular[];
 extern const unsigned metrozero_font_dmsans_regular_size;
@@ -30,7 +44,195 @@ ImVec4 mix(const ImVec4& a, const ImVec4& b, float t) {
 }
 ImVec4 alpha(const ImVec4& c, float a) { return ImVec4(c.x, c.y, c.z, a); }
 
-ImFont* add_font(const unsigned char* data, unsigned size, float px, float scale) {
+// ---- characters DM Sans does not have -----------------------------------------------------
+// DM Sans covers Latin only. Russian, Japanese and Chinese text comes from a font installed with
+// the system, merged into each menu font for just the characters the current language uses
+// (i18n::glyph_text), so nothing large is bundled and the font atlas stays small.
+
+enum class Script { Cyrillic, Japanese, Chinese };
+
+struct SystemFont {
+    const char* path;  // absolute, or relative to %WINDIR%\Fonts on Windows
+    int index;         // face in a .ttc collection
+};
+
+// Candidates per script and weight, best first. Missing files are skipped.
+const std::vector<SystemFont>& candidates(Script script, bool bold) {
+#if defined(_WIN32)
+    static const std::vector<SystemFont> cyr = {{"segoeui.ttf", 0}, {"arial.ttf", 0}, {"tahoma.ttf", 0}};
+    static const std::vector<SystemFont> cyr_b = {{"segoeuib.ttf", 0}, {"arialbd.ttf", 0}, {"tahomabd.ttf", 0}};
+    static const std::vector<SystemFont> ja = {{"YuGothM.ttc", 0}, {"meiryo.ttc", 0}, {"msgothic.ttc", 0}};
+    static const std::vector<SystemFont> ja_b = {{"YuGothB.ttc", 0}, {"meiryob.ttc", 0}};
+    static const std::vector<SystemFont> zh = {{"msyh.ttc", 0}, {"simhei.ttf", 0}, {"simsun.ttc", 0}};
+    static const std::vector<SystemFont> zh_b = {{"msyhbd.ttc", 0}};
+#elif defined(__APPLE__)
+    static const std::vector<SystemFont> cyr = {{"/System/Library/Fonts/Supplemental/Arial.ttf", 0},
+                                                {"/System/Library/Fonts/Helvetica.ttc", 0},
+                                                {"/Library/Fonts/Arial Unicode.ttf", 0}};
+    static const std::vector<SystemFont> cyr_b = {{"/System/Library/Fonts/Supplemental/Arial Bold.ttf", 0},
+                                                  {"/System/Library/Fonts/Helvetica.ttc", 1}};
+    static const std::vector<SystemFont> ja = {{"/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc", 0},
+                                               {"/System/Library/Fonts/Hiragino Sans GB.ttc", 0},
+                                               {"/Library/Fonts/Arial Unicode.ttf", 0}};
+    static const std::vector<SystemFont> ja_b = {{"/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc", 0}};
+    static const std::vector<SystemFont> zh = {{"/System/Library/Fonts/Hiragino Sans GB.ttc", 0},
+                                               {"/System/Library/Fonts/STHeiti Light.ttc", 1},
+                                               {"/Library/Fonts/Arial Unicode.ttf", 0}};
+    static const std::vector<SystemFont> zh_b = {{"/System/Library/Fonts/Hiragino Sans GB.ttc", 2},
+                                                 {"/System/Library/Fonts/STHeiti Medium.ttc", 1}};
+#else
+    // Noto Sans CJK collections list the Japanese face first and Simplified Chinese third.
+    static const std::vector<SystemFont> cyr = {{"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 0},
+                                                {"/usr/share/fonts/dejavu/DejaVuSans.ttf", 0},
+                                                {"/usr/share/fonts/TTF/DejaVuSans.ttf", 0},
+                                                {"/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf", 0},
+                                                {"/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf", 0},
+                                                {"/usr/share/fonts/noto/NotoSans-Regular.ttf", 0},
+                                                {"/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 0}};
+    static const std::vector<SystemFont> cyr_b = {{"/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 0},
+                                                  {"/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf", 0},
+                                                  {"/usr/share/fonts/TTF/DejaVuSans-Bold.ttf", 0},
+                                                  {"/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf", 0},
+                                                  {"/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf", 0},
+                                                  {"/usr/share/fonts/noto/NotoSans-Bold.ttf", 0}};
+    static const std::vector<SystemFont> ja = {{"/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0},
+                                               {"/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc", 0},
+                                               {"/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc", 0},
+                                               {"/usr/share/fonts/OTF/NotoSansCJK-Regular.ttc", 0},
+                                               {"/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf", 0},
+                                               {"/usr/share/fonts/truetype/fonts-japanese-gothic.ttf", 0}};
+    static const std::vector<SystemFont> ja_b = {{"/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 0},
+                                                 {"/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc", 0},
+                                                 {"/usr/share/fonts/google-noto-cjk/NotoSansCJK-Bold.ttc", 0},
+                                                 {"/usr/share/fonts/OTF/NotoSansCJK-Bold.ttc", 0}};
+    static const std::vector<SystemFont> zh = {{"/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 2},
+                                               {"/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc", 2},
+                                               {"/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc", 2},
+                                               {"/usr/share/fonts/OTF/NotoSansCJK-Regular.ttc", 2},
+                                               {"/usr/share/fonts/truetype/wqy/wqy-microhei.ttc", 0},
+                                               {"/usr/share/fonts/wenquanyi/wqy-microhei/wqy-microhei.ttc", 0},
+                                               {"/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 0}};
+    static const std::vector<SystemFont> zh_b = {{"/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 2},
+                                                 {"/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc", 2},
+                                                 {"/usr/share/fonts/google-noto-cjk/NotoSansCJK-Bold.ttc", 2},
+                                                 {"/usr/share/fonts/OTF/NotoSansCJK-Bold.ttc", 2}};
+#endif
+    switch (script) {
+        case Script::Cyrillic: return bold ? cyr_b : cyr;
+        case Script::Japanese: return bold ? ja_b : ja;
+        default: return bold ? zh_b : zh;
+    }
+}
+
+// A loaded system font: the file's bytes (kept for the whole run, since ImGui reads them when it
+// builds the atlas, after apply() returns) and the face's offset in it.
+struct LoadedFont {
+    std::vector<unsigned char> data;
+    int offset = -1;  // -1: not usable
+    stbtt_fontinfo info{};
+    bool has(unsigned cp) const { return offset >= 0 && stbtt_FindGlyphIndex(&info, int(cp)) != 0; }
+};
+
+const LoadedFont* load_system_font(const SystemFont& f) {
+    static std::map<std::pair<std::string, int>, LoadedFont> cache;
+    std::string path = f.path;
+#if defined(_WIN32)
+    const char* windir = std::getenv("WINDIR");
+    path = std::string(windir && *windir ? windir : "C:\\Windows") + "\\Fonts\\" + path;
+#endif
+    auto [it, fresh] = cache.try_emplace({path, f.index});
+    LoadedFont& lf = it->second;
+    if (fresh) {
+        std::ifstream in(path, std::ios::binary);  // UTF-8 path; Windows font names are ASCII
+        if (in) lf.data.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+        if (!lf.data.empty()) {
+            const int off = stbtt_GetFontOffsetForIndex(lf.data.data(), f.index);
+            if (off >= 0 && stbtt_InitFont(&lf.info, lf.data.data(), off)) lf.offset = off;
+        }
+        if (lf.offset < 0) lf.data.clear();
+    }
+    return lf.offset >= 0 ? &lf : nullptr;
+}
+
+// The first installed font for a script and weight (bold falls back to the regular weight).
+const LoadedFont* system_font(Script script, bool bold) {
+    for (const SystemFont& f : candidates(script, bold))
+        if (const LoadedFont* lf = load_system_font(f)) return lf;
+    return bold ? system_font(script, false) : nullptr;
+}
+
+std::vector<unsigned> codepoints(std::string_view utf8) {
+    std::vector<unsigned> out;
+    for (std::size_t i = 0; i < utf8.size();) {
+        const unsigned char c = static_cast<unsigned char>(utf8[i]);
+        const int n = c < 0x80 ? 1 : (c >> 5) == 6 ? 2 : (c >> 4) == 14 ? 3 : (c >> 3) == 30 ? 4 : 1;
+        unsigned cp = n == 1 ? c : n == 2 ? (c & 0x1F) : n == 3 ? (c & 0x0F) : (c & 0x07);
+        for (int k = 1; k < n && i + k < utf8.size(); ++k) cp = (cp << 6) | (static_cast<unsigned char>(utf8[i + k]) & 0x3F);
+        i += std::size_t(n);
+        out.push_back(cp);
+    }
+    std::sort(out.begin(), out.end());
+    out.erase(std::unique(out.begin(), out.end()), out.end());
+    return out;
+}
+
+// Characters the menu fonts need beyond Latin (DM Sans) and the icons, for the current language.
+struct Extra {
+    std::vector<ImWchar> ranges;            // pairs, 0-terminated, for AddFont*
+    std::vector<Script> scripts;            // fonts to merge, in order
+};
+
+Extra extra_glyphs() {
+    Extra e;
+    bool cyr = false, cjk = false;
+    for (unsigned cp : codepoints(i18n::glyph_text())) {
+        if (cp < 0x0250 || (cp >= 0xE000 && cp <= 0xF8FF) || cp > 0xFFFF) continue;
+        cyr |= cp >= 0x0400 && cp <= 0x052F;
+        cjk |= cp >= 0x2E80;
+        if (!e.ranges.empty() && e.ranges.back() + 1 == cp) e.ranges.back() = ImWchar(cp);
+        else { e.ranges.push_back(ImWchar(cp)); e.ranges.push_back(ImWchar(cp)); }
+    }
+    if (e.ranges.empty()) return e;
+    e.ranges.push_back(0);
+    // The current language's own script first, so its characters take its font's shapes (the same
+    // character can look different in Japanese and Chinese fonts).
+    const std::string& lang = i18n::language();
+    if (lang == "ja") e.scripts = {Script::Japanese, Script::Chinese, Script::Cyrillic};
+    else if (lang == "zh-CN") e.scripts = {Script::Chinese, Script::Japanese, Script::Cyrillic};
+    else e.scripts = {Script::Cyrillic, Script::Chinese, Script::Japanese};
+    e.scripts.erase(std::remove_if(e.scripts.begin(), e.scripts.end(), [&](Script s) {
+                        return s == Script::Cyrillic ? !cyr : !cjk;
+                    }),
+                    e.scripts.end());
+    return e;
+}
+
+void merge_extra(const Extra& e, bool bold, float px, float scale) {
+    if (e.ranges.empty()) return;
+    ImGuiIO& io = ImGui::GetIO();
+    for (Script s : e.scripts) {
+        const LoadedFont* lf = system_font(s, bold);
+        if (!lf) continue;
+        ImFontConfig cfg;
+        cfg.FontDataOwnedByAtlas = false;
+        cfg.MergeMode = true;
+        cfg.FontNo = 0;
+        cfg.OversampleH = 1;
+        // Full CJK glyph sets at large menu scales would make a huge atlas: rasterize them at
+        // most about 2.5x and let them scale up from there.
+        cfg.RasterizerDensity = std::min(1.0f, 2.5f / std::max(scale, 0.01f));
+        // ImGui picks a face of a collection by its number.
+        for (int no = 0;; ++no) {
+            const int off = stbtt_GetFontOffsetForIndex(lf->data.data(), no);
+            if (off < 0) break;
+            if (off == lf->offset) { cfg.FontNo = no; break; }
+        }
+        io.Fonts->AddFontFromMemoryTTF(const_cast<unsigned char*>(lf->data.data()), int(lf->data.size()), px * scale,
+                                       &cfg, e.ranges.data());
+    }
+}
+
+ImFont* add_font(const unsigned char* data, unsigned size, float px, float scale, const Extra& extra, bool bold) {
     ImGuiIO& io = ImGui::GetIO();
     ImFontConfig cfg;
     cfg.FontDataOwnedByAtlas = false;
@@ -48,6 +250,7 @@ ImFont* add_font(const unsigned char* data, unsigned size, float px, float scale
     icons.GlyphOffset = ImVec2(0, px * 0.12f * scale);
     io.Fonts->AddFontFromMemoryTTF(const_cast<unsigned char*>(metrozero_font_lucide_icons),
                                    int(metrozero_font_lucide_icons_size), px * 0.95f * scale, &icons, icon_ranges);
+    merge_extra(extra, bold, px, scale);
     return f;
 }
 }  // namespace
@@ -58,10 +261,12 @@ void apply(float ui_scale) {
     // Fonts are rasterized at the menu scale times the pixel density and scaled back, so text
     // stays sharp at any size and on HiDPI screens.
     const float px = ui_scale > 0 ? ui_scale : 1.0f;
-    g_body = add_font(metrozero_font_dmsans_regular, metrozero_font_dmsans_regular_size, 17.0f, px);
-    g_small = add_font(metrozero_font_dmsans_regular, metrozero_font_dmsans_regular_size, 15.0f, px);
-    g_button = add_font(metrozero_font_dmsans_semibold, metrozero_font_dmsans_semibold_size, 17.0f, px);
-    g_title = add_font(metrozero_font_dmsans_bold, metrozero_font_dmsans_bold_size, 30.0f, px);
+    static Extra extra;  // static: ImGui reads the ranges when it builds the atlas
+    extra = extra_glyphs();
+    g_body = add_font(metrozero_font_dmsans_regular, metrozero_font_dmsans_regular_size, 17.0f, px, extra, false);
+    g_small = add_font(metrozero_font_dmsans_regular, metrozero_font_dmsans_regular_size, 15.0f, px, extra, false);
+    g_button = add_font(metrozero_font_dmsans_semibold, metrozero_font_dmsans_semibold_size, 17.0f, px, extra, true);
+    g_title = add_font(metrozero_font_dmsans_bold, metrozero_font_dmsans_bold_size, 30.0f, px, extra, true);
     io.FontDefault = g_body;
     io.FontGlobalScale = 1.0f / px;
 
@@ -131,6 +336,15 @@ void apply(float ui_scale) {
     col[ImGuiCol_TextLink] = c.accent;
     col[ImGuiCol_NavCursor] = c.highlight;
     col[ImGuiCol_ModalWindowDimBg] = alpha(mix(c.surface, ImVec4(0, 0, 0, 1), 0.5f), 0.6f);
+}
+
+bool can_show_language(const std::string& code) {
+    const Script s = code == "ru" ? Script::Cyrillic : code == "ja" ? Script::Japanese : Script::Chinese;
+    if (code != "ru" && code != "ja" && code != "zh-CN") return true;
+    // A test character the language's own text always uses.
+    const unsigned probe = s == Script::Cyrillic ? 0x0416 /* Ж */ : s == Script::Japanese ? 0x3042 /* あ */ : 0x4E2D /* 中 */;
+    const LoadedFont* f = system_font(s, false);
+    return f && f->has(probe);
 }
 
 ImFont* font_body() { return g_body; }
@@ -290,13 +504,34 @@ bool binding_cell(const char* id, const char* text, bool waiting, float width) {
     dl->AddRectFilled(a, b, u32(waiting ? c.accent_soft : hovered ? c.high : c.raised), rounding);
     dl->AddRect(a, b, u32(waiting ? c.accent : c.line), rounding, 0, 1.0f);
     if (focused) dl->AddRect(ImVec2(a.x - 3, a.y - 3), ImVec2(b.x + 3, b.y + 3), u32(c.highlight), rounding + 3, 0, 2.0f);
-    const bool none = !waiting && std::string_view(text) == "None";
+    const bool none = !waiting && std::string_view(text) == i18n::tr("None");
     const ImVec4 ink = waiting ? c.accent : none ? c.ink_faint : c.ink;
     const float ty = a.y + (h - ImGui::GetFontSize()) * 0.5f;
     const ImVec2 ta(a.x + style.FramePadding.x, ty), tb(b.x - style.FramePadding.x, b.y);
     ImGui::PushStyleColor(ImGuiCol_Text, ink);
     ImGui::RenderTextEllipsis(dl, ta, tb, tb.x, tb.x, text, nullptr, nullptr);
     ImGui::PopStyleColor();
+    return pressed;
+}
+
+bool text_button(const char* label, ImFont* font, float x) {
+    const Palette& c = palette();
+    if (font) ImGui::PushFont(font);
+    const char* end = ImGui::FindRenderedTextEnd(label);
+    const ImVec2 ts = ImGui::CalcTextSize(label, end);
+    const ImVec2 pad(6.0f, 2.0f);
+    const ImVec2 size(ts.x + pad.x * 2, ts.y + pad.y * 2);
+    if (x >= 0.0f) ImGui::SetCursorScreenPos(ImVec2(x - pad.x, ImGui::GetCursorScreenPos().y - pad.y));
+    else ImGui::SetCursorPosX((ImGui::GetWindowSize().x - size.x) * 0.5f);
+    const ImVec2 pos = ImGui::GetCursorScreenPos();
+    const bool pressed = nav_button(label, size);
+    const bool hovered = ImGui::IsItemHovered();
+    const bool focused = ImGui::IsItemFocused() && GImGui->NavCursorVisible;
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    const ImVec2 b(pos.x + size.x, pos.y + size.y);
+    if (focused) dl->AddRect(ImVec2(pos.x - 2, pos.y - 2), ImVec2(b.x + 2, b.y + 2), u32(c.highlight), 8.0f, 0, 2.0f);
+    dl->AddText(ImVec2(pos.x + pad.x, pos.y + pad.y), u32(hovered || focused ? c.ink : c.ink_faint), label, end);
+    if (font) ImGui::PopFont();
     return pressed;
 }
 

@@ -1,0 +1,2496 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+#: src/app/achievements.cpp:101
+msgid "Locked"
+msgstr "Заблокированы"
+
+#: src/app/achievements.cpp:101
+msgid "Unlocked"
+msgstr "Открыты"
+
+#: src/app/achievements.cpp:101
+msgid "Recently Unlocked"
+msgstr "Недавно открытые"
+
+#: src/app/achievements.cpp:101
+msgid "Active Challenges"
+msgstr "Активные испытания"
+
+#: src/app/achievements.cpp:101
+msgid "Almost There"
+msgstr "Почти получены"
+
+#: src/app/achievements.cpp:102
+msgid "Unsupported"
+msgstr "Не поддерживаются"
+
+#: src/app/achievements.cpp:102
+msgid "Unofficial"
+msgstr "Неофициальные"
+
+#: src/app/achievements.cpp:102
+msgid "Unlocks Not Synced to Server"
+msgstr "Не отправлены на сервер"
+
+#: src/app/achievements.cpp:228
+msgid "Enter your RetroAchievements username and password."
+msgstr "Введите имя пользователя и пароль RetroAchievements."
+
+#: src/app/achievements.cpp:257
+msgid "Signed in, but the login could not be saved; you will be asked again next time."
+msgstr "Вход выполнен, но сохранить данные входа не удалось; в следующий раз потребуется войти снова."
+
+#: src/app/achievements.cpp:261
+msgid "Signed in to RetroAchievements"
+msgstr "Выполнен вход в RetroAchievements"
+
+#: src/app/achievements.cpp:261
+msgid "{0}, {1} points"
+msgstr "{0}, очков: {1}"
+
+#: src/app/achievements.cpp:271
+msgid "Sign-in failed: {0}"
+msgstr "Ошибка входа: {0}"
+
+#: src/app/achievements.cpp:273
+msgid "Could not sign in: {0}"
+msgstr "Не удалось войти: {0}"
+
+#: src/app/achievements.cpp:283
+msgid "Signed out."
+msgstr "Вы вышли из аккаунта."
+
+#: src/app/achievements.cpp:291
+msgid "Loading achievements..."
+msgstr "Загрузка достижений..."
+
+#: src/app/achievements.cpp:305
+msgid "RetroAchievements does not know this ROM (MD5 {0})."
+msgstr "RetroAchievements не знает этот ROM (MD5 {0})."
+
+#: src/app/achievements.cpp:309
+msgid "Could not load achievements: {0}"
+msgstr "Не удалось загрузить достижения: {0}"
+
+#: src/app/achievements.cpp:318
+msgid "This game has no achievements yet."
+msgstr "У этой игры пока нет достижений."
+
+#: src/app/achievements.cpp:320
+msgid "{0} of {1} achievements unlocked (hardcore)"
+msgstr "Открыто достижений: {0} из {1} (хардкор)"
+
+#: src/app/achievements.cpp:321
+msgid "{0} of {1} achievements unlocked"
+msgstr "Открыто достижений: {0} из {1}"
+
+#: src/app/achievements.cpp:329
+msgid "Hardcore mode"
+msgstr "Режим хардкор"
+
+#: src/app/achievements.cpp:329
+msgid "Restarting the game so achievements can be earned."
+msgstr "Игра перезапускается, чтобы можно было получать достижения."
+
+#: src/app/achievements.cpp:348
+msgid "1 point."
+msgstr "1 очко."
+
+#: src/app/achievements.cpp:348
+msgid "{0} points."
+msgstr "Очков: {0}."
+
+#: src/app/achievements.cpp:355
+msgid "Mastered {0}"
+msgstr "Освоено: {0}"
+
+#: src/app/achievements.cpp:355
+msgid "Completed {0}"
+msgstr "Пройдено: {0}"
+
+#: src/app/achievements.cpp:355
+msgid "the game"
+msgstr "игра"
+
+#: src/app/achievements.cpp:356
+msgid "Every achievement unlocked. Congratulations!"
+msgstr "Все достижения открыты. Поздравляем!"
+
+#: src/app/achievements.cpp:362
+msgid "a set"
+msgstr "набор"
+
+#: src/app/achievements.cpp:363
+msgid "Every achievement in this set unlocked."
+msgstr "Все достижения этого набора открыты."
+
+#: src/app/achievements.cpp:373
+msgid "Progress: {0}"
+msgstr "Прогресс: {0}"
+
+#: src/app/achievements.cpp:379
+msgid "Leaderboard attempt started"
+msgstr "Попытка для таблицы лидеров начата"
+
+#: src/app/achievements.cpp:382
+msgid "Leaderboard attempt failed"
+msgstr "Попытка для таблицы лидеров не удалась"
+
+#: src/app/achievements.cpp:386
+msgid "Submitted {0}"
+msgstr "Отправлено: {0}"
+
+#: src/app/achievements.cpp:391
+msgid "Rank {0} of {1}"
+msgstr "Место {0} из {1}"
+
+#: src/app/achievements.cpp:400
+msgid "RetroAchievements error"
+msgstr "Ошибка RetroAchievements"
+
+#: src/app/achievements.cpp:401
+msgid "The server refused a request."
+msgstr "Сервер отклонил запрос."
+
+#: src/app/achievements.cpp:405
+msgid "RetroAchievements is offline"
+msgstr "RetroAchievements недоступен"
+
+#: src/app/achievements.cpp:405
+msgid "Unlocks are kept and sent when the connection is back."
+msgstr "Открытые достижения сохранены и будут отправлены, когда связь восстановится."
+
+#: src/app/achievements.cpp:409
+msgid "RetroAchievements is back online"
+msgstr "RetroAchievements снова доступен"
+
+#: src/app/achievements.cpp:409
+msgid "Pending unlocks were sent."
+msgstr "Ожидавшие достижения отправлены."
+
+#: src/app/achievements.cpp:505
+msgid "Sign in with your RetroAchievements account to earn achievements while you play."
+msgstr "Войдите в аккаунт RetroAchievements, чтобы получать достижения во время игры."
+
+#: src/app/achievements.cpp:510
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: src/app/achievements.cpp:512
+msgid "Password"
+msgstr "Пароль"
+
+#: src/app/achievements.cpp:514
+msgid "Signing in..."
+msgstr "Вход..."
+
+#: src/app/achievements.cpp:514
+msgid "Sign in"
+msgstr "Войти"
+
+#: src/app/achievements.cpp:518
+msgid "Create an account"
+msgstr "Создать аккаунт"
+
+#: src/app/achievements.cpp:521
+msgid "Your password goes only to retroachievements.org and is never saved. MetroZero keeps\njust the sign-in token, in {0}."
+msgstr "Пароль отправляется только на retroachievements.org и нигде не сохраняется. MetroZero хранит\nлишь токен входа — в {0}."
+
+#: src/app/achievements.cpp:531
+msgid "Start the game to see its achievements."
+msgstr "Запустите игру, чтобы увидеть её достижения."
+
+#: src/app/achievements.cpp:536
+msgid "Try again"
+msgstr "Повторить"
+
+#: src/app/achievements.cpp:545
+msgid "{0} has no achievements yet."
+msgstr "{0}: достижений пока нет."
+
+#: src/app/achievements.cpp:545
+msgid "This game"
+msgstr "Эта игра"
+
+#: src/app/achievements.cpp:548
+msgid "{0}: {1} of {2} unlocked, {3} of {4} points"
+msgstr "{0}: открыто {1} из {2}, очков {3} из {4}"
+
+#: src/app/achievements.cpp:548
+msgid "Game"
+msgstr "Игра"
+
+#: src/app/achievements.cpp:583
+msgid "1 pt"
+msgstr "1 очк."
+
+#: src/app/achievements.cpp:583
+msgid "{0} pts"
+msgstr "{0} очк."
+
+#: src/app/achievements.cpp:607
+msgid "No network library was found, so RetroAchievements cannot connect."
+msgstr "Сетевая библиотека не найдена, поэтому RetroAchievements не может подключиться."
+
+#: src/app/achievements.cpp:611
+msgid "Achievements on"
+msgstr "Достижения включены"
+
+#: src/app/achievements.cpp:611
+msgid "Earn achievements while playing"
+msgstr "Получать достижения во время игры"
+
+#: src/app/achievements.cpp:629
+msgid "Saved account: {0}"
+msgstr "Сохранённый аккаунт: {0}"
+
+#: src/app/achievements.cpp:633
+msgid "Use another account"
+msgstr "Другой аккаунт"
+
+#: src/app/achievements.cpp:646
+msgid "{0}, {1} points ({2} softcore)"
+msgstr "{0}, очков: {1} (софткор: {2})"
+
+#: src/app/achievements.cpp:651
+msgid "Options"
+msgstr "Параметры"
+
+#: src/app/achievements.cpp:651
+msgid "Sign out"
+msgstr "Выйти"
+
+#: src/app/achievements.cpp:686
+msgid "Hardcore unlocks are worth more and are marked on your profile. Loading save\nstates is turned off while it is on (your battery save still works)."
+msgstr "Достижения в хардкоре ценятся выше и отмечаются в профиле. Пока режим включён,\nзагрузка состояний отключена (обычное сохранение игры работает)."
+
+#: src/app/achievements.cpp:689
+msgid "RetroAchievements does not accept hardcore unlocks from MetroZero yet."
+msgstr "RetroAchievements пока не принимает достижения в хардкоре от MetroZero."
+
+#: src/app/achievements.cpp:693
+msgid "Show a notification when an achievement unlocks"
+msgstr "Показывать уведомление при открытии достижения"
+
+#: src/app/achievements.cpp:695
+msgid "Show progress updates"
+msgstr "Показывать прогресс"
+
+#: src/app/achievements.cpp:697
+msgid "Show leaderboard notices"
+msgstr "Показывать уведомления таблиц лидеров"
+
+#: src/app/achievements.cpp:701
+msgid "Turn on hardcore?"
+msgstr "Включить хардкор?"
+
+#: src/app/achievements.cpp:705
+msgid "The game restarts from the beginning. Your battery save is kept."
+msgstr "Игра начнётся сначала. Сохранение игры останется."
+
+#: src/app/achievements.cpp:706
+msgid "Restart in hardcore"
+msgstr "Перезапустить в хардкоре"
+
+#: src/app/achievements.cpp:712
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/app/achievements.cpp:805
+msgid "Loading save states is off in RetroAchievements hardcore mode."
+msgstr "В режиме хардкор RetroAchievements загрузка состояний отключена."
+
+#: src/app/app.cpp:119
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: src/app/app.cpp:355
+msgid "States"
+msgstr "Состояния"
+
+#: src/app/app.cpp:356
+msgid "Cheats/Mods"
+msgstr "Читы/моды"
+
+#: src/app/app.cpp:364
+msgid "Achievements"
+msgstr "Достижения"
+
+#: src/app/app.cpp:378
+msgid "Save state slot: {0}"
+msgstr "Слот состояния: {0}"
+
+#: src/app/app.cpp:378
+msgid "Save state slot: {0} (empty)"
+msgstr "Слот состояния: {0} (пусто)"
+
+#: src/app/app.cpp:382
+msgid "Updates"
+msgstr "Обновления"
+
+#: src/app/app.cpp:383
+msgid "About"
+msgstr "О программе"
+
+#: src/app/app.cpp:387
+msgid "An unofficial project. Not affiliated with Nintendo."
+msgstr "Неофициальный проект. Не связан с Nintendo."
+
+#: src/app/app.cpp:389
+msgid "Open in your browser"
+msgstr "Открыть в браузере"
+
+#: src/app/app.cpp:401
+msgid "MetroZero license (MIT)"
+msgstr "Лицензия MetroZero (MIT)"
+
+#: src/app/app.cpp:402
+msgid "Third-party notices"
+msgstr "Сторонние компоненты"
+
+#: src/app/app.cpp:403
+msgid "DM Sans font license (SIL OFL 1.1)"
+msgstr "Лицензия шрифта DM Sans (SIL OFL 1.1)"
+
+#: src/app/app.cpp:404
+msgid "GNU GPL version 3 (xBRZ, and this build as a whole)"
+msgstr "GNU GPL версии 3 (xBRZ и эта сборка в целом)"
+
+#: src/app/app.cpp:442
+msgid "The saved ROM changed since it was chosen. Please choose it again."
+msgstr "Сохранённый ROM изменился с момента выбора. Выберите его заново."
+
+#: src/app/app.cpp:465
+msgid "Game Boy Advance ROM"
+msgstr "ROM Game Boy Advance"
+
+#: src/app/app.cpp:466
+msgid "All files"
+msgstr "Все файлы"
+
+#: src/app/app.cpp:498
+msgid "The BIOS file is not the retail GBA BIOS; using the built-in BIOS."
+msgstr "Файл BIOS не является оригинальным BIOS GBA; используется встроенный BIOS."
+
+#: src/app/app.cpp:538
+msgid "F1 or Esc: settings menu"
+msgstr "F1 или Esc: меню настроек"
+
+#: src/app/app.cpp:909
+msgid "{0}, native on your computer"
+msgstr "{0} нативно на вашем компьютере"
+
+#: src/app/app.cpp:912
+msgid "To play, choose your own copy of the game: a ROM file dumped from your cartridge of {0}. The USA, European, Japanese and Chinese releases and the Russian translation all work."
+msgstr "Чтобы играть, выберите свою копию игры: файл ROM, снятый с вашего картриджа {0}. Подходят американская, европейская, японская и китайская версии, а также русский перевод."
+
+#: src/app/app.cpp:916
+msgid "MetroZero only remembers where the file is. It never copies, uploads or changes it."
+msgstr "MetroZero запоминает только расположение файла. Он никогда не копирует, не загружает в сеть и не изменяет его."
+
+#: src/app/app.cpp:922
+msgid "Choose ROM..."
+msgstr "Выбрать ROM..."
+
+#: src/app/app.cpp:931
+msgid "Quit"
+msgstr "Выход"
+
+#: src/app/app.cpp:938
+msgid "Controller disconnected"
+msgstr "Контроллер отключён"
+
+#: src/app/app.cpp:939
+msgid "Controller connected: {0}"
+msgstr "Контроллер подключён: {0}"
+
+#: src/app/app.cpp:952
+msgid "just now"
+msgstr "только что"
+
+#: src/app/app.cpp:953
+msgid "1 minute ago"
+msgstr "1 минуту назад"
+
+#: src/app/app.cpp:953
+msgid "{0} minutes ago"
+msgstr "{0} мин. назад"
+
+#: src/app/app.cpp:954
+msgid "1 hour ago"
+msgstr "1 час назад"
+
+#: src/app/app.cpp:954
+msgid "{0} hours ago"
+msgstr "{0} ч. назад"
+
+#: src/app/app.cpp:955
+msgid "1 day ago"
+msgstr "1 день назад"
+
+#: src/app/app.cpp:955
+msgid "{0} days ago"
+msgstr "{0} дн. назад"
+
+#: src/app/app.cpp:963
+msgid "What's new in MetroZero {0}"
+msgstr "Что нового в MetroZero {0}"
+
+#: src/app/app.cpp:990
+msgid "VERSION {0}"
+msgstr "ВЕРСИЯ {0}"
+
+#: src/app/app.cpp:1065
+msgid "Resume"
+msgstr "Продолжить"
+
+#: src/app/app.cpp:1067
+msgid "Restart"
+msgstr "Перезапустить"
+
+#: src/app/app.cpp:1073
+msgid "Continue"
+msgstr "Продолжить"
+
+#: src/app/app.cpp:1076
+msgid "Play from the title screen"
+msgstr "Играть с титульного экрана"
+
+#: src/app/app.cpp:1079
+msgid "Play"
+msgstr "Играть"
+
+#: src/app/app.cpp:1083
+msgid "Settings"
+msgstr "Настройки"
+
+#: src/app/app.cpp:1114
+msgid "ROM verified"
+msgstr "ROM проверен"
+
+#: src/app/app.cpp:1116
+msgid "Saved {0}"
+msgstr "Сохранено: {0}"
+
+#: src/app/app.cpp:1149
+msgid "Automatic ({0})"
+msgstr "Автоматически ({0})"
+
+#: src/app/app.cpp:1214
+msgid "unbound"
+msgstr "не назначено"
+
+#: src/app/app.cpp:1217
+msgid "{0} save  {1} new  {2} load  {3}/{4} slot"
+msgstr "{0} сохр.  {1} новый  {2} загр.  {3}/{4} слот"
+
+#: src/app/app.cpp:1220
+msgid "save {0}; save to new slot {1}; load {2}; previous slot {3}; next slot {4}"
+msgstr "сохранить: {0}; сохранить в новый слот: {1}; загрузить: {2}; предыдущий слот: {3}; следующий слот: {4}"
+
+#: src/app/app.cpp:1253
+msgid "Slot {0} overwritten"
+msgstr "Слот {0} перезаписан"
+
+#: src/app/app.cpp:1253
+msgid "State saved to slot {0}"
+msgstr "Состояние сохранено в слот {0}"
+
+#: src/app/app.cpp:1255
+msgid "Could not save the state"
+msgstr "Не удалось сохранить состояние"
+
+#: src/app/app.cpp:1256
+msgid "Overwrote {0}."
+msgstr "Перезаписано: {0}."
+
+#: src/app/app.cpp:1256
+msgid "Saved to {0}."
+msgstr "Сохранено: {0}."
+
+#: src/app/app.cpp:1269
+msgid "All {0} slots are full. Delete one in the States tab, or save over the current slot."
+msgstr "Все слоты ({0}) заняты. Удалите один на вкладке «Состояния» или сохраните поверх текущего слота."
+
+#: src/app/app.cpp:1271
+msgid "No empty slot"
+msgstr "Нет свободного слота"
+
+#: src/app/app.cpp:1298
+msgid "{0} is empty."
+msgstr "{0}: пусто."
+
+#: src/app/app.cpp:1309
+msgid "Could not load the state"
+msgstr "Не удалось загрузить состояние"
+
+#: src/app/app.cpp:1318
+msgid "State loaded from slot {0}"
+msgstr "Состояние загружено из слота {0}"
+
+#: src/app/app.cpp:1319
+msgid "Loaded {0}."
+msgstr "Загружено: {0}."
+
+#: src/app/app.cpp:1340
+msgid "{0}: {1}"
+msgstr "{0}: {1}"
+
+#: src/app/app.cpp:1345
+msgid "No ROM is chosen yet."
+msgstr "ROM ещё не выбран."
+
+#: src/app/app.cpp:1360
+msgid "Couldn't auto-load the save state"
+msgstr "Не удалось автоматически загрузить состояние"
+
+#: src/app/app.cpp:1360
+msgid "Couldn't start the game"
+msgstr "Не удалось запустить игру"
+
+#: src/app/app.cpp:1377
+msgid "Choose your ROM first (Game tab)."
+msgstr "Сначала выберите ROM (вкладка «Игра»)."
+
+#: src/app/app.cpp:1380
+msgid "Shortcuts in game: {0}. Current: {1}. Change them in Controls."
+msgstr "Сочетания клавиш в игре: {0}. Текущий: {1}. Изменить их можно в разделе «Управление»."
+
+#: src/app/app.cpp:1383
+msgid "Undo last load"
+msgstr "Отменить последнюю загрузку"
+
+#: src/app/app.cpp:1388
+msgid "Went back to before the last load."
+msgstr "Возврат к состоянию до последней загрузки."
+
+#: src/app/app.cpp:1393
+msgid "Show folder"
+msgstr "Показать папку"
+
+#: src/app/app.cpp:1396
+msgid "Save to new slot"
+msgstr "Сохранить в новый слот"
+
+#: src/app/app.cpp:1400
+msgid "Overwrite the current slot"
+msgstr "Перезаписать текущий слот"
+
+#: src/app/app.cpp:1400
+msgid "Save to a new slot each time"
+msgstr "Каждый раз сохранять в новый слот"
+
+#: src/app/app.cpp:1402
+msgid "Save state shortcut:"
+msgstr "Клавиша сохранения состояния:"
+
+#: src/app/app.cpp:1447
+msgid "Unusable"
+msgstr "Непригодно"
+
+#: src/app/app.cpp:1447
+msgid "Empty"
+msgstr "Пусто"
+
+#: src/app/app.cpp:1466
+msgid "%b %d, %H:%M"
+msgstr "%d.%m, %H:%M"
+
+#: src/app/app.cpp:1467
+msgid "{0}  |  {1} played"
+msgstr "{0}  |  в игре: {1}"
+
+#: src/app/app.cpp:1469
+msgid "No state saved yet"
+msgstr "Состояние ещё не сохранено"
+
+#: src/app/app.cpp:1477
+msgid "Save"
+msgstr "Сохранить"
+
+#: src/app/app.cpp:1481
+msgid "Load"
+msgstr "Загрузить"
+
+#: src/app/app.cpp:1490
+msgid "Rename..."
+msgstr "Переименовать..."
+
+#: src/app/app.cpp:1494
+msgid "Export..."
+msgstr "Экспорт..."
+
+#: src/app/app.cpp:1497
+msgid "MetroZero save state"
+msgstr "Состояние MetroZero"
+
+#: src/app/app.cpp:1507
+msgid "Import into this slot..."
+msgstr "Импортировать в этот слот..."
+
+#: src/app/app.cpp:1520
+msgid "Delete..."
+msgstr "Удалить..."
+
+#: src/app/app.cpp:1532
+msgid "Rename state"
+msgstr "Переименовать состояние"
+
+#: src/app/app.cpp:1534
+msgid "Label for {0}:"
+msgstr "Название для «{0}»:"
+
+#: src/app/app.cpp:1548
+msgid "Delete state?"
+msgstr "Удалить состояние?"
+
+#: src/app/app.cpp:1550
+msgid "Delete {0}? It is moved to the Trash."
+msgstr "Удалить «{0}»? Файл будет перемещён в корзину."
+
+#: src/app/app.cpp:1551
+msgid "Delete"
+msgstr "Удалить"
+
+#: src/app/app.cpp:1554
+msgid "{0} moved to the Trash."
+msgstr "{0}: перемещено в корзину."
+
+#: src/app/app.cpp:1575
+msgid "Could not read {0}"
+msgstr "Не удалось прочитать {0}"
+
+#: src/app/app.cpp:1594
+msgid "Could not write the save file {0}"
+msgstr "Не удалось записать файл сохранения {0}"
+
+#: src/app/app.cpp:1604
+msgid "Imported {0}."
+msgstr "Импортировано: {0}."
+
+#: src/app/app.cpp:1605
+msgid "Imported {0}. The previous save was backed up."
+msgstr "Импортировано: {0}. Предыдущее сохранение сохранено в резервную копию."
+
+#: src/app/app.cpp:1606
+msgid "The game was restarted."
+msgstr "Игра перезапущена."
+
+#: src/app/app.cpp:1617
+msgid "There is no save to export yet. Play the game first."
+msgstr "Экспортировать пока нечего. Сначала поиграйте."
+
+#: src/app/app.cpp:1624
+msgid "Could not write {0}"
+msgstr "Не удалось записать {0}"
+
+#: src/app/app.cpp:1627
+msgid "Exported to {0} (raw 32 KiB, works in mGBA, VBA-M and RetroArch)."
+msgstr "Экспортировано в {0} (raw 32 KiB, подходит для mGBA, VBA-M и RetroArch)."
+
+#: src/app/app.cpp:1632
+msgid "Saves"
+msgstr "Сохранения"
+
+#: src/app/app.cpp:1635
+msgid "Show save folder"
+msgstr "Показать папку сохранений"
+
+#: src/app/app.cpp:1641
+msgid "Import save..."
+msgstr "Импорт сохранения..."
+
+#: src/app/app.cpp:1644
+msgid "Game saves"
+msgstr "Сохранения игры"
+
+#: src/app/app.cpp:1654
+msgid "Export save..."
+msgstr "Экспорт сохранения..."
+
+#: src/app/app.cpp:1657
+msgid "Game save"
+msgstr "Сохранение игры"
+
+#: src/app/app.cpp:1667
+msgid "Restore backup..."
+msgstr "Восстановить из копии..."
+
+#: src/app/app.cpp:1670
+msgid "Imports .sav / .srm battery saves from mGBA, VBA-M, RetroArch and others."
+msgstr "Импортирует сохранения .sav / .srm из mGBA, VBA-M, RetroArch и других эмуляторов."
+
+#: src/app/app.cpp:1678
+msgid "Replace your save?"
+msgstr "Заменить сохранение?"
+
+#: src/app/app.cpp:1683
+msgid "Use {0} as your save?"
+msgstr "Использовать как сохранение: {0}?"
+
+#: src/app/app.cpp:1685
+msgid "Your current save is backed up first (the last 10 are kept)."
+msgstr "Сначала текущее сохранение будет скопировано в резервную копию (хранятся последние 10)."
+
+#: src/app/app.cpp:1687
+msgid "Importing restarts the game; unsaved progress is lost."
+msgstr "Импорт перезапустит игру; несохранённый прогресс будет потерян."
+
+#: src/app/app.cpp:1691
+msgid "Replace save"
+msgstr "Заменить сохранение"
+
+#: src/app/app.cpp:1704
+msgid "Restore a backup"
+msgstr "Восстановить резервную копию"
+
+#: src/app/app.cpp:1710
+msgid "No backups yet. One is made every time a save is replaced."
+msgstr "Резервных копий пока нет. Копия создаётся при каждой замене сохранения."
+
+#: src/app/app.cpp:1723
+msgid "the backup from {0}"
+msgstr "резервная копия от {0}"
+
+#: src/app/app.cpp:1723
+msgid "backup"
+msgstr "резервная копия"
+
+#: src/app/app.cpp:1750
+msgid "Rewind is turned off (F1 > Controls)"
+msgstr "Перемотка назад отключена (F1 > Управление)"
+
+#: src/app/app.cpp:1751
+msgid "Rewind is off in RetroAchievements hardcore mode"
+msgstr "Перемотка назад отключена в режиме хардкор RetroAchievements"
+
+#: src/app/app.cpp:1766
+msgid "<< Rewind"
+msgstr "<< Перемотка"
+
+#: src/app/app.cpp:1766
+msgid "<< Rewind (no older history)"
+msgstr "<< Перемотка (более ранней истории нет)"
+
+#: src/app/app.cpp:1767
+msgid ">> Fast forward {0}x"
+msgstr ">> Ускорение {0}x"
+
+#: src/app/app.cpp:1779
+msgid "Supplies"
+msgstr "Припасы"
+
+#: src/app/app.cpp:1784
+msgid "Unlimited health"
+msgstr "Бесконечное здоровье"
+
+#: src/app/app.cpp:1784
+msgid "Energy stays full, so damage never drains it."
+msgstr "Энергия всегда полная, урон её не расходует."
+
+#: src/app/app.cpp:1785
+msgid "Unlimited missiles"
+msgstr "Бесконечные ракеты"
+
+#: src/app/app.cpp:1785
+msgid "Missiles refill as fast as you fire them. Does not unlock them early."
+msgstr "Ракеты пополняются по мере стрельбы. Не открывает их досрочно."
+
+#: src/app/app.cpp:1786
+msgid "Unlimited super missiles"
+msgstr "Бесконечные суперракеты"
+
+#: src/app/app.cpp:1786
+msgid "Super missiles refill as fast as you fire them. Does not unlock them early."
+msgstr "Суперракеты пополняются по мере стрельбы. Не открывает их досрочно."
+
+#: src/app/app.cpp:1787
+msgid "Unlimited power bombs"
+msgstr "Бесконечные мощные бомбы"
+
+#: src/app/app.cpp:1787
+msgid "Power bombs refill after each one. Does not unlock them early."
+msgstr "Мощные бомбы пополняются после каждой. Не открывает их досрочно."
+
+#: src/app/app.cpp:1801
+msgid "Cheats and mods are off while RetroAchievements hardcore mode is on."
+msgstr "Читы и моды отключены, пока включён режим хардкор RetroAchievements."
+
+#: src/app/app.cpp:1802
+msgid "Supplies refill up to your current maximum. Cheats stay on until you turn them off."
+msgstr "Припасы пополняются до текущего максимума. Читы действуют, пока вы их не отключите."
+
+#: src/app/app.cpp:1806
+msgid "Mods"
+msgstr "Моды"
+
+#: src/app/app.cpp:1810
+msgid "Auto Morph Ball"
+msgstr "Автоматическая Морфосфера"
+
+#: src/app/app.cpp:1812
+msgid "Run into a Morph Ball tunnel and Samus rolls in on her own. Needs the Morph Ball."
+msgstr "Подбегите к туннелю для Морфосферы, и Самус сама закатится в него. Нужна Морфосфера."
+
+#: src/app/app.cpp:1828
+msgid "Redux Mode"
+msgstr "Режим Redux"
+
+#: src/app/app.cpp:1836
+msgid "Custom"
+msgstr "Свой"
+
+#: src/app/app.cpp:1839
+msgid "Quality-of-life tweaks for the original game. Change them any time, even mid-game."
+msgstr "Улучшения удобства для оригинальной игры. Их можно менять в любой момент, даже посреди игры."
+
+#: src/app/app.cpp:1849
+msgid "Not available for this ROM."
+msgstr "Недоступно для этого ROM."
+
+#: src/app/app.cpp:1858
+msgid "Inspired by Metroid Zero Mission Redux by ShadowOne333 and the community hacks it collects. These are MetroZero's own versions; no Redux files are used."
+msgstr "Вдохновлено Metroid Zero Mission Redux от ShadowOne333 и собранными в нём хаками сообщества. Это собственные версии MetroZero; файлы Redux не используются."
+
+#: src/app/app.cpp:1867
+msgid "Game ROM"
+msgstr "ROM игры"
+
+#: src/app/app.cpp:1869
+msgid "{0}, verified"
+msgstr "{0}, проверен"
+
+#: src/app/app.cpp:1872
+msgid "{0} [{1}] rev {2}"
+msgstr "{0} [{1}] ред. {2}"
+
+#: src/app/app.cpp:1879
+msgid "Your file was a different dump of the same cartridge. {0}."
+msgstr "Ваш файл был другим дампом того же картриджа. {0}."
+
+#: src/app/app.cpp:1884
+msgid "No ROM chosen"
+msgstr "ROM не выбран"
+
+#: src/app/app.cpp:1886
+msgid "Change ROM..."
+msgstr "Сменить ROM..."
+
+#: src/app/app.cpp:1893
+msgid "Startup"
+msgstr "Запуск"
+
+#: src/app/app.cpp:1895
+msgid "Auto-load save state on launch"
+msgstr "Автозагрузка состояния при запуске"
+
+#: src/app/app.cpp:1896
+msgid "Opening MetroZero goes straight back to where you left off (your most recent save state)."
+msgstr "При открытии MetroZero вы сразу вернётесь туда, где остановились (последнее сохранённое состояние)."
+
+#: src/app/app.cpp:1897
+msgid "Hold Shift while opening MetroZero to see this menu instead."
+msgstr "Чтобы вместо этого увидеть это меню, удерживайте Shift при открытии MetroZero."
+
+#: src/app/app.cpp:1901
+msgid "BIOS (optional)"
+msgstr "BIOS (необязательно)"
+
+#: src/app/app.cpp:1907
+msgid "The BIOS file could not be read; using the built-in BIOS."
+msgstr "Не удалось прочитать файл BIOS; используется встроенный BIOS."
+
+#: src/app/app.cpp:1910
+msgid "Built-in BIOS. No file is needed."
+msgstr "Встроенный BIOS. Файл не нужен."
+
+#: src/app/app.cpp:1914
+msgid "Retail GBA BIOS verified: the Game Boy logo plays when the game starts, and the game runs on this BIOS."
+msgstr "Оригинальный BIOS GBA проверен: при запуске игры показывается логотип Game Boy, и игра работает на этом BIOS."
+
+#: src/app/app.cpp:1919
+msgid "Use a BIOS file..."
+msgstr "Использовать файл BIOS..."
+
+#: src/app/app.cpp:1919
+msgid "Use the built-in BIOS"
+msgstr "Использовать встроенный BIOS"
+
+#: src/app/app.cpp:1924
+msgid "Takes effect the next time the game starts."
+msgstr "Вступит в силу при следующем запуске игры."
+
+#: src/app/app.cpp:1926
+msgid "Shortcut"
+msgstr "Ярлык"
+
+#: src/app/app.cpp:1927
+msgid "A shortcut starts the game directly, skipping the launcher."
+msgstr "Ярлык запускает игру напрямую, минуя лаунчер."
+
+#: src/app/app.cpp:1934
+msgid "Applications"
+msgstr "Программы"
+
+#: src/app/app.cpp:1936
+msgid "Start menu"
+msgstr "Меню «Пуск»"
+
+#: src/app/app.cpp:1938
+msgid "applications menu"
+msgstr "меню приложений"
+
+#: src/app/app.cpp:1949
+msgid "Desktop"
+msgstr "Рабочий стол"
+
+#: src/app/app.cpp:1951
+msgid "Update {0} shortcut"
+msgstr "Обновить ярлык: {0}"
+
+#: src/app/app.cpp:1951
+msgid "Add to {0}"
+msgstr "Добавить: {0}"
+
+#: src/app/app.cpp:1962
+msgid "Remove"
+msgstr "Удалить"
+
+#: src/app/app.cpp:1962
+msgid "Remove shortcut"
+msgstr "Удалить ярлык"
+
+#: src/app/app.cpp:1973
+msgid "Replace existing item?"
+msgstr "Заменить существующий объект?"
+
+#: src/app/app.cpp:1978
+msgid "already exists and was not made by MetroZero."
+msgstr "— этот объект уже существует и создан не MetroZero."
+
+#: src/app/app.cpp:1979
+msgid "Replace it? The existing item is moved to the Trash."
+msgstr "Заменить его? Существующий объект будет перемещён в корзину."
+
+#: src/app/app.cpp:1980
+msgid "Replace"
+msgstr "Заменить"
+
+#: src/app/app.cpp:1985
+msgid "Keep it"
+msgstr "Оставить"
+
+#: src/app/app.cpp:1986
+msgid "Left the existing item alone."
+msgstr "Существующий объект оставлен без изменений."
+
+#: src/app/app.cpp:2117
+msgid "Exported {0}."
+msgstr "Экспортировано: {0}."
+
+#: src/app/app.cpp:2124
+msgid "Imported into {0}."
+msgstr "Импортировано в {0}."
+
+#: src/app/app.cpp:2133
+msgid "Could not read that BIOS file."
+msgstr "Не удалось прочитать этот файл BIOS."
+
+#: src/app/app.cpp:2135
+msgid "BIOS set. It is used the next time the game starts."
+msgstr "BIOS выбран. Он будет использован при следующем запуске игры."
+
+#: src/app/credentials.cpp:77
+msgid "your macOS Keychain"
+msgstr "связке ключей macOS"
+
+#: src/app/credentials.cpp:111
+msgid "Windows Credential Manager"
+msgstr "диспетчере учётных данных Windows"
+
+#: src/app/credentials.cpp:146
+msgid "a private file in the settings folder"
+msgstr "отдельном файле в папке настроек"
+
+#: src/app/http.cpp:74
+msgid "Bad URL"
+msgstr "Неверный URL"
+
+#: src/app/http.cpp:112
+msgid "Could not reach the server (WinHTTP error {0})"
+msgstr "Не удалось связаться с сервером (ошибка WinHTTP {0})"
+
+#: src/app/http.cpp:185
+msgid "Could not start a network request"
+msgstr "Не удалось начать сетевой запрос"
+
+#: src/app/http.cpp:213
+msgid "Could not reach the server ({0})"
+msgstr "Не удалось связаться с сервером ({0})"
+
+#: src/app/http.cpp:254
+msgid "No network library was found on this system"
+msgstr "В этой системе не найдена сетевая библиотека"
+
+#: src/app/platform.cpp:87
+msgid "Windows could not create a shortcut object."
+msgstr "Windows не удалось создать объект ярлыка."
+
+#: src/app/platform.cpp:104
+msgid "Could not save {0}"
+msgstr "Не удалось сохранить {0}"
+
+#: src/app/platform.cpp:138
+msgid "The ROM file could not be found:\n{0}"
+msgstr "Файл ROM не найден:\n{0}"
+
+#: src/app/platform.cpp:143
+msgid "That ROM is {0} of {1}.\nMetroZero runs the USA, European, Japanese and Chinese releases (rev 0) and the Russian translation, as exact dumps.\nSHA-1 {2}"
+msgstr "Этот ROM — {0} игры {1}.\nMetroZero работает с точными дампами американской, европейской, японской и китайской версий (ред. 0) и русского перевода.\nSHA-1 {2}"
+
+#: src/app/platform.cpp:149
+msgid "That file is not a Game Boy Advance ROM."
+msgstr "Этот файл не является ROM Game Boy Advance."
+
+#: src/app/platform.cpp:154
+msgid "That ROM is not a supported dump.\nFound: {0} [{1}] rev {2}\nNeeded: {3} (USA, Europe, Japan, China or the Russian translation), rev 0\nSHA-1 {4}"
+msgstr "Этот дамп ROM не поддерживается.\nНайдено: {0} [{1}] ред. {2}\nНужно: {3} (США, Европа, Япония, Китай или русский перевод), ред. 0\nSHA-1 {4}"
+
+#: src/app/platform.cpp:314
+msgid "There is no shortcut to remove."
+msgstr "Нет ярлыка для удаления."
+
+#: src/app/platform.cpp:315
+msgid "{0} was not created by MetroZero, so it was left alone."
+msgstr "{0} создан не MetroZero, поэтому он оставлен без изменений."
+
+#: src/app/platform.cpp:319
+msgid "Could not move {0} to the Trash."
+msgstr "Не удалось переместить {0} в корзину."
+
+#: src/app/platform.cpp:323
+msgid "Shortcut moved to the Trash."
+msgstr "Ярлык перемещён в корзину."
+
+#: src/app/platform.cpp:331
+msgid "Could not find the MetroZero program on disk."
+msgstr "Не удалось найти программу MetroZero на диске."
+
+#: src/app/platform.cpp:336
+msgid "Creating shortcuts is not available on this system yet."
+msgstr "Создание ярлыков в этой системе пока недоступно."
+
+#: src/app/platform.cpp:345
+msgid "MetroZero itself is already at {0}."
+msgstr "Сам MetroZero уже находится в {0}."
+
+#: src/app/platform.cpp:354
+msgid "{0} already exists and was not created by MetroZero. Replace it? (It will be moved to the Trash.)"
+msgstr "{0} уже существует и создан не MetroZero. Заменить? (Он будет перемещён в корзину.)"
+
+#: src/app/platform.cpp:359
+msgid "Could not move the existing {0} to the Trash."
+msgstr "Не удалось переместить существующий {0} в корзину."
+
+#: src/app/platform.cpp:371
+msgid "Could not create {0}: {1}"
+msgstr "Не удалось создать {0}: {1}"
+
+#: src/app/platform.cpp:441
+msgid "Shortcut updated:\n{0}"
+msgstr "Ярлык обновлён:\n{0}"
+
+#: src/app/platform.cpp:441
+msgid "Shortcut created:\n{0}"
+msgstr "Ярлык создан:\n{0}"
+
+#: src/app/redux.h:72
+msgid "Faster elevators"
+msgstr "Быстрые лифты"
+
+#: src/app/redux.h:72
+msgid "Elevators move twice as fast."
+msgstr "Лифты движутся в два раза быстрее."
+
+#: src/app/redux.h:73
+msgid "Accurate in-game clock"
+msgstr "Точные игровые часы"
+
+#: src/app/redux.h:73
+msgid "A second is 60 frames, so the clock matches real time."
+msgstr "Секунда равна 60 кадрам, поэтому часы идут в реальном времени."
+
+#: src/app/redux.h:74
+msgid "Bomb jumps in liquids"
+msgstr "Бомбовые прыжки в жидкостях"
+
+#: src/app/redux.h:74
+msgid "Bombs launch the Morph Ball in water and lava, even without the Gravity Suit."
+msgstr "Бомбы подбрасывают Морфосферу в воде и лаве даже без Гравитационного костюма."
+
+#: src/app/redux.h:75
+msgid "Morph Ball rests when still"
+msgstr "Морфосфера не крутится на месте"
+
+#: src/app/redux.h:75
+msgid "The Morph Ball only rolls while it is moving."
+msgstr "Морфосфера вращается, только когда движется."
+
+#: src/app/redux.h:76
+msgid "No low health alarm"
+msgstr "Без сигнала низкой энергии"
+
+#: src/app/redux.h:76
+msgid "Turns off the beeping when energy is low."
+msgstr "Отключает писк при низком уровне энергии."
+
+#: src/app/rumble.h:44
+msgid "Shakes your controller when Samus is hurt, when the screen shakes (explosions, bosses, heavy landings), when a power bomb goes off and, lightly, when she fires a missile. Works with controllers that have rumble motors."
+msgstr "Контроллер вибрирует, когда Самус получает урон, когда трясётся экран (взрывы, боссы, жёсткие приземления), когда взрывается мощная бомба и, слегка, когда она стреляет ракетой. Работает с контроллерами с вибромоторами."
+
+#: src/app/save_import.cpp:64
+msgid "That is a save state, not a battery save. Save states from other emulators can't be imported; use the in-game save file instead (.sav or .srm)."
+msgstr "Это сохранённое состояние, а не сохранение игры. Состояния других эмуляторов импортировать нельзя; используйте файл внутриигрового сохранения (.sav или .srm)."
+
+#: src/app/save_import.cpp:92
+msgid "raw 32 KiB SRAM"
+msgstr "raw 32 KiB SRAM"
+
+#: src/app/save_import.cpp:93
+msgid "32 KiB SRAM with {0} extra bytes (ignored)"
+msgstr "32 KiB SRAM с лишними байтами: {0} (игнорируются)"
+
+#: src/app/save_import.cpp:102
+msgid "This save is {0} KiB and its extra data is not padding. It is probably a Flash save from another game; this game uses 32 KiB SRAM."
+msgstr "Размер сохранения — {0} KiB, и лишние данные не являются заполнением. Вероятно, это Flash-сохранение другой игры; эта игра использует 32 KiB SRAM."
+
+#: src/app/save_import.cpp:108
+msgid "{0} KiB save (mirrored), first 32 KiB used"
+msgstr "Сохранение {0} KiB (зеркальное), используются первые 32 KiB"
+
+#: src/app/save_import.cpp:109
+msgid "{0} KiB save (padded), first 32 KiB used"
+msgstr "Сохранение {0} KiB (с заполнением), используются первые 32 KiB"
+
+#: src/app/save_import.cpp:111
+msgid "This looks like an EEPROM save ({0} bytes). {1} uses 32 KiB SRAM, so it is from another game."
+msgstr "Похоже на сохранение EEPROM ({0} байт). {1} использует 32 KiB SRAM, значит, оно от другой игры."
+
+#: src/app/save_import.cpp:115
+msgid "The file is empty."
+msgstr "Файл пуст."
+
+#: src/app/save_import.cpp:118
+msgid "Unrecognized save size ({0} bytes). Expected a 32 KiB SRAM save (.sav or .srm)."
+msgstr "Неизвестный размер сохранения ({0} байт). Ожидается сохранение SRAM 32 KiB (.sav или .srm)."
+
+#: src/app/save_import.cpp:122
+msgid "DeSmuME .dsv, {0}"
+msgstr "DeSmuME .dsv, {0}"
+
+#: src/app/save_import.cpp:125
+msgid "This save is blank, so importing it starts the game with no progress."
+msgstr "Это сохранение пустое, поэтому после импорта игра начнётся без прогресса."
+
+#: src/app/save_import.cpp:127
+msgid "This save doesn't belong to {0} (its game header is missing)."
+msgstr "Это сохранение не относится к {0} (отсутствует заголовок игры)."
+
+#: src/app/states.cpp:125
+msgid "Not a MetroZero save state file."
+msgstr "Это не файл состояния MetroZero."
+
+#: src/app/states.cpp:128
+msgid "This save state file is from a different version of MetroZero."
+msgstr "Этот файл состояния создан другой версией MetroZero."
+
+#: src/app/states.cpp:134
+msgid "The save state file is damaged."
+msgstr "Файл состояния повреждён."
+
+#: src/app/states.cpp:251
+msgid "Slot {0}"
+msgstr "Слот {0}"
+
+#: src/app/states.cpp:325
+msgid "Made with a different ROM."
+msgstr "Создано с другим ROM."
+
+#: src/app/states.cpp:372
+msgid "That save state was made with a different ROM."
+msgstr "Это состояние было создано с другим ROM."
+
+#: src/app/states.cpp:391
+msgid "There is nothing to undo."
+msgstr "Нечего отменять."
+
+#: src/app/theme.cpp:507
+msgid "None"
+msgstr "Нет"
+
+#: src/game.h:64
+msgid "USA"
+msgstr "США"
+
+#: src/game.h:67
+msgid "Europe"
+msgstr "Европа"
+
+#: src/game.h:70
+msgid "Japan"
+msgstr "Япония"
+
+#: src/game.h:73
+msgid "China"
+msgstr "Китай"
+
+#: src/game.h:76
+msgid "Russian translation"
+msgstr "Русский перевод"
+
+#: src/game.h:106
+msgid "the USA beta (prototype)"
+msgstr "бета-версия для США (прототип)"
+
+#: src/game.h:107
+msgid "the European beta (prototype)"
+msgstr "европейская бета-версия (прототип)"
+
+#: src/game.h:108
+msgid "another European dump or revision"
+msgstr "другой европейский дамп или ревизия"
+
+#: src/game.h:109
+msgid "another Japanese dump or revision"
+msgstr "другой японский дамп или ревизия"
+
+#: src/game.h:110
+msgid "another Chinese (iQue) dump or revision"
+msgstr "другой китайский (iQue) дамп или ревизия"
+
+#: src/options/input.cpp:76
+msgid "Select"
+msgstr "Select"
+
+#: src/options/input.cpp:77
+msgid "Start"
+msgstr "Start"
+
+#: src/options/input.cpp:78
+msgid "Right"
+msgstr "Вправо"
+
+#: src/options/input.cpp:79
+msgid "Left"
+msgstr "Влево"
+
+#: src/options/input.cpp:80
+msgid "Up"
+msgstr "Вверх"
+
+#: src/options/input.cpp:81
+msgid "Down"
+msgstr "Вниз"
+
+#: src/options/input.cpp:150
+msgid "A Button"
+msgstr "Кнопка A"
+
+#: src/options/input.cpp:151
+msgid "B Button"
+msgstr "Кнопка B"
+
+#: src/options/input.cpp:152
+msgid "X Button"
+msgstr "Кнопка X"
+
+#: src/options/input.cpp:153
+msgid "Y Button"
+msgstr "Кнопка Y"
+
+#: src/options/input.cpp:154
+msgid "Cross"
+msgstr "Крест"
+
+#: src/options/input.cpp:155
+msgid "Circle"
+msgstr "Круг"
+
+#: src/options/input.cpp:156
+msgid "Square"
+msgstr "Квадрат"
+
+#: src/options/input.cpp:157
+msgid "Triangle"
+msgstr "Треугольник"
+
+#: src/options/input.cpp:161
+msgid "South Button"
+msgstr "Нижняя кнопка"
+
+#: src/options/input.cpp:162
+msgid "East Button"
+msgstr "Правая кнопка"
+
+#: src/options/input.cpp:163
+msgid "West Button"
+msgstr "Левая кнопка"
+
+#: src/options/input.cpp:164
+msgid "North Button"
+msgstr "Верхняя кнопка"
+
+#: src/options/input.cpp:173
+msgid "Up Arrow"
+msgstr "Стрелка вверх"
+
+#: src/options/input.cpp:174
+msgid "Down Arrow"
+msgstr "Стрелка вниз"
+
+#: src/options/input.cpp:175
+msgid "Left Arrow"
+msgstr "Стрелка влево"
+
+#: src/options/input.cpp:176
+msgid "Right Arrow"
+msgstr "Стрелка вправо"
+
+#: src/options/input.cpp:177
+msgid "Enter"
+msgstr "Enter"
+
+#: src/options/input.cpp:178
+msgid "Keypad Enter"
+msgstr "Enter (цифр. блок)"
+
+#: src/options/input.cpp:179
+msgid "Space"
+msgstr "Пробел"
+
+#: src/options/input.cpp:180
+msgid "Page Up"
+msgstr "Page Up"
+
+#: src/options/input.cpp:181
+msgid "Page Down"
+msgstr "Page Down"
+
+#: src/options/input.cpp:183
+msgid "Left Command"
+msgstr "Левый Command"
+
+#: src/options/input.cpp:184
+msgid "Right Command"
+msgstr "Правый Command"
+
+#: src/options/input.cpp:185
+msgid "Left Option"
+msgstr "Левый Option"
+
+#: src/options/input.cpp:186
+msgid "Right Option"
+msgstr "Правый Option"
+
+#: src/options/input.cpp:188
+msgid "Left Windows"
+msgstr "Левый Windows"
+
+#: src/options/input.cpp:189
+msgid "Right Windows"
+msgstr "Правый Windows"
+
+#: src/options/input.cpp:194
+msgid "Key {0}"
+msgstr "Клавиша {0}"
+
+#: src/options/input.cpp:205
+msgid "Minus Button"
+msgstr "Кнопка Minus"
+
+#: src/options/input.cpp:205
+msgid "Share Button"
+msgstr "Кнопка Share"
+
+#: src/options/input.cpp:205
+msgid "Back Button"
+msgstr "Кнопка Back"
+
+#: src/options/input.cpp:206
+msgid "PS Button"
+msgstr "Кнопка PS"
+
+#: src/options/input.cpp:206
+msgid "Home Button"
+msgstr "Кнопка Home"
+
+#: src/options/input.cpp:207
+msgid "Plus Button"
+msgstr "Кнопка Plus"
+
+#: src/options/input.cpp:207
+msgid "Options Button"
+msgstr "Кнопка Options"
+
+#: src/options/input.cpp:207
+msgid "Start Button"
+msgstr "Кнопка Start"
+
+#: src/options/input.cpp:208
+msgid "Left Stick Press"
+msgstr "Нажатие левого стика"
+
+#: src/options/input.cpp:209
+msgid "Right Stick Press"
+msgstr "Нажатие правого стика"
+
+#: src/options/input.cpp:210
+msgid "L Button"
+msgstr "Кнопка L"
+
+#: src/options/input.cpp:210
+msgid "Left Bumper"
+msgstr "Левый бампер"
+
+#: src/options/input.cpp:211
+msgid "R Button"
+msgstr "Кнопка R"
+
+#: src/options/input.cpp:211
+msgid "Right Bumper"
+msgstr "Правый бампер"
+
+#: src/options/input.cpp:212
+msgid "Up D-Pad"
+msgstr "Крестовина вверх"
+
+#: src/options/input.cpp:213
+msgid "Down D-Pad"
+msgstr "Крестовина вниз"
+
+#: src/options/input.cpp:214
+msgid "Left D-Pad"
+msgstr "Крестовина влево"
+
+#: src/options/input.cpp:215
+msgid "Right D-Pad"
+msgstr "Крестовина вправо"
+
+#: src/options/input.cpp:216
+msgid "Capture Button"
+msgstr "Кнопка Capture"
+
+#: src/options/input.cpp:216
+msgid "Mic Button"
+msgstr "Кнопка микрофона"
+
+#: src/options/input.cpp:217
+msgid "Right Paddle 1"
+msgstr "Правый лепесток 1"
+
+#: src/options/input.cpp:218
+msgid "Left Paddle 1"
+msgstr "Левый лепесток 1"
+
+#: src/options/input.cpp:219
+msgid "Right Paddle 2"
+msgstr "Правый лепесток 2"
+
+#: src/options/input.cpp:220
+msgid "Left Paddle 2"
+msgstr "Левый лепесток 2"
+
+#: src/options/input.cpp:221
+msgid "Touchpad Press"
+msgstr "Нажатие тачпада"
+
+#: src/options/input.cpp:222
+msgid "Extra Button 2"
+msgstr "Доп. кнопка 2"
+
+#: src/options/input.cpp:223
+msgid "Extra Button 3"
+msgstr "Доп. кнопка 3"
+
+#: src/options/input.cpp:224
+msgid "Extra Button 4"
+msgstr "Доп. кнопка 4"
+
+#: src/options/input.cpp:225
+msgid "Extra Button 5"
+msgstr "Доп. кнопка 5"
+
+#: src/options/input.cpp:226
+msgid "Extra Button 6"
+msgstr "Доп. кнопка 6"
+
+#: src/options/input.cpp:227
+msgid "Controller Button {0}"
+msgstr "Кнопка контроллера {0}"
+
+#: src/options/input.cpp:234
+msgid "Left Stick Left"
+msgstr "Левый стик влево"
+
+#: src/options/input.cpp:234
+msgid "Left Stick Right"
+msgstr "Левый стик вправо"
+
+#: src/options/input.cpp:235
+msgid "Left Stick Up"
+msgstr "Левый стик вверх"
+
+#: src/options/input.cpp:235
+msgid "Left Stick Down"
+msgstr "Левый стик вниз"
+
+#: src/options/input.cpp:236
+msgid "Right Stick Left"
+msgstr "Правый стик влево"
+
+#: src/options/input.cpp:236
+msgid "Right Stick Right"
+msgstr "Правый стик вправо"
+
+#: src/options/input.cpp:237
+msgid "Right Stick Up"
+msgstr "Правый стик вверх"
+
+#: src/options/input.cpp:237
+msgid "Right Stick Down"
+msgstr "Правый стик вниз"
+
+#: src/options/input.cpp:239
+msgid "ZL Button"
+msgstr "Кнопка ZL"
+
+#: src/options/input.cpp:239
+msgid "Left Trigger"
+msgstr "Левый триггер"
+
+#: src/options/input.cpp:241
+msgid "ZR Button"
+msgstr "Кнопка ZR"
+
+#: src/options/input.cpp:241
+msgid "Right Trigger"
+msgstr "Правый триггер"
+
+#: src/options/input.cpp:242
+msgid "Controller Axis {0}"
+msgstr "Ось контроллера {0}"
+
+#: src/options/input.cpp:246
+msgid "Joystick Button {0}"
+msgstr "Кнопка джойстика {0}"
+
+#: src/options/input.cpp:248
+msgid "Joystick Axis {0}"
+msgstr "Ось джойстика {0}"
+
+#: src/options/input.cpp:255
+msgid "Joystick Hat {0} {1}"
+msgstr "Крестовина джойстика {0}: {1}"
+
+#: src/options/input.cpp:259
+msgid "Middle Mouse Button"
+msgstr "Средняя кнопка мыши"
+
+#: src/options/input.cpp:260
+msgid "Mouse Button 4"
+msgstr "Кнопка мыши 4"
+
+#: src/options/input.cpp:261
+msgid "Mouse Button 5"
+msgstr "Кнопка мыши 5"
+
+#: src/options/input.cpp:262
+msgid "Mouse Button {0}"
+msgstr "Кнопка мыши {0}"
+
+#: src/options/input.cpp:351
+msgid "Missile toggle"
+msgstr "Переключение ракет"
+
+#: src/options/input.cpp:352
+msgid "Aim diagonally up"
+msgstr "Прицел по диагонали вверх"
+
+#: src/options/input.cpp:353
+msgid "Aim diagonally down"
+msgstr "Прицел по диагонали вниз"
+
+#: src/options/input.cpp:354
+msgid "Morph Ball"
+msgstr "Морфосфера"
+
+#: src/options/input.cpp:371
+msgid "Save state"
+msgstr "Сохранить состояние"
+
+#: src/options/input.cpp:373
+msgid "Load state"
+msgstr "Загрузить состояние"
+
+#: src/options/input.cpp:374
+msgid "Previous slot"
+msgstr "Предыдущий слот"
+
+#: src/options/input.cpp:375
+msgid "Next slot"
+msgstr "Следующий слот"
+
+#: src/options/input.cpp:376
+msgid "Fast forward (hold)"
+msgstr "Ускорение (удержание)"
+
+#: src/options/input.cpp:377
+msgid "Fast forward (toggle)"
+msgstr "Ускорение (переключение)"
+
+#: src/options/input.cpp:378
+msgid "Rewind (hold)"
+msgstr "Перемотка назад (удержание)"
+
+#: src/options/input.cpp:379
+msgid "Settings menu"
+msgstr "Меню настроек"
+
+#: src/options/input.cpp:380
+msgid "Back to launcher"
+msgstr "Назад в лаунчер"
+
+#: src/options/input.cpp:887
+msgid "{0} unbound"
+msgstr "{0}: не назначено"
+
+#: src/options/input.cpp:926
+msgid "Remap cancelled"
+msgstr "Переназначение отменено"
+
+#: src/options/input.cpp:952
+msgid "Rebinding controls. Esc keeps the current binding."
+msgstr "Переназначение управления. Esc оставляет текущее назначение."
+
+#: src/options/input.cpp:957
+msgid "Press a key for {0}  (now: {1})"
+msgstr "Нажмите клавишу для действия «{0}»  (сейчас: {1})"
+
+#: src/options/input.cpp:958
+msgid "Press a controller button for {0}  (now: {1})"
+msgstr "Нажмите кнопку контроллера для действия «{0}»  (сейчас: {1})"
+
+#: src/options/input.cpp:969
+msgid "Press a key or controller button(s) for {0}  (now: {1})"
+msgstr "Нажмите клавишу или кнопку(и) контроллера для действия «{0}»  (сейчас: {1})"
+
+#: src/options/input.cpp:972
+msgid "Press a key or controller button for {0}  (now: {1})"
+msgstr "Нажмите клавишу или кнопку контроллера для действия «{0}»  (сейчас: {1})"
+
+#: src/options/input.cpp:975
+msgid "Press a key or pad button for {0}  (now: {1})"
+msgstr "Нажмите клавишу или кнопку геймпада для действия «{0}»  (сейчас: {1})"
+
+#: src/options/input.cpp:1010
+msgid "Controls saved"
+msgstr "Управление сохранено"
+
+#: src/options/input.cpp:1047
+msgid "Fast forward on"
+msgstr "Ускорение включено"
+
+#: src/options/input.cpp:1047
+msgid "Fast forward off"
+msgstr "Ускорение выключено"
+
+#: src/options/input.cpp:1063
+msgid "Controls reset to defaults"
+msgstr "Управление сброшено по умолчанию"
+
+#: src/options/input.cpp:1115
+msgid "gamepad"
+msgstr "геймпад"
+
+#: src/options/options_panel.cpp:118
+msgid "Off (original 3:2)"
+msgstr "Выкл. (оригинал 3:2)"
+
+#: src/options/options_panel.cpp:129
+msgid "Size and shape"
+msgstr "Размер и форма"
+
+#: src/options/options_panel.cpp:131
+msgid "Pixel perfect (integer scaling)"
+msgstr "Пиксель в пиксель (целочисленное масштабирование)"
+
+#: src/options/options_panel.cpp:132
+msgid "Every GBA pixel becomes an exact block of screen pixels, so nothing shimmers or blurs. Leaves a small border when the window is not an exact multiple."
+msgstr "Каждый пиксель GBA становится точным блоком пикселей экрана, поэтому ничего не мерцает и не размывается. Если размер окна не кратен, остаётся небольшая рамка."
+
+#: src/options/options_panel.cpp:134
+msgid "Fit to window"
+msgstr "По размеру окна"
+
+#: src/options/options_panel.cpp:135
+msgid "Fills as much of the window as possible. Pixel edges are softened very slightly so every pixel stays the same size."
+msgstr "Заполняет как можно большую часть окна. Края пикселей слегка сглаживаются, чтобы все пиксели оставались одного размера."
+
+#: src/options/options_panel.cpp:142
+msgid "Widescreen view"
+msgstr "Широкоэкранный вид"
+
+#: src/options/options_panel.cpp:152
+msgid "Shows more of the level at the left and right instead of stretching the picture. Pixels always stay square, and the HUD stays where it was. Menus and the title screen stay 3:2. Wider shapes are not offered: the game stops drawing enemies a little past the original view, so they would pop in at the sides."
+msgstr "Показывает больше уровня слева и справа вместо растягивания картинки. Пиксели всегда остаются квадратными, а HUD остаётся на месте. Меню и титульный экран остаются 3:2. Более широкие форматы не предлагаются: игра перестаёт рисовать врагов чуть дальше исходной области обзора, и они появлялись бы по краям внезапно."
+
+#: src/options/options_panel.cpp:160
+msgid "Fullscreen"
+msgstr "Полноэкранный режим"
+
+#: src/options/options_panel.cpp:164
+msgid "F11 also switches fullscreen."
+msgstr "F11 тоже переключает полноэкранный режим."
+
+#: src/options/options_panel.cpp:166
+msgid "Interface"
+msgstr "Интерфейс"
+
+#: src/options/options_panel.cpp:167
+msgid "Menu size"
+msgstr "Размер меню"
+
+#: src/options/options_panel.cpp:168
+msgid "Auto"
+msgstr "Авто"
+
+#: src/options/options_panel.cpp:178
+msgid "Size of the launcher and these menus. Auto follows your system's display scaling and grows with the window, so the menus look the same in a small window and fullscreen on a large screen. The percentages are fixed sizes on top of your system's display scaling."
+msgstr "Размер лаунчера и этих меню. «Авто» следует системному масштабированию экрана и растёт вместе с окном, поэтому меню выглядят одинаково в маленьком окне и в полноэкранном режиме на большом экране. Проценты — фиксированные размеры поверх системного масштабирования."
+
+#: src/options/options_panel.cpp:183
+msgid "Look"
+msgstr "Вид"
+
+#: src/options/options_panel.cpp:185
+msgid "Original GBA screen colors"
+msgstr "Цвета оригинального экрана GBA"
+
+#: src/options/options_panel.cpp:189
+msgid "Softer, less saturated colors like the original unlit GBA screen. The game's colors were chosen for that screen, so this is how they were meant to look."
+msgstr "Более мягкие, менее насыщенные цвета, как на оригинальном экране GBA без подсветки. Цвета игры подбирались под этот экран, поэтому именно так они и должны выглядеть."
+
+#: src/options/options_panel.cpp:192
+msgid "Frame blending"
+msgstr "Смешивание кадров"
+
+#: src/options/options_panel.cpp:192
+msgid "Off"
+msgstr "Выкл."
+
+#: src/options/options_panel.cpp:193
+msgid "Blend two frames"
+msgstr "Смешивать два кадра"
+
+#: src/options/options_panel.cpp:194
+msgid "LCD ghosting"
+msgstr "Шлейф LCD"
+
+#: src/options/options_panel.cpp:203
+msgid "GBA games flicker some sprites every other frame on purpose, counting on the slow GBA screen to smooth it out. Blending averages frames to match. LCD ghosting also leaves short trails like the real screen."
+msgstr "Игры GBA намеренно заставляют некоторые спрайты мигать через кадр, рассчитывая, что медленный экран GBA это сгладит. Смешивание усредняет кадры для того же эффекта. «Шлейф LCD» также оставляет короткие следы, как настоящий экран."
+
+#: src/options/options_panel.cpp:209
+msgid "Smoothing filter"
+msgstr "Фильтр сглаживания"
+
+#: src/options/options_panel.cpp:214
+msgid "Rounds off the jagged steps on curves and diagonal edges while keeping the picture sharp, for a smoother, painted look. xBRZ keeps more fine detail; HQx is softer. Off shows the original pixels. Turning a filter on turns the screen overlay off, since the two don't work together."
+msgstr "Сглаживает ступеньки на кривых и диагональных краях, сохраняя чёткость картинки, для более плавного, «нарисованного» вида. xBRZ сохраняет больше мелких деталей; HQx мягче. «Выкл.» показывает исходные пиксели. Включение фильтра отключает наложение на экран, так как они несовместимы."
+
+#: src/options/options_panel.cpp:219
+msgid "Pixel grid"
+msgstr "Пиксельная сетка"
+
+#: src/options/options_panel.cpp:219
+msgid "LCD subpixels"
+msgstr "Субпиксели LCD"
+
+#: src/options/options_panel.cpp:219
+msgid "Scanlines"
+msgstr "Строки развёртки"
+
+#: src/options/options_panel.cpp:221
+msgid "Screen overlay"
+msgstr "Наложение на экран"
+
+#: src/options/options_panel.cpp:226
+msgid "Pixel grid draws thin lines between pixels like the GBA's visible pixel gaps. LCD subpixels adds red, green and blue stripes. Overlays need at least 2x scaling (3x for subpixels). Turning an overlay on turns the smoothing filter off."
+msgstr "«Пиксельная сетка» рисует тонкие линии между пикселями, как видимые зазоры между пикселями GBA. «Субпиксели LCD» добавляют красные, зелёные и синие полосы. Наложениям нужно масштабирование не менее 2x (3x для субпикселей). Включение наложения отключает фильтр сглаживания."
+
+#: src/options/options_panel.cpp:230
+msgid "Overlay strength"
+msgstr "Сила наложения"
+
+#: src/options/options_panel.cpp:236
+msgid "On-screen messages"
+msgstr "Сообщения на экране"
+
+#: src/options/options_panel.cpp:238
+msgid "Startup hint"
+msgstr "Подсказка при запуске"
+
+#: src/options/options_panel.cpp:239
+msgid "The \"F1 or Esc: settings menu\" reminder shown for a few seconds when the game starts."
+msgstr "Напоминание «F1 или Esc: меню настроек», которое показывается несколько секунд при запуске игры."
+
+#: src/options/options_panel.cpp:241
+msgid "Controller connected"
+msgstr "Контроллер подключён"
+
+#: src/options/options_panel.cpp:242
+msgid "The message when a controller is connected or disconnected."
+msgstr "Сообщение при подключении или отключении контроллера."
+
+#: src/options/options_panel.cpp:244
+msgid "Save and load"
+msgstr "Сохранение и загрузка"
+
+#: src/options/options_panel.cpp:245
+msgid "The notice with a thumbnail after saving or loading a state, or changing the save state slot. Problems, like a full or empty slot, always show."
+msgstr "Уведомление с миниатюрой после сохранения или загрузки состояния либо смены слота состояния. О проблемах, например заполненном или пустом слоте, сообщается всегда."
+
+#: src/options/options_panel.cpp:258
+msgid "Press any key..."
+msgstr "Нажмите любую клавишу..."
+
+#: src/options/options_panel.cpp:266
+msgid "Keyboard / Mouse"
+msgstr "Клавиатура / мышь"
+
+#: src/options/options_panel.cpp:267
+msgid "Controller"
+msgstr "Контроллер"
+
+#: src/options/options_panel.cpp:301
+msgid "Volume"
+msgstr "Громкость"
+
+#: src/options/options_panel.cpp:303
+msgid "Game volume"
+msgstr "Громкость игры"
+
+#: src/options/options_panel.cpp:304
+msgid "Muted"
+msgstr "Без звука"
+
+#: src/options/options_panel.cpp:306
+msgid "How loud the game is, from muted to full volume. Your system volume still applies on top. Select the slider and press Enter or A, then Left and Right, to change it with the keyboard or a controller."
+msgstr "Громкость игры, от полной тишины до максимума. Системная громкость применяется дополнительно. Выберите ползунок и нажмите Enter или A, затем «влево» и «вправо», чтобы изменить значение с клавиатуры или контроллера."
+
+#: src/options/options_panel.cpp:314
+msgid "Rumble"
+msgstr "Вибрация"
+
+#: src/options/options_panel.cpp:316
+msgid "Controller rumble"
+msgstr "Вибрация контроллера"
+
+#: src/options/options_panel.cpp:324
+msgid "Rumble strength"
+msgstr "Сила вибрации"
+
+#: src/options/options_panel.cpp:327
+msgid "How hard the controller shakes. Select the slider and press Enter or A, then Left and Right, to change it with the keyboard or a controller."
+msgstr "Насколько сильно вибрирует контроллер. Выберите ползунок и нажмите Enter или A, затем «влево» и «вправо», чтобы изменить значение с клавиатуры или контроллера."
+
+#: src/options/options_panel.cpp:329
+msgid "Test rumble"
+msgstr "Проверить вибрацию"
+
+#: src/options/options_panel.cpp:333
+msgid "No controller connected"
+msgstr "Контроллер не подключён"
+
+#: src/options/options_panel.cpp:340
+msgid "Buttons"
+msgstr "Кнопки"
+
+#: src/options/options_panel.cpp:342
+msgid "Select a binding and press Enter, A or click it, then press the new key or controller button. Keyboard and controller bindings are kept apart, so both keep working. Delete (Backspace) or X on a controller clears one."
+msgstr "Выберите назначение и нажмите Enter, A или щёлкните по нему, затем нажмите новую клавишу или кнопку контроллера. Назначения клавиатуры и контроллера хранятся отдельно, поэтому работают оба. Delete (Backspace) или X на контроллере очищает назначение."
+
+#: src/options/options_panel.cpp:345
+msgid "Controllers connected: {0}"
+msgstr "Подключено контроллеров: {0}"
+
+#: src/options/options_panel.cpp:346
+msgid "Any button your controller reports can be bound, including paddles, back buttons and extra buttons. Mouse buttons 4 and 5 go in the keyboard column. Buttons remapped by Steam Input or another remapper work as whatever they send."
+msgstr "Можно назначить любую кнопку, которую сообщает контроллер, включая лепестки, задние и дополнительные кнопки. Кнопки мыши 4 и 5 назначаются в столбце клавиатуры. Кнопки, переназначенные Steam Input или другой программой, работают как то, что они отправляют."
+
+#: src/options/options_panel.cpp:351
+msgid "GBA button"
+msgstr "Кнопка GBA"
+
+#: src/options/options_panel.cpp:376
+msgid "Extra controls"
+msgstr "Дополнительное управление"
+
+#: src/options/options_panel.cpp:377
+msgid "Optional buttons for things the GBA does with held buttons. They start unbound, and are a good use for paddles, back buttons and other extras."
+msgstr "Необязательные кнопки для действий, которые на GBA выполняются удержанием кнопок. Изначально не назначены; для них хорошо подходят лепестки, задние и другие дополнительные кнопки."
+
+#: src/options/options_panel.cpp:379
+msgid "How they work"
+msgstr "Как они работают"
+
+#: src/options/options_panel.cpp:380
+msgid "Missile toggle: press once to arm missiles and again to go back to the beam, instead of holding R. In morph ball it arms power bombs, like holding R.\n\nAim diagonally up / down: hold to aim, instead of holding L (and L + Down).\n\nMorph Ball: press once to morph (on the ground, once you have the Morph Ball) and again to stand back up, instead of pressing Down twice and Up."
+msgstr "Переключение ракет: нажмите один раз, чтобы выбрать ракеты, и ещё раз, чтобы вернуться к лучу, вместо удержания R. В Морфосфере выбирает мощные бомбы, как удержание R.\n\nПрицел по диагонали вверх / вниз: удерживайте для прицеливания вместо удержания L (и L + вниз).\n\nМорфосфера: нажмите один раз, чтобы свернуться (на земле, если у вас есть Морфосфера), и ещё раз, чтобы встать, вместо двойного нажатия вниз и нажатия вверх."
+
+#: src/options/options_panel.cpp:386
+msgid "Action"
+msgstr "Действие"
+
+#: src/options/options_panel.cpp:409
+msgid "Right stick aims diagonally"
+msgstr "Правый стик целится по диагонали"
+
+#: src/options/options_panel.cpp:413
+msgid "Push the right stick up or down to aim diagonally up or down. Leave it off if you bound the right stick to GBA buttons."
+msgstr "Отклоните правый стик вверх или вниз, чтобы целиться по диагонали вверх или вниз. Не включайте, если назначили правый стик на кнопки GBA."
+
+#: src/options/options_panel.cpp:421
+msgid "Turbo"
+msgstr "Турбо"
+
+#: src/options/options_panel.cpp:425
+msgid "Turbo buttons"
+msgstr "Турбо-кнопки"
+
+#: src/options/options_panel.cpp:429
+msgid "While you hold a turbo button, the game sees it pressed over and over. Handy for rapid fire, but turn it off for a button you need to hold, such as B to inhale."
+msgstr "Пока вы удерживаете турбо-кнопку, игра видит её многократные нажатия. Удобно для быстрой стрельбы, но отключите турбо для кнопки, которую нужно удерживать, например B для вдоха."
+
+#: src/options/options_panel.cpp:435
+msgid "Turbo rate"
+msgstr "Частота турбо"
+
+#: src/options/options_panel.cpp:436
+msgid "%d press per second"
+msgstr "%d нажатие в секунду"
+
+#: src/options/options_panel.cpp:436
+msgid "%d presses per second"
+msgstr "Нажатий в секунду: %d"
+
+#: src/options/options_panel.cpp:442
+msgid "Turbo on:"
+msgstr "Турбо для:"
+
+#: src/options/options_panel.cpp:465
+msgid "Fast forward and rewind"
+msgstr "Ускорение и перемотка назад"
+
+#: src/options/options_panel.cpp:466
+msgid "Hold Tab (or click the right stick) to fast forward, and hold ` (the key above Tab, or click the left stick) to rewind. Change the buttons under Shortcuts below."
+msgstr "Удерживайте Tab (или нажмите правый стик) для ускорения и ` (клавиша над Tab, или нажмите левый стик) для перемотки назад. Кнопки можно изменить в разделе «Сочетания клавиш» ниже."
+
+#: src/options/options_panel.cpp:472
+msgid "Fast forward speed"
+msgstr "Скорость ускорения"
+
+#: src/options/options_panel.cpp:475
+msgid "Sound while fast forwarding"
+msgstr "Звук при ускорении"
+
+#: src/options/options_panel.cpp:476
+msgid "Off: fast forward is silent. On: the game's sound plays faster along with the game."
+msgstr "Выкл.: при ускорении звука нет. Вкл.: звук игры воспроизводится быстрее вместе с игрой."
+
+#: src/options/options_panel.cpp:479
+msgid "Rewind"
+msgstr "Перемотка назад"
+
+#: src/options/options_panel.cpp:480
+msgid "Keeps the last 10 seconds of play so you can step back, at twice normal speed. Rewind is off in RetroAchievements hardcore mode, like save states and cheats."
+msgstr "Хранит последние 10 секунд игры, чтобы можно было отмотать назад с двойной скоростью. В режиме хардкор RetroAchievements перемотка отключена, как и состояния и читы."
+
+#: src/options/options_panel.cpp:486
+msgid "Shortcuts"
+msgstr "Сочетания клавиш"
+
+#: src/options/options_panel.cpp:487
+msgid "For a controller shortcut, hold the buttons together (up to two) and let go. F1, F11 and Esc are kept for the menu and fullscreen."
+msgstr "Для сочетания на контроллере зажмите кнопки вместе (не более двух) и отпустите. F1, F11 и Esc зарезервированы для меню и полноэкранного режима."
+
+#: src/options/options_panel.cpp:515
+msgid "Rebind all"
+msgstr "Переназначить все"
+
+#: src/options/options_panel.cpp:517
+msgid "Reset to defaults"
+msgstr "Сбросить по умолчанию"
+
+#: src/options/options_panel.cpp:525
+msgid "Stick dead zone"
+msgstr "Мёртвая зона стика"
+
+#: src/options/options_panel.cpp:529
+msgid "How far a stick or trigger must move before it counts as a press."
+msgstr "Насколько нужно отклонить стик или триггер, чтобы это считалось нажатием."
+
+#: src/options/options_panel.cpp:586
+msgid "Your game file, how it starts, and shortcuts."
+msgstr "Файл игры, способ запуска и ярлыки."
+
+#: src/options/options_panel.cpp:587
+msgid "How the game is drawn on your screen."
+msgstr "Как игра отображается на экране."
+
+#: src/options/options_panel.cpp:588
+msgid "How loud the game is."
+msgstr "Громкость игры."
+
+#: src/options/options_panel.cpp:589
+msgid "Keyboard and controller buttons, rumble, turbo, fast forward and shortcuts."
+msgstr "Кнопки клавиатуры и контроллера, вибрация, турбо, ускорение и сочетания клавиш."
+
+#: src/options/options_panel.cpp:590
+msgid "Save states: save and load anywhere."
+msgstr "Состояния: сохраняйтесь и загружайтесь где угодно."
+
+#: src/options/options_panel.cpp:591
+msgid "Optional changes to the game."
+msgstr "Необязательные изменения игры."
+
+#: src/options/options_panel.cpp:592
+msgid "RetroAchievements sign-in and progress."
+msgstr "Вход в RetroAchievements и прогресс."
+
+#: src/options/options_panel.cpp:593
+msgid "Your version and new releases."
+msgstr "Ваша версия и новые выпуски."
+
+#: src/options/options_panel.cpp:594
+msgid "Version, credits and licenses."
+msgstr "Версия, авторы и лицензии."
+
+#: src/options/options_panel.cpp:601
+msgid "Game Settings"
+msgstr "Настройки игры"
+
+#: src/options/options_panel.cpp:602
+msgid "Display Settings"
+msgstr "Настройки экрана"
+
+#: src/options/options_panel.cpp:603
+msgid "Controls Settings"
+msgstr "Настройки управления"
+
+#: src/options/options_panel.cpp:604
+msgid "States Settings"
+msgstr "Настройки состояний"
+
+#: src/options/options_panel.cpp:605
+msgid "Cheats/Mods Settings"
+msgstr "Настройки читов и модов"
+
+#: src/options/options_panel.cpp:606
+msgid "Cheats Settings"
+msgstr "Настройки читов"
+
+#: src/options/options_panel.cpp:607
+msgid "Achievements Settings"
+msgstr "Настройки достижений"
+
+#: src/options/options_panel.cpp:608
+msgid "Updates Settings"
+msgstr "Настройки обновлений"
+
+#: src/options/options_panel.cpp:609
+msgid "About Settings"
+msgstr "О программе"
+
+#: src/options/options_panel.cpp:610
+msgid "{0} Settings"
+msgstr "Настройки: {0}"
+
+#: src/options/options_panel.cpp:621
+msgid "Display"
+msgstr "Экран"
+
+#: src/options/options_panel.cpp:622
+msgid "Sound"
+msgstr "Звук"
+
+#: src/options/options_panel.cpp:623
+msgid "Controls"
+msgstr "Управление"
+
+#: src/options/options_panel.cpp:873
+msgid "Resume game"
+msgstr "Вернуться в игру"
+
+#: src/options/options_panel.cpp:874
+msgid "Close"
+msgstr "Закрыть"
+
+#: src/options/options_panel.cpp:894
+msgid "Quit to launcher"
+msgstr "Выйти в лаунчер"
+
+#: src/options/options_panel.cpp:902
+msgid "F1 or Esc closes this menu"
+msgstr "F1 или Esc закрывает это меню"
+
+#: src/update/http.cpp:34
+msgid "Refusing to download from a non-HTTPS address."
+msgstr "Загрузка с адреса без HTTPS запрещена."
+
+#: src/update/http.cpp:58
+msgid "Couldn't reach the update server. Check your internet connection."
+msgstr "Не удалось связаться с сервером обновлений. Проверьте подключение к интернету."
+
+#: src/update/http.cpp:59
+msgid "The update server took too long to answer."
+msgstr "Сервер обновлений слишком долго не отвечал."
+
+#: src/update/http.cpp:60
+msgid "The secure connection to the update server failed."
+msgstr "Не удалось установить защищённое соединение с сервером обновлений."
+
+#: src/update/http.cpp:63
+msgid "Download failed ({0}, error {1})."
+msgstr "Ошибка загрузки ({0}, ошибка {1})."
+
+#: src/update/http.cpp:83
+msgid "Bad download address."
+msgstr "Неверный адрес загрузки."
+
+#: src/update/http.cpp:126
+msgid "The update server answered with HTTP {0}."
+msgstr "Сервер обновлений ответил HTTP {0}."
+
+#: src/update/http.cpp:138
+msgid "Couldn't write the download to disk."
+msgstr "Не удалось записать загрузку на диск."
+
+#: src/update/http.cpp:145
+msgid "Cancelled."
+msgstr "Отменено."
+
+#: src/update/http.cpp:194
+msgid "Downloading updates needs the curl command, which wasn't found."
+msgstr "Для загрузки обновлений нужна команда curl, но она не найдена."
+
+#: src/update/http.cpp:243
+msgid "Download failed (curl {0})."
+msgstr "Ошибка загрузки (curl {0})."
+
+#: src/update/http.cpp:243
+msgid "Download failed (curl {0}): {1}"
+msgstr "Ошибка загрузки (curl {0}): {1}"
+
+#: src/update/update_core.cpp:262
+msgid "The update server sent a reply MetroZero couldn't read."
+msgstr "Сервер обновлений прислал ответ, который MetroZero не смог прочитать."
+
+#: src/update/update_core.cpp:274
+msgid "No releases have been published yet."
+msgstr "Выпусков пока нет."
+
+#: src/update/update_core.cpp:275
+msgid "The update server's reply had no version in it."
+msgstr "В ответе сервера обновлений нет номера версии."
+
+#: src/update/update_core.cpp:276
+msgid "The update server said: {0}"
+msgstr "Сервер обновлений сообщил: {0}"
+
+#: src/update/update_core.cpp:416
+msgid "Couldn't open the downloaded update."
+msgstr "Не удалось открыть загруженное обновление."
+
+#: src/update/update_core.cpp:419
+msgid "The downloaded update is not a valid zip file."
+msgstr "Загруженное обновление не является корректным zip-файлом."
+
+#: src/update/update_core.cpp:428
+msgid "Couldn't create a folder for the update: {0}"
+msgstr "Не удалось создать папку для обновления: {0}"
+
+#: src/update/update_core.cpp:430
+msgid "The update's zip file is damaged."
+msgstr "Zip-файл обновления повреждён."
+
+#: src/update/update_core.cpp:439
+msgid "The update's zip file uses a format MetroZero doesn't support (zip64)."
+msgstr "Zip-файл обновления использует формат, который MetroZero не поддерживает (zip64)."
+
+#: src/update/update_core.cpp:444
+msgid "The update contains an unsafe file name: {0}"
+msgstr "Обновление содержит небезопасное имя файла: {0}"
+
+#: src/update/update_core.cpp:453
+msgid "The update's zip file is cut short."
+msgstr "Zip-файл обновления обрезан."
+
+#: src/update/update_core.cpp:462
+msgid "Couldn't unpack the update."
+msgstr "Не удалось распаковать обновление."
+
+#: src/update/update_core.cpp:470
+msgid "Couldn't unpack {0} from the update."
+msgstr "Не удалось распаковать {0} из обновления."
+
+#: src/update/update_core.cpp:472
+msgid "This build of MetroZero can't unpack zip updates."
+msgstr "Эта сборка MetroZero не умеет распаковывать zip-обновления."
+
+#: src/update/update_core.cpp:475
+msgid "The update's zip file uses an unsupported compression method."
+msgstr "Zip-файл обновления использует неподдерживаемый метод сжатия."
+
+#: src/update/update_core.cpp:477
+msgid "The update's zip file is damaged ({0})."
+msgstr "Zip-файл обновления повреждён ({0})."
+
+#: src/update/update_core.cpp:480
+msgid "Couldn't write {0}."
+msgstr "Не удалось записать {0}."
+
+#: src/update/update_ui.cpp:77
+msgid "Not checked yet."
+msgstr "Ещё не проверялось."
+
+#: src/update/update_ui.cpp:78
+msgid "Checking for updates..."
+msgstr "Проверка обновлений..."
+
+#: src/update/update_ui.cpp:80
+msgid "You have the latest version ({0})."
+msgstr "У вас последняя версия ({0})."
+
+#: src/update/update_ui.cpp:83
+msgid "MetroZero {0} is available. You have {1}."
+msgstr "Доступна версия MetroZero {0}. У вас {1}."
+
+#: src/update/update_ui.cpp:86
+msgid "Downloading MetroZero {0}..."
+msgstr "Загрузка MetroZero {0}..."
+
+#: src/update/update_ui.cpp:88
+msgid "{0} of {1}"
+msgstr "{0} из {1}"
+
+#: src/update/update_ui.cpp:94
+msgid "Checking the download..."
+msgstr "Проверка загрузки..."
+
+#: src/update/update_ui.cpp:96
+msgid "MetroZero {0} is downloaded and verified."
+msgstr "MetroZero {0} загружен и проверен."
+
+#: src/update/update_ui.cpp:97
+msgid "MetroZero saves your game, then restarts as the new version. Saves, save states and settings are kept."
+msgstr "MetroZero сохранит игру и перезапустится в новой версии. Сохранения, состояния и настройки останутся."
+
+#: src/update/update_ui.cpp:102
+msgid "Couldn't check for updates right now."
+msgstr "Сейчас не удаётся проверить обновления."
+
+#: src/update/update_ui.cpp:104
+msgid "The update failed."
+msgstr "Не удалось обновить."
+
+#: src/update/update_ui.cpp:116
+msgid "Download and install"
+msgstr "Загрузить и установить"
+
+#: src/update/update_ui.cpp:122
+msgid "View on GitHub"
+msgstr "Открыть на GitHub"
+
+#: src/update/update_ui.cpp:122
+msgid "Open the download page"
+msgstr "Открыть страницу загрузки"
+
+#: src/update/update_ui.cpp:125
+msgid "Skip this version"
+msgstr "Пропустить эту версию"
+
+#: src/update/update_ui.cpp:129
+msgid "(skipped: you won't be reminded about {0})"
+msgstr "(пропущено: напоминаний о {0} не будет)"
+
+#: src/update/update_ui.cpp:133
+msgid "Restart and update"
+msgstr "Перезапустить и обновить"
+
+#: src/update/update_ui.cpp:139
+msgid "Couldn't install the update: {0} Nothing was changed."
+msgstr "Не удалось установить обновление: {0} Ничего не изменено."
+
+#: src/update/update_ui.cpp:156
+msgid "What's new in {0}"
+msgstr "Что нового в {0}"
+
+#: src/update/update_ui.cpp:175
+msgid "Update available"
+msgstr "Доступно обновление"
+
+#: src/update/update_ui.cpp:175
+msgid "MetroZero {0} is out. Open Settings (F1), Updates tab."
+msgstr "Вышел MetroZero {0}. Откройте настройки (F1), вкладку «Обновления»."
+
+#: src/update/update_ui.cpp:180
+msgid "Version"
+msgstr "Версия"
+
+#: src/update/update_ui.cpp:185
+msgid "Check for updates"
+msgstr "Проверить обновления"
+
+#: src/update/update_ui.cpp:192
+msgid "Automatic checks"
+msgstr "Автоматическая проверка"
+
+#: src/update/update_ui.cpp:194
+msgid "Check for updates when MetroZero opens"
+msgstr "Проверять обновления при запуске MetroZero"
+
+#: src/update/update_ui.cpp:196
+msgid "MetroZero asks GitHub whether a newer version is out. Nothing about you, your game or your saves is sent, and nothing installs without your OK."
+msgstr "MetroZero спрашивает у GitHub, вышла ли новая версия. Никаких данных о вас, вашей игре или сохранениях не отправляется, и ничего не устанавливается без вашего согласия."
+
+#: src/update/update_ui.cpp:208
+msgid "MetroZero {0} is ready to install"
+msgstr "MetroZero {0} готов к установке"
+
+#: src/update/update_ui.cpp:209
+msgid "MetroZero {0} is available"
+msgstr "Доступен MetroZero {0}"
+
+#: src/update/update_ui.cpp:210
+msgid "Install..."
+msgstr "Установить..."
+
+#: src/update/update_ui.cpp:210
+msgid "Update..."
+msgstr "Обновить..."
+
+#: src/update/update_ui.cpp:221
+msgid "Update MetroZero"
+msgstr "Обновление MetroZero"
+
+#: src/update/updater.cpp:98
+msgid "This copy of MetroZero isn't an app bundle, so it can't update itself."
+msgstr "Эта копия MetroZero не является пакетом приложения, поэтому не может обновиться сама."
+
+#: src/update/updater.cpp:103
+msgid "macOS is running MetroZero from a temporary location. Move MetroZero to your Applications folder, open it from there, and it can update itself."
+msgstr "macOS запускает MetroZero из временного расположения. Переместите MetroZero в папку «Программы», откройте его оттуда, и он сможет обновляться сам."
+
+#: src/update/updater.cpp:112
+msgid "MetroZero is running from the disk image. Drag it to Applications to get automatic updates."
+msgstr "MetroZero запущен из образа диска. Перетащите его в «Программы», чтобы получать автоматические обновления."
+
+#: src/update/updater.cpp:113
+msgid "MetroZero can't write to {0}, so it can't update itself there."
+msgstr "MetroZero не может записывать в {0}, поэтому не может обновиться там."
+
+#: src/update/updater.cpp:119
+msgid "Couldn't find the MetroZero program on disk."
+msgstr "Не удалось найти программу MetroZero на диске."
+
+#: src/update/updater.cpp:127
+msgid "MetroZero can't write to its folder ({0}), so it can't update itself there."
+msgstr "MetroZero не может записывать в свою папку ({0}), поэтому не может обновиться там."
+
+#: src/update/updater.cpp:132
+msgid "There are no MetroZero downloads for this kind of computer yet."
+msgstr "Для компьютеров этого типа загрузок MetroZero пока нет."
+
+#: src/update/updater.cpp:137
+msgid "Only the AppImage version of MetroZero updates itself. Update this copy the way you installed it."
+msgstr "Сама обновляется только версия MetroZero в формате AppImage. Обновите эту копию тем же способом, каким устанавливали."
+
+#: src/update/updater.cpp:290
+msgid "Couldn't check for updates right now (GitHub is limiting requests). MetroZero will try again the next time it opens."
+msgstr "Сейчас не удаётся проверить обновления (GitHub ограничивает число запросов). MetroZero попробует снова при следующем запуске."
+
+#: src/update/updater.cpp:293
+msgid "Couldn't check for updates right now (GitHub had a problem). Try again later."
+msgstr "Сейчас не удаётся проверить обновления (проблема на стороне GitHub). Попробуйте позже."
+
+#: src/update/updater.cpp:305
+msgid "Couldn't understand the version number \"{0}\"."
+msgstr "Не удалось распознать номер версии «{0}»."
+
+#: src/update/updater.cpp:332
+msgid "This release has no download for your computer."
+msgstr "В этом выпуске нет загрузки для вашего компьютера."
+
+#: src/update/updater.cpp:333
+msgid "This release has no checksum file, so it can't be installed automatically."
+msgstr "В этом выпуске нет файла контрольных сумм, поэтому его нельзя установить автоматически."
+
+#: src/update/updater.cpp:334
+msgid "This release's download is hosted somewhere unexpected, so it won't be installed automatically."
+msgstr "Загрузка этого выпуска размещена в неожиданном месте, поэтому она не будет установлена автоматически."
+
+#: src/update/updater.cpp:366
+msgid "Couldn't download the checksums: {0}"
+msgstr "Не удалось загрузить контрольные суммы: {0}"
+
+#: src/update/updater.cpp:371
+msgid "The release's checksum file doesn't list {0}, so it won't be installed."
+msgstr "В файле контрольных сумм выпуска нет {0}, поэтому установка не будет выполнена."
+
+#: src/update/updater.cpp:402
+msgid "The download didn't match the release's SHA-256 checksum, so it was thrown away. Nothing was changed. Try again later."
+msgstr "Загрузка не совпала с контрольной суммой SHA-256 выпуска и была удалена. Ничего не изменено. Попробуйте позже."
+
+#: src/update/updater.cpp:414
+msgid "Couldn't open the downloaded disk image."
+msgstr "Не удалось открыть загруженный образ диска."
+
+#: src/update/updater.cpp:433
+msgid "The downloaded disk image doesn't contain MetroZero."
+msgstr "Загруженный образ диска не содержит MetroZero."
+
+#: src/update/updater.cpp:438
+msgid "Couldn't copy the new version next to the current one."
+msgstr "Не удалось скопировать новую версию рядом с текущей."
+
+#: src/update/updater.cpp:450
+msgid "The download isn't a Windows program."
+msgstr "Загрузка не является программой Windows."
+
+#: src/update/updater.cpp:464
+msgid "The download isn't an AppImage."
+msgstr "Загрузка не является AppImage."
+
+#: src/update/updater.cpp:470
+msgid "Couldn't make the new AppImage executable."
+msgstr "Не удалось сделать новый AppImage исполняемым."
+
+#: src/update/updater.cpp:491
+msgid "The update isn't ready yet."
+msgstr "Обновление ещё не готово."
+
+#: src/update/updater.cpp:500
+msgid "Couldn't move the current version aside: {0}"
+msgstr "Не удалось переместить текущую версию: {0}"
+
+#: src/update/updater.cpp:505
+msgid "Couldn't put the new version in place: {0}"
+msgstr "Не удалось поставить новую версию на место: {0}"
+
+#: src/update/updater.cpp:523
+msgid "Couldn't replace the AppImage: {0}"
+msgstr "Не удалось заменить AppImage: {0}"

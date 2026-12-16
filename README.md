@@ -19,7 +19,7 @@
 
 > [!IMPORTANT]
 > MetroZero does not include the game. You need your own legally dumped ROM of
-> **Metroid: Zero Mission (USA)**. MetroZero is an unofficial fan project, not affiliated with, endorsed or
+> **Metroid: Zero Mission** (USA, Europe, Japan or China). MetroZero is an unofficial fan project, not affiliated with, endorsed or
 > sponsored by Nintendo. Metroid and all related names are trademarks of their respective owners.
 
 ## Download
@@ -33,15 +33,41 @@ own setup built in: the first time it opens, pick your ROM as described in Getti
 
 ## Getting started
 
-1. **Open MetroZero** and click **Choose ROM...** to pick your dump. Only the USA release (game code
-   `BMXE`, revision 0) is supported. Trimmed and overdumped files, files with a 512-byte copier
-   header, and dumps whose header was rewritten by a fixer or flash-cart tool are cleaned up in
-   memory (your file is not changed), and then checked against the exact USA dump. Other regions,
-   betas, revisions and hacks are refused, and the launcher tells you which version you picked.
+1. **Open MetroZero** and click **Choose ROM...** to pick your dump. These releases are supported,
+   each as one exact dump:
+
+   | Release                        | Game code | SHA-1                                      |
+   | ------------------------------ | --------- | ------------------------------------------ |
+   | USA                            | `BMXE`    | `5de8536afe1f0078ee6fe1089f890e8c7aa0a6e8` |
+   | Europe                         | `BMXP`    | `0fd107445a42e6f3a3e5ce8c865f412583179903` |
+   | Japan                          | `BMXJ`    | `096f07685a3dc9286e71aa0b761f233b5efa2fcd` |
+   | China (iQue)                   | `BMXC`    | `4703576c63f4c279520a1cc527937a37097a2fe6` |
+   | Russian translation (of USA)   | `BMXE`    | `0615be587b2fdd1db53b453da6e5f449203241cc` |
+
+   Trimmed and overdumped files, files with a 512-byte copier header, and dumps whose header was
+   rewritten by a fixer or flash-cart tool are cleaned up in memory (your file is not changed), and
+   then checked against those exact dumps. Betas, other revisions and hacks are refused, and the
+   launcher tells you which version you picked. Each release keeps its own saves and save states.
    MetroZero only remembers where the file is. It never copies, uploads or changes it.
 2. **BIOS (optional).** No BIOS is needed. If you own a GBA BIOS dump, pick it in Settings > Game > BIOS
    to see the original boot animation.
 3. **Press Play.** Next time, **Continue** picks up where you left off.
+
+## Languages
+
+The launcher and menus are in English, French, German, Spanish, Italian, Japanese, Simplified
+Chinese and Russian. By default (**Automatic**) the language follows your game: English for the
+USA release, Japanese for the Japanese release, Simplified Chinese for the Chinese release, Russian
+for the Russian translation, and your system's language for the European release (English, French,
+German, Spanish or Italian, the cartridge's own languages). Before you pick a ROM, your system's
+language is used. Choose another language with the button at the bottom of the launcher.
+
+Japanese, Chinese and Russian text uses a font that comes with your system (Hiragino or Heiti on
+macOS, Yu Gothic, Microsoft YaHei or Segoe UI on Windows, Noto Sans CJK or DejaVu Sans on Linux). If
+none is installed, Automatic stays in English.
+
+Translations live in `assets/lang/*.po`. `python3 tools/i18n.py update` adds new texts to every file
+and `python3 tools/i18n.py check` reports anything untranslated.
 
 ## Controls
 

@@ -7,7 +7,7 @@
 //   gSamusData (IWRAM 0x030013D4): +0 pose, +0x12 x, +0x14 y (feet), in 1/4-pixel units
 //   gEquipment (IWRAM 0x03001530): +0xF active suit flags, bit 6 = Morph Ball
 //   gBgPointersAndDimensions (IWRAM 0x0300009C): +0x18 u32 clipdata map pointer, +0x1C u16 width, +0x1E u16 height
-//   gTilemapAndClipPointers (IWRAM 0x03005450): +4 u32 pointer to the clip value -> collision type table
+//   gTilemapAndClipPointers (IWRAM 0x03005450, 0x03005B70 in the Chinese release): +4 u32 pointer to the clip value -> collision type table
 // (names and layouts from the community decompilation, metroidret/mzm).
 // Collision types: 0 = air, 1 = solid (other values: slopes, doors, enemy-only, etc.).
 //
@@ -46,7 +46,7 @@ inline constexpr unsigned kBlock = 64;     // one 16-pixel block in the game's 1
 inline constexpr unsigned kHalfWidth = 28; // Samus's standing hitbox: x - 28 .. x + 28
 
 inline constexpr unsigned kBackgroundsData = 0x0300009C;
-inline constexpr unsigned kTilemapAndClipPointers = 0x03005450;
+inline constexpr unsigned kTilemapAndClipPointers = 0x03005450;  // USA; see tilemap_and_clip()
 
 inline constexpr unsigned kPoseRunning = 0, kPoseStanding = 1, kPoseCrouching = 4, kPoseMorphing = 16,
                           kPoseMorphBall = 17, kPoseRolling = 18;
@@ -56,6 +56,9 @@ struct Memory {
     std::span<const std::uint8_t> iwram;  // 0x03000000
     std::span<const std::uint8_t> ewram;  // 0x02000000
     std::span<const std::uint8_t> rom;    // 0x08000000
+
+    // gTilemapAndClipPointers for this ROM's release (game.h).
+    std::uint32_t tilemap_and_clip() const { return game::layout_of(rom.data(), rom.size()).tilemap_and_clip; }
 
     bool read8(std::uint32_t a, std::uint8_t& out) const {
         std::span<const std::uint8_t> m;
@@ -90,7 +93,7 @@ inline Block block_at(const Memory& m, int bx, int by) {
     std::uint32_t map, table;
     std::uint16_t w, h, clip;
     if (!m.read32(kBackgroundsData + 0x18, map) || !m.read16(kBackgroundsData + 0x1C, w) ||
-        !m.read16(kBackgroundsData + 0x1E, h) || !m.read32(kTilemapAndClipPointers + 4, table))
+        !m.read16(kBackgroundsData + 0x1E, h) || !m.read32(m.tilemap_and_clip() + 4, table))
         return Block::Other;
     if (bx < 0 || by < 0 || bx >= w || by >= h) return Block::Other;
     if (!m.read16(map + 2u * (std::uint32_t(by) * w + std::uint32_t(bx)), clip)) return Block::Other;

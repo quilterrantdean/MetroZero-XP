@@ -38,9 +38,32 @@ else()
     target_compile_options(metrozero_core PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
+# Translations of the launcher and menu text (src/app/i18n.h). Each assets/lang/<code>.po is
+# compiled in; tools/i18n.py checks them against the code. No SDL.
+set(metrozero_lang_cpp "")
+foreach(pair "fr;fr" "de;de" "es;es" "it;it" "ja;ja" "zh_cn;zh-CN" "ru;ru")
+    list(GET pair 0 name)
+    list(GET pair 1 file)
+    set(out "${CMAKE_CURRENT_BINARY_DIR}/lang_${name}.cpp")
+    add_custom_command(OUTPUT "${out}"
+        COMMAND "${CMAKE_COMMAND}" -DINPUT=${PROJECT_SOURCE_DIR}/assets/lang/${file}.po
+                -DOUTPUT=${out} -DSYMBOL=metrozero_lang_${name} -P ${PROJECT_SOURCE_DIR}/cmake/embed.cmake
+        DEPENDS assets/lang/${file}.po cmake/embed.cmake
+        COMMENT "Embedding ${file}.po")
+    list(APPEND metrozero_lang_cpp "${out}")
+endforeach()
+add_library(metrozero_i18n STATIC src/app/i18n.cpp ${metrozero_lang_cpp})
+target_include_directories(metrozero_i18n PUBLIC src)
+if(MSVC)
+    target_compile_options(metrozero_i18n PRIVATE /W4)
+else()
+    target_compile_options(metrozero_i18n PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 # Save import/export and backups (no SDL).
 add_library(metrozero_saves STATIC src/app/save_import.cpp src/app/fsutil.cpp)
 target_include_directories(metrozero_saves PUBLIC src)
+target_link_libraries(metrozero_saves PUBLIC metrozero_i18n)
 if(WIN32)
     target_link_libraries(metrozero_saves PUBLIC shell32 ole32 uuid)
 endif()
@@ -66,6 +89,7 @@ endif()
 # Updates from GitHub Releases: versions, release JSON, SHA-256, zip unpacking. No SDL.
 add_library(metrozero_update_core STATIC src/update/sha256.cpp src/update/update_core.cpp)
 target_include_directories(metrozero_update_core PUBLIC src)
+target_link_libraries(metrozero_update_core PUBLIC metrozero_i18n)
 if(ZLIB_FOUND)
     target_link_libraries(metrozero_update_core PRIVATE ZLIB::ZLIB)
     target_compile_definitions(metrozero_update_core PRIVATE METROZERO_HAVE_ZLIB=1)
@@ -194,7 +218,7 @@ if(TARGET SDL3::SDL3)
         src/app/config.cpp
     )
     target_include_directories(metrozero_app PUBLIC src)
-    target_link_libraries(metrozero_app PUBLIC SDL3::SDL3)
+    target_link_libraries(metrozero_app PUBLIC metrozero_i18n SDL3::SDL3)
 
     # Launcher: first-run ROM setup, themed menu, shortcuts, game session. The DM Sans font
     # (SIL OFL) and a few Lucide icons (ISC), both in assets/fonts, are compiled in.
@@ -367,6 +391,10 @@ if(METROZERO_BUILD_TESTS)
     target_include_directories(metrozero_rewind_test PRIVATE src)
     add_test(NAME rewind_history COMMAND metrozero_rewind_test)
     add_executable(metrozero_cheats_test tests/cheats_test.cpp)
+    add_executable(metrozero_i18n_test tests/i18n_test.cpp)
+    target_link_libraries(metrozero_i18n_test PRIVATE metrozero_i18n)
+    target_compile_definitions(metrozero_i18n_test PRIVATE METROZERO_LANG_DIR="${PROJECT_SOURCE_DIR}/assets/lang")
+    add_test(NAME translations COMMAND metrozero_i18n_test)
     target_include_directories(metrozero_cheats_test PRIVATE src)
     add_test(NAME cheats COMMAND metrozero_cheats_test)
     add_executable(metrozero_rumble_test tests/rumble_test.cpp)

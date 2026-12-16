@@ -6,9 +6,12 @@
 #include <cstdlib>
 #include <cstring>
 
+#include "app/i18n.h"
 #include "app/states.h"
 
 namespace metrozero::input {
+using i18n::tr;
+using i18n::trf;
 
 namespace {
 // Order the remap walks through, D-pad first like most setup screens.
@@ -71,12 +74,12 @@ const char* name(Button b) {
     switch (b) {
         case Button::A: return "A";
         case Button::B: return "B";
-        case Button::Select: return "Select";
-        case Button::Start: return "Start";
-        case Button::Right: return "Right";
-        case Button::Left: return "Left";
-        case Button::Up: return "Up";
-        case Button::Down: return "Down";
+        case Button::Select: return N_("Select");
+        case Button::Start: return N_("Start");
+        case Button::Right: return N_("Right");
+        case Button::Left: return N_("Left");
+        case Button::Up: return N_("Up");
+        case Button::Down: return N_("Down");
         case Button::R: return "R";
         case Button::L: return "L";
         default: return "?";
@@ -145,21 +148,21 @@ PadFamily pad_family(SDL_GamepadType type) {
 
 const char* face_button_name(SDL_GamepadType type, SDL_GamepadButton button) {
     switch (SDL_GetGamepadButtonLabelForType(type == SDL_GAMEPAD_TYPE_UNKNOWN ? SDL_GAMEPAD_TYPE_XBOXONE : type, button)) {
-        case SDL_GAMEPAD_BUTTON_LABEL_A: return "A Button";
-        case SDL_GAMEPAD_BUTTON_LABEL_B: return "B Button";
-        case SDL_GAMEPAD_BUTTON_LABEL_X: return "X Button";
-        case SDL_GAMEPAD_BUTTON_LABEL_Y: return "Y Button";
-        case SDL_GAMEPAD_BUTTON_LABEL_CROSS: return "Cross";
-        case SDL_GAMEPAD_BUTTON_LABEL_CIRCLE: return "Circle";
-        case SDL_GAMEPAD_BUTTON_LABEL_SQUARE: return "Square";
-        case SDL_GAMEPAD_BUTTON_LABEL_TRIANGLE: return "Triangle";
+        case SDL_GAMEPAD_BUTTON_LABEL_A: return tr("A Button");
+        case SDL_GAMEPAD_BUTTON_LABEL_B: return tr("B Button");
+        case SDL_GAMEPAD_BUTTON_LABEL_X: return tr("X Button");
+        case SDL_GAMEPAD_BUTTON_LABEL_Y: return tr("Y Button");
+        case SDL_GAMEPAD_BUTTON_LABEL_CROSS: return tr("Cross");
+        case SDL_GAMEPAD_BUTTON_LABEL_CIRCLE: return tr("Circle");
+        case SDL_GAMEPAD_BUTTON_LABEL_SQUARE: return tr("Square");
+        case SDL_GAMEPAD_BUTTON_LABEL_TRIANGLE: return tr("Triangle");
         default: break;
     }
     switch (button) {
-        case SDL_GAMEPAD_BUTTON_SOUTH: return "South Button";
-        case SDL_GAMEPAD_BUTTON_EAST: return "East Button";
-        case SDL_GAMEPAD_BUTTON_WEST: return "West Button";
-        default: return "North Button";
+        case SDL_GAMEPAD_BUTTON_SOUTH: return tr("South Button");
+        case SDL_GAMEPAD_BUTTON_EAST: return tr("East Button");
+        case SDL_GAMEPAD_BUTTON_WEST: return tr("West Button");
+        default: return tr("North Button");
     }
 }
 }  // namespace
@@ -168,28 +171,28 @@ std::string display_name(const Binding& b) {
     switch (b.kind) {
         case Binding::Kind::Key: {
             switch (SDL_Scancode(b.code)) {
-                case SDL_SCANCODE_UP: return "Up Arrow";
-                case SDL_SCANCODE_DOWN: return "Down Arrow";
-                case SDL_SCANCODE_LEFT: return "Left Arrow";
-                case SDL_SCANCODE_RIGHT: return "Right Arrow";
-                case SDL_SCANCODE_RETURN: return "Enter";
-                case SDL_SCANCODE_KP_ENTER: return "Keypad Enter";
-                case SDL_SCANCODE_SPACE: return "Space";
-                case SDL_SCANCODE_PAGEUP: return "Page Up";
-                case SDL_SCANCODE_PAGEDOWN: return "Page Down";
+                case SDL_SCANCODE_UP: return tr("Up Arrow");
+                case SDL_SCANCODE_DOWN: return tr("Down Arrow");
+                case SDL_SCANCODE_LEFT: return tr("Left Arrow");
+                case SDL_SCANCODE_RIGHT: return tr("Right Arrow");
+                case SDL_SCANCODE_RETURN: return tr("Enter");
+                case SDL_SCANCODE_KP_ENTER: return tr("Keypad Enter");
+                case SDL_SCANCODE_SPACE: return tr("Space");
+                case SDL_SCANCODE_PAGEUP: return tr("Page Up");
+                case SDL_SCANCODE_PAGEDOWN: return tr("Page Down");
 #ifdef __APPLE__
-                case SDL_SCANCODE_LGUI: return "Left Command";
-                case SDL_SCANCODE_RGUI: return "Right Command";
-                case SDL_SCANCODE_LALT: return "Left Option";
-                case SDL_SCANCODE_RALT: return "Right Option";
+                case SDL_SCANCODE_LGUI: return tr("Left Command");
+                case SDL_SCANCODE_RGUI: return tr("Right Command");
+                case SDL_SCANCODE_LALT: return tr("Left Option");
+                case SDL_SCANCODE_RALT: return tr("Right Option");
 #elif defined(_WIN32)
-                case SDL_SCANCODE_LGUI: return "Left Windows";
-                case SDL_SCANCODE_RGUI: return "Right Windows";
+                case SDL_SCANCODE_LGUI: return tr("Left Windows");
+                case SDL_SCANCODE_RGUI: return tr("Right Windows");
 #endif
                 default: break;
             }
             const char* n = SDL_GetScancodeName(SDL_Scancode(b.code));
-            return n && *n ? n : "Key " + std::to_string(b.code);
+            return n && *n ? std::string(n) : trf("Key {0}", b.code);
         }
         case Binding::Kind::PadButton: {
             const SDL_GamepadType type = current_pad_type();
@@ -200,61 +203,64 @@ std::string display_name(const Binding& b) {
                 case SDL_GAMEPAD_BUTTON_EAST:
                 case SDL_GAMEPAD_BUTTON_WEST:
                 case SDL_GAMEPAD_BUTTON_NORTH: return face_button_name(type, SDL_GamepadButton(b.code));
-                case SDL_GAMEPAD_BUTTON_BACK: return nin ? "Minus Button" : ps ? "Share Button" : "Back Button";
-                case SDL_GAMEPAD_BUTTON_GUIDE: return ps ? "PS Button" : "Home Button";
-                case SDL_GAMEPAD_BUTTON_START: return nin ? "Plus Button" : ps ? "Options Button" : "Start Button";
-                case SDL_GAMEPAD_BUTTON_LEFT_STICK: return "Left Stick Press";
-                case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return "Right Stick Press";
-                case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return nin ? "L Button" : ps ? "L1" : "Left Bumper";
-                case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return nin ? "R Button" : ps ? "R1" : "Right Bumper";
-                case SDL_GAMEPAD_BUTTON_DPAD_UP: return "Up D-Pad";
-                case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return "Down D-Pad";
-                case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return "Left D-Pad";
-                case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: return "Right D-Pad";
-                case SDL_GAMEPAD_BUTTON_MISC1: return nin ? "Capture Button" : ps ? "Mic Button" : "Share Button";
-                case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE1: return "Right Paddle 1";
-                case SDL_GAMEPAD_BUTTON_LEFT_PADDLE1: return "Left Paddle 1";
-                case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE2: return "Right Paddle 2";
-                case SDL_GAMEPAD_BUTTON_LEFT_PADDLE2: return "Left Paddle 2";
-                case SDL_GAMEPAD_BUTTON_TOUCHPAD: return "Touchpad Press";
-                case SDL_GAMEPAD_BUTTON_MISC2: return "Extra Button 2";
-                case SDL_GAMEPAD_BUTTON_MISC3: return "Extra Button 3";
-                case SDL_GAMEPAD_BUTTON_MISC4: return "Extra Button 4";
-                case SDL_GAMEPAD_BUTTON_MISC5: return "Extra Button 5";
-                case SDL_GAMEPAD_BUTTON_MISC6: return "Extra Button 6";
-                default: return "Controller Button " + std::to_string(b.code);
+                case SDL_GAMEPAD_BUTTON_BACK: return nin ? tr("Minus Button") : ps ? tr("Share Button") : tr("Back Button");
+                case SDL_GAMEPAD_BUTTON_GUIDE: return ps ? tr("PS Button") : tr("Home Button");
+                case SDL_GAMEPAD_BUTTON_START: return nin ? tr("Plus Button") : ps ? tr("Options Button") : tr("Start Button");
+                case SDL_GAMEPAD_BUTTON_LEFT_STICK: return tr("Left Stick Press");
+                case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return tr("Right Stick Press");
+                case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return nin ? tr("L Button") : ps ? "L1" : tr("Left Bumper");
+                case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return nin ? tr("R Button") : ps ? "R1" : tr("Right Bumper");
+                case SDL_GAMEPAD_BUTTON_DPAD_UP: return tr("Up D-Pad");
+                case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return tr("Down D-Pad");
+                case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return tr("Left D-Pad");
+                case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: return tr("Right D-Pad");
+                case SDL_GAMEPAD_BUTTON_MISC1: return nin ? tr("Capture Button") : ps ? tr("Mic Button") : tr("Share Button");
+                case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE1: return tr("Right Paddle 1");
+                case SDL_GAMEPAD_BUTTON_LEFT_PADDLE1: return tr("Left Paddle 1");
+                case SDL_GAMEPAD_BUTTON_RIGHT_PADDLE2: return tr("Right Paddle 2");
+                case SDL_GAMEPAD_BUTTON_LEFT_PADDLE2: return tr("Left Paddle 2");
+                case SDL_GAMEPAD_BUTTON_TOUCHPAD: return tr("Touchpad Press");
+                case SDL_GAMEPAD_BUTTON_MISC2: return tr("Extra Button 2");
+                case SDL_GAMEPAD_BUTTON_MISC3: return tr("Extra Button 3");
+                case SDL_GAMEPAD_BUTTON_MISC4: return tr("Extra Button 4");
+                case SDL_GAMEPAD_BUTTON_MISC5: return tr("Extra Button 5");
+                case SDL_GAMEPAD_BUTTON_MISC6: return tr("Extra Button 6");
+                default: return trf("Controller Button {0}", b.code);
             }
         }
         case Binding::Kind::PadAxis: {
             const bool neg = b.dir < 0;
             const PadFamily family = pad_family(current_pad_type());
             switch (SDL_GamepadAxis(b.code)) {
-                case SDL_GAMEPAD_AXIS_LEFTX: return neg ? "Left Stick Left" : "Left Stick Right";
-                case SDL_GAMEPAD_AXIS_LEFTY: return neg ? "Left Stick Up" : "Left Stick Down";
-                case SDL_GAMEPAD_AXIS_RIGHTX: return neg ? "Right Stick Left" : "Right Stick Right";
-                case SDL_GAMEPAD_AXIS_RIGHTY: return neg ? "Right Stick Up" : "Right Stick Down";
+                case SDL_GAMEPAD_AXIS_LEFTX: return neg ? tr("Left Stick Left") : tr("Left Stick Right");
+                case SDL_GAMEPAD_AXIS_LEFTY: return neg ? tr("Left Stick Up") : tr("Left Stick Down");
+                case SDL_GAMEPAD_AXIS_RIGHTX: return neg ? tr("Right Stick Left") : tr("Right Stick Right");
+                case SDL_GAMEPAD_AXIS_RIGHTY: return neg ? tr("Right Stick Up") : tr("Right Stick Down");
                 case SDL_GAMEPAD_AXIS_LEFT_TRIGGER:
-                    return family == PadFamily::Nintendo ? "ZL Button" : family == PadFamily::PlayStation ? "L2" : "Left Trigger";
+                    return family == PadFamily::Nintendo ? tr("ZL Button") : family == PadFamily::PlayStation ? "L2" : tr("Left Trigger");
                 case SDL_GAMEPAD_AXIS_RIGHT_TRIGGER:
-                    return family == PadFamily::Nintendo ? "ZR Button" : family == PadFamily::PlayStation ? "R2" : "Right Trigger";
-                default: return "Controller Axis " + std::to_string(b.code) + (neg ? "-" : "+");
+                    return family == PadFamily::Nintendo ? tr("ZR Button") : family == PadFamily::PlayStation ? "R2" : tr("Right Trigger");
+                default: return trf("Controller Axis {0}", std::to_string(b.code) + (neg ? "-" : "+"));
             }
         }
         // Raw indices count from 1 in menus, as controller test tools show them.
-        case Binding::Kind::JoyButton: return "Joystick Button " + std::to_string(b.code + 1);
+        case Binding::Kind::JoyButton: return trf("Joystick Button {0}", b.code + 1);
         case Binding::Kind::JoyAxis:
-            return "Joystick Axis " + std::to_string(b.code + 1) + (b.dir < 0 ? "-" : "+");
+            return trf("Joystick Axis {0}", std::to_string(b.code + 1) + (b.dir < 0 ? "-" : "+"));
         case Binding::Kind::JoyHat: {
-            std::string d = hat_name(b.dir) ? hat_name(b.dir) : "?";
-            d[0] = char(std::toupper(static_cast<unsigned char>(d[0])));
-            return "Joystick Hat " + std::to_string(b.code + 1) + " " + d;
+            const char* d = b.dir == SDL_HAT_UP     ? tr("Up")
+                            : b.dir == SDL_HAT_DOWN ? tr("Down")
+                            : b.dir == SDL_HAT_LEFT ? tr("Left")
+                            : b.dir == SDL_HAT_RIGHT ? tr("Right")
+                                                     : "?";
+            return trf("Joystick Hat {0} {1}", b.code + 1, d);
         }
         case Binding::Kind::Mouse:
             switch (b.code) {
-                case SDL_BUTTON_MIDDLE: return "Middle Mouse Button";
-                case SDL_BUTTON_X1: return "Mouse Button 4";
-                case SDL_BUTTON_X2: return "Mouse Button 5";
-                default: return "Mouse Button " + std::to_string(b.code);
+                case SDL_BUTTON_MIDDLE: return tr("Middle Mouse Button");
+                case SDL_BUTTON_X1: return tr("Mouse Button 4");
+                case SDL_BUTTON_X2: return tr("Mouse Button 5");
+                default: return trf("Mouse Button {0}", b.code);
             }
     }
     return "?";
@@ -343,10 +349,10 @@ bool parse(const std::string& text, Binding& out, bool hotkey) {
 
 const char* name(Action a) {
     switch (a) {
-        case Action::MissileToggle: return "Missile toggle";
-        case Action::AimUp: return "Aim diagonally up";
-        case Action::AimDown: return "Aim diagonally down";
-        case Action::Morph: return "Morph Ball";
+        case Action::MissileToggle: return N_("Missile toggle");
+        case Action::AimUp: return N_("Aim diagonally up");
+        case Action::AimDown: return N_("Aim diagonally down");
+        case Action::Morph: return N_("Morph Ball");
         default: return "?";
     }
 }
@@ -363,16 +369,16 @@ const char* key_name(Action a) {
 
 const char* name(Hotkey h) {
     switch (h) {
-        case Hotkey::SaveState: return "Save state";
-        case Hotkey::SaveNewSlot: return "Save to new slot";
-        case Hotkey::LoadState: return "Load state";
-        case Hotkey::SlotPrev: return "Previous slot";
-        case Hotkey::SlotNext: return "Next slot";
-        case Hotkey::FastForward: return "Fast forward (hold)";
-        case Hotkey::FastForwardToggle: return "Fast forward (toggle)";
-        case Hotkey::Rewind: return "Rewind (hold)";
-        case Hotkey::SettingsMenu: return "Settings menu";
-        case Hotkey::Launcher: return "Back to launcher";
+        case Hotkey::SaveState: return N_("Save state");
+        case Hotkey::SaveNewSlot: return N_("Save to new slot");
+        case Hotkey::LoadState: return N_("Load state");
+        case Hotkey::SlotPrev: return N_("Previous slot");
+        case Hotkey::SlotNext: return N_("Next slot");
+        case Hotkey::FastForward: return N_("Fast forward (hold)");
+        case Hotkey::FastForwardToggle: return N_("Fast forward (toggle)");
+        case Hotkey::Rewind: return N_("Rewind (hold)");
+        case Hotkey::SettingsMenu: return N_("Settings menu");
+        case Hotkey::Launcher: return N_("Back to launcher");
         default: return "?";
     }
 }
@@ -689,7 +695,7 @@ void Manager::close_device(SDL_JoystickID id) {
             if (it->pad) SDL_CloseGamepad(it->pad);
             else SDL_CloseJoystick(it->joy);
             devices_.erase(it);
-            message_ = "Controller disconnected";
+            message_ = tr("Controller disconnected");
             return;
         }
 }
@@ -887,7 +893,7 @@ void Manager::clear(Hotkey h, Source source) {
                               [&](const Chord& c) { return !c.empty() && matches(source, c.front()); }),
                list.end());
     save();
-    message_ = std::string(name(h)) + " unbound";
+    message_ = trf("{0} unbound", tr(name(h)));
 }
 
 void Manager::start_remap(Action only, Source source) {
@@ -906,7 +912,7 @@ void Manager::clear(Action a, Source source) {
     list.erase(std::remove_if(list.begin(), list.end(), [&](const Binding& b) { return matches(source, b); }),
                list.end());
     save();
-    message_ = std::string(name(a)) + " unbound";
+    message_ = trf("{0} unbound", tr(name(a)));
 }
 
 void Manager::clear(Button b, Source source) {
@@ -915,7 +921,7 @@ void Manager::clear(Button b, Source source) {
     list.erase(std::remove_if(list.begin(), list.end(), [&](const Binding& x) { return matches(source, x); }),
                list.end());
     save();
-    message_ = std::string(name(b)) + ": " + describe(b);
+    message_ = trf("{0}: {1}", tr(name(b)), describe(b));
 }
 
 void Manager::cancel_remap() {
@@ -926,7 +932,7 @@ void Manager::cancel_remap() {
     action_remap_ = Action::Count;
     capture_.clear();
     config_ = load(io_);  // drop unsaved changes
-    message_ = "Remap cancelled";
+    message_ = tr("Remap cancelled");
 }
 
 void Manager::reload() {
@@ -952,31 +958,30 @@ void Manager::start_remap() {
                 centered = false;
         joy_axis_armed_[a] = centered;
     }
-    message_ = "Rebinding controls. Esc keeps the current binding.";
+    message_ = tr("Rebinding controls. Esc keeps the current binding.");
 }
 
 std::string Manager::remap_prompt() const {
     if (!remapping()) return {};
-    const char* what = remap_source_ == Source::Keyboard ? "Press a key"
-                       : remap_source_ == Source::Controller ? "Press a controller button"
+    const char* what = remap_source_ == Source::Keyboard ? N_("Press a key for {0}  (now: {1})")
+                       : remap_source_ == Source::Controller ? N_("Press a controller button for {0}  (now: {1})")
                                                               : nullptr;
-    auto now = [&](std::string d) { return "  (now: " + d + ")"; };
     if (what) {
         if (hotkey_remap_ != Hotkey::Count)
-            return std::string(what) + " for " + name(hotkey_remap_) + now(describe(hotkey_remap_, remap_source_));
+            return trf(what, tr(name(hotkey_remap_)), describe(hotkey_remap_, remap_source_));
         if (action_remap_ != Action::Count)
-            return std::string(what) + " for " + name(action_remap_) + now(describe(action_remap_, remap_source_));
+            return trf(what, tr(name(action_remap_)), describe(action_remap_, remap_source_));
         const Button b = kRemapOrder[remap_index_];
-        return std::string(what) + " for " + name(b) + now(describe(b, remap_source_));
+        return trf(what, tr(name(b)), describe(b, remap_source_));
     }
     if (hotkey_remap_ != Hotkey::Count)
-        return std::string("Press a key or controller button(s) for ") + name(hotkey_remap_) +
-               "  (now: " + describe(hotkey_remap_) + ")";
+        return trf("Press a key or controller button(s) for {0}  (now: {1})", tr(name(hotkey_remap_)),
+                   describe(hotkey_remap_));
     if (action_remap_ != Action::Count)
-        return std::string("Press a key or controller button for ") + name(action_remap_) +
-               "  (now: " + describe(action_remap_) + ")";
+        return trf("Press a key or controller button for {0}  (now: {1})", tr(name(action_remap_)),
+                   describe(action_remap_));
     const Button b = kRemapOrder[remap_index_];
-    return std::string("Press a key or pad button for ") + name(b) + "  (now: " + describe(b) + ")";
+    return trf("Press a key or pad button for {0}  (now: {1})", tr(name(b)), describe(b));
 }
 
 void Manager::assign(const Binding& bind) {
@@ -1003,7 +1008,7 @@ void Manager::advance() {
         const Action done = action_remap_;
         action_remap_ = Action::Count;
         save();
-        message_ = std::string(name(done)) + ": " + describe(done);
+        message_ = trf("{0}: {1}", tr(name(done)), describe(done));
         return;
     }
     ++remap_index_;
@@ -1011,7 +1016,7 @@ void Manager::advance() {
         remap_index_ = -1;
         remap_single_ = false;
         save();
-        message_ = "Controls saved";
+        message_ = tr("Controls saved");
     }
 }
 
@@ -1037,7 +1042,7 @@ void Manager::assign_hotkey(Chord chord) {
                list.end());
     list.insert(list.begin(), chord);
     save();
-    message_ = std::string(name(target)) + ": " + describe(target);
+    message_ = trf("{0}: {1}", tr(name(target)), describe(target));
 }
 
 void Manager::fire(Hotkey h) {
@@ -1049,7 +1054,7 @@ void Manager::fire(Hotkey h) {
         case Hotkey::SlotNext: states::slot_step(+1); break;
         case Hotkey::FastForwardToggle:
             ff_latched_ = !ff_latched_;
-            message_ = ff_latched_ ? "Fast forward on" : "Fast forward off";
+            message_ = ff_latched_ ? tr("Fast forward on") : tr("Fast forward off");
             break;
         case Hotkey::SettingsMenu: menu_request_ = true; break;
         case Hotkey::Launcher: launcher_request_ = true; break;
@@ -1065,7 +1070,7 @@ void Manager::reset_to_defaults() {
     missiles_armed_ = false;
     config_ = default_config();
     save();
-    message_ = "Controls reset to defaults";
+    message_ = tr("Controls reset to defaults");
 }
 
 std::string Manager::describe(Button b, Source source) const {
@@ -1075,7 +1080,7 @@ std::string Manager::describe(Button b, Source source) const {
         if (!s.empty()) s += ", ";
         s += display_name(bind);
     }
-    return s.empty() ? "None" : s;
+    return s.empty() ? std::string(tr("None")) : s;
 }
 
 std::string Manager::describe(Hotkey h, Source source) const {
@@ -1087,7 +1092,7 @@ std::string Manager::describe(Hotkey h, Source source) const {
         for (const auto& b : c) part += (part.empty() ? "" : " + ") + display_name(b);  // "Back Button + Right Bumper"
         s += part;
     }
-    return s.empty() ? "None" : s;
+    return s.empty() ? std::string(tr("None")) : s;
 }
 
 std::string Manager::describe(Action a, Source source) const {
@@ -1097,7 +1102,7 @@ std::string Manager::describe(Action a, Source source) const {
         if (!s.empty()) s += ", ";
         s += display_name(bind);
     }
-    return s.empty() ? "None" : s;
+    return s.empty() ? std::string(tr("None")) : s;
 }
 
 std::string Manager::take_message() {
@@ -1117,7 +1122,7 @@ bool Manager::handle_event(const SDL_Event& e) {
             else if (e.type == SDL_EVENT_JOYSTICK_ADDED) open_joystick(id);
             if (const Device* d = device(id)) {
                 const char* n = d->pad ? SDL_GetGamepadName(d->pad) : SDL_GetJoystickName(d->joy);
-                message_ = std::string("Controller connected: ") + (n ? n : "gamepad");
+                message_ = trf("Controller connected: {0}", n ? n : tr("gamepad"));
             }
             return false;
         }

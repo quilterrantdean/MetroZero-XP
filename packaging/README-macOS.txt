@@ -3,7 +3,7 @@ MetroZero - Metroid: Zero Mission, native for macOS
 1. Drag MetroZero into the Applications folder.
 2. Open MetroZero. The first time, macOS may say it is from an unidentified developer:
    right-click (or Control-click) MetroZero, choose Open, then Open again.
-3. Click "Choose ROM..." and pick your own dump of Metroid: Zero Mission (USA).
+3. Click "Choose ROM..." and pick your own dump of Metroid: Zero Mission (USA, Europe, Japan or China).
    MetroZero checks the file and remembers where it is. It never copies or uploads it.
 4. Press Play. "Create Shortcut" adds a launcher that starts the game directly.
 

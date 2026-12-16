@@ -309,11 +309,13 @@ int main(int argc, char** argv) {
     const auto& rom = loaded.rom;
     std::printf("ROM: %s [%s] rev %u\nSHA-1: %s (%s)\n", rom.header.title.c_str(),
                 rom.header.game_code.c_str(), rom.header.version, rom.sha1.c_str(),
-                !rom.hash_matches ? "UNKNOWN DUMP" : rom.header_only ? "header match, fingerprint not pinned" : "verified");
+                !rom.hash_matches ? "UNKNOWN DUMP" : (std::string("verified, ") + rom.release->name).c_str());
     if (!rom.fixes.empty()) std::printf("Cleaned up the dump: %s.\n", rom.fixes.c_str());
     if (!rom.hash_matches) {
-        fail(std::string("This ROM is not the expected dump of ") + metrozero::game::kTitleWithRegion + ".\n"
-             "Expected SHA-1 " + std::string(metrozero::kExpectedSha1) + "\nGot " + rom.file_sha1, gui);
+        std::string supported;
+        for (const auto& rel : metrozero::game::kReleases) supported += std::string("\n  ") + rel.title_with_region + "  " + rel.sha1;
+        fail(std::string("This ROM is not a supported dump of ") + metrozero::game::kTitle + ".\n"
+             "Supported (SHA-1):" + supported + "\nGot " + rom.file_sha1, gui);
         SDL_Quit();
         return 1;
     }
