@@ -1271,447 +1271,447 @@ msgstr "un autre dump ou une autre révision japonaise"
 msgid "another Chinese (iQue) dump or revision"
 msgstr "un autre dump ou une autre révision chinoise (iQue)"
 
-#: src/options/input.cpp:76
+#: src/options/input.cpp:77
 msgid "Select"
 msgstr "Select"
 
-#: src/options/input.cpp:77
+#: src/options/input.cpp:78
 msgid "Start"
 msgstr "Start"
 
-#: src/options/input.cpp:78
+#: src/options/input.cpp:79
 msgid "Right"
 msgstr "Droite"
 
-#: src/options/input.cpp:79
+#: src/options/input.cpp:80
 msgid "Left"
 msgstr "Gauche"
 
-#: src/options/input.cpp:80
+#: src/options/input.cpp:81
 msgid "Up"
 msgstr "Haut"
 
-#: src/options/input.cpp:81
+#: src/options/input.cpp:82
 msgid "Down"
 msgstr "Bas"
 
-#: src/options/input.cpp:150
+#: src/options/input.cpp:151
 msgid "A Button"
 msgstr "Bouton A"
 
-#: src/options/input.cpp:151
+#: src/options/input.cpp:152
 msgid "B Button"
 msgstr "Bouton B"
 
-#: src/options/input.cpp:152
+#: src/options/input.cpp:153
 msgid "X Button"
 msgstr "Bouton X"
 
-#: src/options/input.cpp:153
+#: src/options/input.cpp:154
 msgid "Y Button"
 msgstr "Bouton Y"
 
-#: src/options/input.cpp:154
+#: src/options/input.cpp:155
 msgid "Cross"
 msgstr "Croix"
 
-#: src/options/input.cpp:155
+#: src/options/input.cpp:156
 msgid "Circle"
 msgstr "Rond"
 
-#: src/options/input.cpp:156
+#: src/options/input.cpp:157
 msgid "Square"
 msgstr "Carré"
 
-#: src/options/input.cpp:157
+#: src/options/input.cpp:158
 msgid "Triangle"
 msgstr "Triangle"
 
-#: src/options/input.cpp:161
+#: src/options/input.cpp:162
 msgid "South Button"
 msgstr "Bouton sud"
 
-#: src/options/input.cpp:162
+#: src/options/input.cpp:163
 msgid "East Button"
 msgstr "Bouton est"
 
-#: src/options/input.cpp:163
+#: src/options/input.cpp:164
 msgid "West Button"
 msgstr "Bouton ouest"
 
-#: src/options/input.cpp:164
+#: src/options/input.cpp:165
 msgid "North Button"
 msgstr "Bouton nord"
 
-#: src/options/input.cpp:173
+#: src/options/input.cpp:174
 msgid "Up Arrow"
 msgstr "Flèche haut"
 
-#: src/options/input.cpp:174
+#: src/options/input.cpp:175
 msgid "Down Arrow"
 msgstr "Flèche bas"
 
-#: src/options/input.cpp:175
+#: src/options/input.cpp:176
 msgid "Left Arrow"
 msgstr "Flèche gauche"
 
-#: src/options/input.cpp:176
+#: src/options/input.cpp:177
 msgid "Right Arrow"
 msgstr "Flèche droite"
 
-#: src/options/input.cpp:177
+#: src/options/input.cpp:178
 msgid "Enter"
 msgstr "Entrée"
 
-#: src/options/input.cpp:178
+#: src/options/input.cpp:179
 msgid "Keypad Enter"
 msgstr "Entrée (pavé num.)"
 
-#: src/options/input.cpp:179
+#: src/options/input.cpp:180
 msgid "Space"
 msgstr "Espace"
 
-#: src/options/input.cpp:180
+#: src/options/input.cpp:181
 msgid "Page Up"
 msgstr "Page préc."
 
-#: src/options/input.cpp:181
+#: src/options/input.cpp:182
 msgid "Page Down"
 msgstr "Page suiv."
 
-#: src/options/input.cpp:183
+#: src/options/input.cpp:184
 msgid "Left Command"
 msgstr "Commande gauche"
 
-#: src/options/input.cpp:184
+#: src/options/input.cpp:185
 msgid "Right Command"
 msgstr "Commande droite"
 
-#: src/options/input.cpp:185
+#: src/options/input.cpp:186
 msgid "Left Option"
 msgstr "Option gauche"
 
-#: src/options/input.cpp:186
+#: src/options/input.cpp:187
 msgid "Right Option"
 msgstr "Option droite"
 
-#: src/options/input.cpp:188
+#: src/options/input.cpp:189
 msgid "Left Windows"
 msgstr "Windows gauche"
 
-#: src/options/input.cpp:189
+#: src/options/input.cpp:190
 msgid "Right Windows"
 msgstr "Windows droite"
 
-#: src/options/input.cpp:194
+#: src/options/input.cpp:195
 msgid "Key {0}"
 msgstr "Touche {0}"
 
-#: src/options/input.cpp:205
+#: src/options/input.cpp:206
 msgid "Minus Button"
 msgstr "Bouton -"
 
-#: src/options/input.cpp:205
+#: src/options/input.cpp:206
 msgid "Share Button"
 msgstr "Bouton Partage"
 
-#: src/options/input.cpp:205
+#: src/options/input.cpp:206
 msgid "Back Button"
 msgstr "Bouton Retour"
 
-#: src/options/input.cpp:206
+#: src/options/input.cpp:207
 msgid "PS Button"
 msgstr "Bouton PS"
 
-#: src/options/input.cpp:206
+#: src/options/input.cpp:207
 msgid "Home Button"
 msgstr "Bouton Home"
 
-#: src/options/input.cpp:207
+#: src/options/input.cpp:208
 msgid "Plus Button"
 msgstr "Bouton +"
 
-#: src/options/input.cpp:207
+#: src/options/input.cpp:208
 msgid "Options Button"
 msgstr "Bouton Options"
 
-#: src/options/input.cpp:207
+#: src/options/input.cpp:208
 msgid "Start Button"
 msgstr "Bouton Start"
 
-#: src/options/input.cpp:208
+#: src/options/input.cpp:209
 msgid "Left Stick Press"
 msgstr "Clic stick gauche"
 
-#: src/options/input.cpp:209
+#: src/options/input.cpp:210
 msgid "Right Stick Press"
 msgstr "Clic stick droit"
 
-#: src/options/input.cpp:210
+#: src/options/input.cpp:211
 msgid "L Button"
 msgstr "Bouton L"
 
-#: src/options/input.cpp:210
+#: src/options/input.cpp:211
 msgid "Left Bumper"
 msgstr "Gâchette haute gauche"
 
-#: src/options/input.cpp:211
+#: src/options/input.cpp:212
 msgid "R Button"
 msgstr "Bouton R"
 
-#: src/options/input.cpp:211
+#: src/options/input.cpp:212
 msgid "Right Bumper"
 msgstr "Gâchette haute droite"
 
-#: src/options/input.cpp:212
+#: src/options/input.cpp:213
 msgid "Up D-Pad"
 msgstr "Croix haut"
 
-#: src/options/input.cpp:213
+#: src/options/input.cpp:214
 msgid "Down D-Pad"
 msgstr "Croix bas"
 
-#: src/options/input.cpp:214
+#: src/options/input.cpp:215
 msgid "Left D-Pad"
 msgstr "Croix gauche"
 
-#: src/options/input.cpp:215
+#: src/options/input.cpp:216
 msgid "Right D-Pad"
 msgstr "Croix droite"
 
-#: src/options/input.cpp:216
+#: src/options/input.cpp:217
 msgid "Capture Button"
 msgstr "Bouton Capture"
 
-#: src/options/input.cpp:216
+#: src/options/input.cpp:217
 msgid "Mic Button"
 msgstr "Bouton Micro"
 
-#: src/options/input.cpp:217
+#: src/options/input.cpp:218
 msgid "Right Paddle 1"
 msgstr "Palette droite 1"
 
-#: src/options/input.cpp:218
+#: src/options/input.cpp:219
 msgid "Left Paddle 1"
 msgstr "Palette gauche 1"
 
-#: src/options/input.cpp:219
+#: src/options/input.cpp:220
 msgid "Right Paddle 2"
 msgstr "Palette droite 2"
 
-#: src/options/input.cpp:220
+#: src/options/input.cpp:221
 msgid "Left Paddle 2"
 msgstr "Palette gauche 2"
 
-#: src/options/input.cpp:221
+#: src/options/input.cpp:222
 msgid "Touchpad Press"
 msgstr "Clic pavé tactile"
 
-#: src/options/input.cpp:222
+#: src/options/input.cpp:223
 msgid "Extra Button 2"
 msgstr "Bouton supplémentaire 2"
 
-#: src/options/input.cpp:223
+#: src/options/input.cpp:224
 msgid "Extra Button 3"
 msgstr "Bouton supplémentaire 3"
 
-#: src/options/input.cpp:224
+#: src/options/input.cpp:225
 msgid "Extra Button 4"
 msgstr "Bouton supplémentaire 4"
 
-#: src/options/input.cpp:225
+#: src/options/input.cpp:226
 msgid "Extra Button 5"
 msgstr "Bouton supplémentaire 5"
 
-#: src/options/input.cpp:226
+#: src/options/input.cpp:227
 msgid "Extra Button 6"
 msgstr "Bouton supplémentaire 6"
 
-#: src/options/input.cpp:227
+#: src/options/input.cpp:228
 msgid "Controller Button {0}"
 msgstr "Bouton de manette {0}"
 
-#: src/options/input.cpp:234
+#: src/options/input.cpp:235
 msgid "Left Stick Left"
 msgstr "Stick gauche à gauche"
 
-#: src/options/input.cpp:234
+#: src/options/input.cpp:235
 msgid "Left Stick Right"
 msgstr "Stick gauche à droite"
 
-#: src/options/input.cpp:235
+#: src/options/input.cpp:236
 msgid "Left Stick Up"
 msgstr "Stick gauche en haut"
 
-#: src/options/input.cpp:235
+#: src/options/input.cpp:236
 msgid "Left Stick Down"
 msgstr "Stick gauche en bas"
 
-#: src/options/input.cpp:236
+#: src/options/input.cpp:237
 msgid "Right Stick Left"
 msgstr "Stick droit à gauche"
 
-#: src/options/input.cpp:236
+#: src/options/input.cpp:237
 msgid "Right Stick Right"
 msgstr "Stick droit à droite"
 
-#: src/options/input.cpp:237
+#: src/options/input.cpp:238
 msgid "Right Stick Up"
 msgstr "Stick droit en haut"
 
-#: src/options/input.cpp:237
+#: src/options/input.cpp:238
 msgid "Right Stick Down"
 msgstr "Stick droit en bas"
 
-#: src/options/input.cpp:239
+#: src/options/input.cpp:240
 msgid "ZL Button"
 msgstr "Bouton ZL"
 
-#: src/options/input.cpp:239
+#: src/options/input.cpp:240
 msgid "Left Trigger"
 msgstr "Gâchette gauche"
 
-#: src/options/input.cpp:241
+#: src/options/input.cpp:242
 msgid "ZR Button"
 msgstr "Bouton ZR"
 
-#: src/options/input.cpp:241
+#: src/options/input.cpp:242
 msgid "Right Trigger"
 msgstr "Gâchette droite"
 
-#: src/options/input.cpp:242
+#: src/options/input.cpp:243
 msgid "Controller Axis {0}"
 msgstr "Axe de manette {0}"
 
-#: src/options/input.cpp:246
+#: src/options/input.cpp:247
 msgid "Joystick Button {0}"
 msgstr "Bouton de joystick {0}"
 
-#: src/options/input.cpp:248
+#: src/options/input.cpp:249
 msgid "Joystick Axis {0}"
 msgstr "Axe de joystick {0}"
 
-#: src/options/input.cpp:255
+#: src/options/input.cpp:256
 msgid "Joystick Hat {0} {1}"
 msgstr "Chapeau de joystick {0} {1}"
 
-#: src/options/input.cpp:259
+#: src/options/input.cpp:260
 msgid "Middle Mouse Button"
 msgstr "Bouton central de la souris"
 
-#: src/options/input.cpp:260
+#: src/options/input.cpp:261
 msgid "Mouse Button 4"
 msgstr "Bouton de souris 4"
 
-#: src/options/input.cpp:261
+#: src/options/input.cpp:262
 msgid "Mouse Button 5"
 msgstr "Bouton de souris 5"
 
-#: src/options/input.cpp:262
+#: src/options/input.cpp:263
 msgid "Mouse Button {0}"
 msgstr "Bouton de souris {0}"
 
-#: src/options/input.cpp:351
+#: src/options/input.cpp:352
 msgid "Missile toggle"
 msgstr "Basculer les missiles"
 
-#: src/options/input.cpp:352
+#: src/options/input.cpp:353
 msgid "Aim diagonally up"
 msgstr "Viser en diagonale vers le haut"
 
-#: src/options/input.cpp:353
+#: src/options/input.cpp:354
 msgid "Aim diagonally down"
 msgstr "Viser en diagonale vers le bas"
 
-#: src/options/input.cpp:354
+#: src/options/input.cpp:355
 msgid "Morph Ball"
 msgstr "Boule Morphing"
 
-#: src/options/input.cpp:371
+#: src/options/input.cpp:372
 msgid "Save state"
 msgstr "Sauvegarder l'état"
 
-#: src/options/input.cpp:373
+#: src/options/input.cpp:374
 msgid "Load state"
 msgstr "Charger l'état"
 
-#: src/options/input.cpp:374
+#: src/options/input.cpp:375
 msgid "Previous slot"
 msgstr "Emplacement précédent"
 
-#: src/options/input.cpp:375
+#: src/options/input.cpp:376
 msgid "Next slot"
 msgstr "Emplacement suivant"
 
-#: src/options/input.cpp:376
+#: src/options/input.cpp:377
 msgid "Fast forward (hold)"
 msgstr "Avance rapide (maintenir)"
 
-#: src/options/input.cpp:377
+#: src/options/input.cpp:378
 msgid "Fast forward (toggle)"
 msgstr "Avance rapide (activer/désactiver)"
 
-#: src/options/input.cpp:378
+#: src/options/input.cpp:379
 msgid "Rewind (hold)"
 msgstr "Rembobiner (maintenir)"
 
-#: src/options/input.cpp:379
+#: src/options/input.cpp:380
 msgid "Settings menu"
 msgstr "Menu des réglages"
 
-#: src/options/input.cpp:380
+#: src/options/input.cpp:381
 msgid "Back to launcher"
 msgstr "Retour au lanceur"
 
-#: src/options/input.cpp:887
+#: src/options/input.cpp:896
 msgid "{0} unbound"
 msgstr "{0} : aucune touche"
 
-#: src/options/input.cpp:926
+#: src/options/input.cpp:935
 msgid "Remap cancelled"
 msgstr "Configuration annulée"
 
-#: src/options/input.cpp:952
+#: src/options/input.cpp:961
 msgid "Rebinding controls. Esc keeps the current binding."
 msgstr "Configuration des commandes. Échap garde la touche actuelle."
 
-#: src/options/input.cpp:957
+#: src/options/input.cpp:966
 msgid "Press a key for {0}  (now: {1})"
 msgstr "Appuyez sur une touche pour {0}  (actuel : {1})"
 
-#: src/options/input.cpp:958
+#: src/options/input.cpp:967
 msgid "Press a controller button for {0}  (now: {1})"
 msgstr "Appuyez sur un bouton de manette pour {0}  (actuel : {1})"
 
-#: src/options/input.cpp:969
+#: src/options/input.cpp:978
 msgid "Press a key or controller button(s) for {0}  (now: {1})"
 msgstr "Appuyez sur une touche ou des boutons de manette pour {0}  (actuel : {1})"
 
-#: src/options/input.cpp:972
+#: src/options/input.cpp:981
 msgid "Press a key or controller button for {0}  (now: {1})"
 msgstr "Appuyez sur une touche ou un bouton de manette pour {0}  (actuel : {1})"
 
-#: src/options/input.cpp:975
+#: src/options/input.cpp:984
 msgid "Press a key or pad button for {0}  (now: {1})"
 msgstr "Appuyez sur une touche ou un bouton pour {0}  (actuel : {1})"
 
-#: src/options/input.cpp:1010
+#: src/options/input.cpp:1019
 msgid "Controls saved"
 msgstr "Commandes enregistrées"
 
-#: src/options/input.cpp:1047
+#: src/options/input.cpp:1057
 msgid "Fast forward on"
 msgstr "Avance rapide activée"
 
-#: src/options/input.cpp:1047
+#: src/options/input.cpp:1057
 msgid "Fast forward off"
 msgstr "Avance rapide désactivée"
 
-#: src/options/input.cpp:1063
+#: src/options/input.cpp:1073
 msgid "Controls reset to defaults"
 msgstr "Commandes réinitialisées"
 
-#: src/options/input.cpp:1115
+#: src/options/input.cpp:1125
 msgid "gamepad"
 msgstr "manette"
 
@@ -1776,374 +1776,394 @@ msgid "Look"
 msgstr "Rendu"
 
 #: src/options/options_panel.cpp:185
-msgid "Original GBA screen colors"
-msgstr "Couleurs de l'écran GBA d'origine"
+msgid "Game colors"
+msgstr "Couleurs du jeu"
 
-#: src/options/options_panel.cpp:189
-msgid "Softer, less saturated colors like the original unlit GBA screen. The game's colors were chosen for that screen, so this is how they were meant to look."
-msgstr "Des couleurs plus douces et moins saturées, comme l'écran non rétroéclairé de la GBA. Les couleurs du jeu ont été choisies pour cet écran : c'est le rendu prévu."
+#: src/options/options_panel.cpp:185
+msgid "Original GBA screen"
+msgstr "Écran GBA d'origine"
 
-#: src/options/options_panel.cpp:192
+#: src/options/options_panel.cpp:185
+msgid "Vivid"
+msgstr "Vives"
+
+#: src/options/options_panel.cpp:186
+msgid "Colors"
+msgstr "Couleurs"
+
+#: src/options/options_panel.cpp:195
+msgid "Game colors: exactly as the game draws them. Original GBA screen: softer, less saturated colors like the unlit GBA screen the palette was made for. Vivid: deeper, richer colors for a modern monitor, since the game's palette was brightened for that dark screen."
+msgstr "Couleurs du jeu : exactement comme le jeu les dessine. Écran GBA d'origine : couleurs plus douces et moins saturées, comme l'écran GBA non éclairé pour lequel la palette a été conçue. Vives : couleurs plus profondes et plus riches pour un écran moderne, car la palette du jeu a été éclaircie pour cet écran sombre."
+
+#: src/options/options_panel.cpp:200
+msgid "Vivid strength"
+msgstr "Intensité des couleurs vives"
+
+#: src/options/options_panel.cpp:201
+msgid "How far Vivid moves from the game's colors, from the original colors at the left to the full effect at the right."
+msgstr "Jusqu'où les couleurs vives s'éloignent de celles du jeu : couleurs d'origine à gauche, effet complet à droite."
+
+#: src/options/options_panel.cpp:205
 msgid "Frame blending"
 msgstr "Fusion d'images"
 
-#: src/options/options_panel.cpp:192
+#: src/options/options_panel.cpp:205
 msgid "Off"
 msgstr "Désactivé"
 
-#: src/options/options_panel.cpp:193
+#: src/options/options_panel.cpp:206
 msgid "Blend two frames"
 msgstr "Fusionner deux images"
 
-#: src/options/options_panel.cpp:194
+#: src/options/options_panel.cpp:207
 msgid "LCD ghosting"
 msgstr "Rémanence LCD"
 
-#: src/options/options_panel.cpp:203
+#: src/options/options_panel.cpp:216
 msgid "GBA games flicker some sprites every other frame on purpose, counting on the slow GBA screen to smooth it out. Blending averages frames to match. LCD ghosting also leaves short trails like the real screen."
 msgstr "Les jeux GBA font clignoter certains sprites une image sur deux exprès, en comptant sur la lenteur de l'écran GBA pour lisser l'effet. La fusion fait la moyenne des images pour l'imiter. La rémanence LCD laisse aussi de courtes traînées, comme le vrai écran."
 
-#: src/options/options_panel.cpp:209
+#: src/options/options_panel.cpp:222
 msgid "Smoothing filter"
 msgstr "Filtre de lissage"
 
-#: src/options/options_panel.cpp:214
+#: src/options/options_panel.cpp:227
 msgid "Rounds off the jagged steps on curves and diagonal edges while keeping the picture sharp, for a smoother, painted look. xBRZ keeps more fine detail; HQx is softer. Off shows the original pixels. Turning a filter on turns the screen overlay off, since the two don't work together."
 msgstr "Arrondit les marches en escalier des courbes et des bords en diagonale tout en gardant une image nette, pour un rendu plus lisse, comme peint. xBRZ conserve plus de détails fins ; HQx est plus doux. Désactivé affiche les pixels d'origine. Activer un filtre désactive le filtre d'écran, car les deux ne fonctionnent pas ensemble."
 
-#: src/options/options_panel.cpp:219
+#: src/options/options_panel.cpp:232
 msgid "Pixel grid"
 msgstr "Grille de pixels"
 
-#: src/options/options_panel.cpp:219
+#: src/options/options_panel.cpp:232
 msgid "LCD subpixels"
 msgstr "Sous-pixels LCD"
 
-#: src/options/options_panel.cpp:219
+#: src/options/options_panel.cpp:232
 msgid "Scanlines"
 msgstr "Lignes de balayage"
 
-#: src/options/options_panel.cpp:221
+#: src/options/options_panel.cpp:234
 msgid "Screen overlay"
 msgstr "Filtre d'écran"
 
-#: src/options/options_panel.cpp:226
+#: src/options/options_panel.cpp:239
 msgid "Pixel grid draws thin lines between pixels like the GBA's visible pixel gaps. LCD subpixels adds red, green and blue stripes. Overlays need at least 2x scaling (3x for subpixels). Turning an overlay on turns the smoothing filter off."
 msgstr "Grille de pixels trace de fines lignes entre les pixels, comme les espaces visibles entre les pixels de la GBA. Sous-pixels LCD ajoute des bandes rouges, vertes et bleues. Les filtres d'écran nécessitent une échelle d'au moins 2x (3x pour les sous-pixels). Activer un filtre d'écran désactive le filtre de lissage."
 
-#: src/options/options_panel.cpp:230
+#: src/options/options_panel.cpp:243
 msgid "Overlay strength"
 msgstr "Intensité du filtre"
 
-#: src/options/options_panel.cpp:236
+#: src/options/options_panel.cpp:249
 msgid "On-screen messages"
 msgstr "Messages à l'écran"
 
-#: src/options/options_panel.cpp:238
+#: src/options/options_panel.cpp:251
 msgid "Startup hint"
 msgstr "Aide au démarrage"
 
-#: src/options/options_panel.cpp:239
+#: src/options/options_panel.cpp:252
 msgid "The \"F1 or Esc: settings menu\" reminder shown for a few seconds when the game starts."
 msgstr "Le rappel \"F1 ou Échap : menu des réglages\" affiché quelques secondes au lancement du jeu."
 
-#: src/options/options_panel.cpp:241
+#: src/options/options_panel.cpp:254
 msgid "Controller connected"
 msgstr "Manette connectée"
 
-#: src/options/options_panel.cpp:242
+#: src/options/options_panel.cpp:255
 msgid "The message when a controller is connected or disconnected."
 msgstr "Le message affiché quand une manette est connectée ou déconnectée."
 
-#: src/options/options_panel.cpp:244
+#: src/options/options_panel.cpp:257
 msgid "Save and load"
 msgstr "Sauvegarde et chargement"
 
-#: src/options/options_panel.cpp:245
+#: src/options/options_panel.cpp:258
 msgid "The notice with a thumbnail after saving or loading a state, or changing the save state slot. Problems, like a full or empty slot, always show."
 msgstr "L'avis avec miniature affiché après la sauvegarde ou le chargement d'un état, ou un changement d'emplacement de sauvegarde d'état. Les problèmes, comme un emplacement plein ou vide, s'affichent toujours."
 
-#: src/options/options_panel.cpp:258
+#: src/options/options_panel.cpp:271
 msgid "Press any key..."
 msgstr "Appuyez sur une touche..."
 
-#: src/options/options_panel.cpp:266
+#: src/options/options_panel.cpp:279
 msgid "Keyboard / Mouse"
 msgstr "Clavier / Souris"
 
-#: src/options/options_panel.cpp:267
+#: src/options/options_panel.cpp:280
 msgid "Controller"
 msgstr "Manette"
 
-#: src/options/options_panel.cpp:301
+#: src/options/options_panel.cpp:314
 msgid "Volume"
 msgstr "Volume"
 
-#: src/options/options_panel.cpp:303
+#: src/options/options_panel.cpp:316
 msgid "Game volume"
 msgstr "Volume du jeu"
 
-#: src/options/options_panel.cpp:304
+#: src/options/options_panel.cpp:317
 msgid "Muted"
 msgstr "Muet"
 
-#: src/options/options_panel.cpp:306
+#: src/options/options_panel.cpp:319
 msgid "How loud the game is, from muted to full volume. Your system volume still applies on top. Select the slider and press Enter or A, then Left and Right, to change it with the keyboard or a controller."
 msgstr "Le volume du jeu, de muet au maximum. Le volume de votre système s'applique en plus. Sélectionnez le curseur et appuyez sur Entrée ou A, puis sur Gauche et Droite, pour le régler au clavier ou à la manette."
 
-#: src/options/options_panel.cpp:314
+#: src/options/options_panel.cpp:327
 msgid "Rumble"
 msgstr "Vibrations"
 
-#: src/options/options_panel.cpp:316
+#: src/options/options_panel.cpp:329
 msgid "Controller rumble"
 msgstr "Vibrations de la manette"
 
-#: src/options/options_panel.cpp:324
+#: src/options/options_panel.cpp:337
 msgid "Rumble strength"
 msgstr "Intensité des vibrations"
 
-#: src/options/options_panel.cpp:327
+#: src/options/options_panel.cpp:340
 msgid "How hard the controller shakes. Select the slider and press Enter or A, then Left and Right, to change it with the keyboard or a controller."
 msgstr "La force des vibrations de la manette. Sélectionnez le curseur et appuyez sur Entrée ou A, puis sur Gauche et Droite, pour la régler au clavier ou à la manette."
 
-#: src/options/options_panel.cpp:329
+#: src/options/options_panel.cpp:342
 msgid "Test rumble"
 msgstr "Tester les vibrations"
 
-#: src/options/options_panel.cpp:333
+#: src/options/options_panel.cpp:346
 msgid "No controller connected"
 msgstr "Aucune manette connectée"
 
-#: src/options/options_panel.cpp:340
+#: src/options/options_panel.cpp:353
 msgid "Buttons"
 msgstr "Boutons"
 
-#: src/options/options_panel.cpp:342
+#: src/options/options_panel.cpp:355
 msgid "Select a binding and press Enter, A or click it, then press the new key or controller button. Keyboard and controller bindings are kept apart, so both keep working. Delete (Backspace) or X on a controller clears one."
 msgstr "Sélectionnez une commande et appuyez sur Entrée, A ou cliquez dessus, puis appuyez sur la nouvelle touche ou le nouveau bouton. Clavier et manette sont configurés séparément, les deux restent actifs. Suppr (Retour arrière) ou X sur une manette efface une commande."
 
-#: src/options/options_panel.cpp:345
+#: src/options/options_panel.cpp:358
 msgid "Controllers connected: {0}"
 msgstr "Manettes connectées : {0}"
 
-#: src/options/options_panel.cpp:346
+#: src/options/options_panel.cpp:359
 msgid "Any button your controller reports can be bound, including paddles, back buttons and extra buttons. Mouse buttons 4 and 5 go in the keyboard column. Buttons remapped by Steam Input or another remapper work as whatever they send."
 msgstr "Tout bouton signalé par votre manette peut être assigné, y compris les palettes, boutons arrière et boutons supplémentaires. Les boutons de souris 4 et 5 vont dans la colonne clavier. Les boutons réassignés par Steam Input ou un autre outil fonctionnent comme ce qu'ils envoient."
 
-#: src/options/options_panel.cpp:351
+#: src/options/options_panel.cpp:364
 msgid "GBA button"
 msgstr "Bouton GBA"
 
-#: src/options/options_panel.cpp:376
+#: src/options/options_panel.cpp:389
 msgid "Extra controls"
 msgstr "Commandes supplémentaires"
 
-#: src/options/options_panel.cpp:377
+#: src/options/options_panel.cpp:390
 msgid "Optional buttons for things the GBA does with held buttons. They start unbound, and are a good use for paddles, back buttons and other extras."
 msgstr "Des boutons optionnels pour ce que la GBA fait en maintenant des boutons. Ils ne sont pas assignés au départ et conviennent bien aux palettes, boutons arrière et autres extras."
 
-#: src/options/options_panel.cpp:379
+#: src/options/options_panel.cpp:392
 msgid "How they work"
 msgstr "Fonctionnement"
 
-#: src/options/options_panel.cpp:380
+#: src/options/options_panel.cpp:393
 msgid "Missile toggle: press once to arm missiles and again to go back to the beam, instead of holding R. In morph ball it arms power bombs, like holding R.\n\nAim diagonally up / down: hold to aim, instead of holding L (and L + Down).\n\nMorph Ball: press once to morph (on the ground, once you have the Morph Ball) and again to stand back up, instead of pressing Down twice and Up."
 msgstr "Basculer les missiles : appuyez une fois pour armer les missiles et une seconde fois pour revenir au rayon, au lieu de maintenir R. En Boule Morphing, cela arme les bombes de puissance, comme en maintenant R.\n\nViser en diagonale vers le haut / le bas : maintenez pour viser, au lieu de maintenir L (et L + Bas).\n\nBoule Morphing : appuyez une fois pour vous mettre en boule (au sol, une fois la Boule Morphing obtenue) et une seconde fois pour vous relever, au lieu d'appuyer deux fois sur Bas puis sur Haut."
 
-#: src/options/options_panel.cpp:386
+#: src/options/options_panel.cpp:399
 msgid "Action"
 msgstr "Action"
 
-#: src/options/options_panel.cpp:409
+#: src/options/options_panel.cpp:422
 msgid "Right stick aims diagonally"
 msgstr "Le stick droit vise en diagonale"
 
-#: src/options/options_panel.cpp:413
+#: src/options/options_panel.cpp:426
 msgid "Push the right stick up or down to aim diagonally up or down. Leave it off if you bound the right stick to GBA buttons."
 msgstr "Poussez le stick droit vers le haut ou le bas pour viser en diagonale vers le haut ou le bas. Laissez désactivé si vous avez assigné le stick droit à des boutons GBA."
 
-#: src/options/options_panel.cpp:421
+#: src/options/options_panel.cpp:434
 msgid "Turbo"
 msgstr "Turbo"
 
-#: src/options/options_panel.cpp:425
+#: src/options/options_panel.cpp:438
 msgid "Turbo buttons"
 msgstr "Boutons turbo"
 
-#: src/options/options_panel.cpp:429
+#: src/options/options_panel.cpp:442
 msgid "While you hold a turbo button, the game sees it pressed over and over. Handy for rapid fire, but turn it off for a button you need to hold, such as B to inhale."
 msgstr "Tant que vous maintenez un bouton turbo, le jeu le voit pressé en boucle. Pratique pour le tir rapide, mais désactivez-le pour un bouton à maintenir, comme B pour aspirer."
 
-#: src/options/options_panel.cpp:435
+#: src/options/options_panel.cpp:448
 msgid "Turbo rate"
 msgstr "Vitesse du turbo"
 
-#: src/options/options_panel.cpp:436
+#: src/options/options_panel.cpp:449
 msgid "%d press per second"
 msgstr "%d pression par seconde"
 
-#: src/options/options_panel.cpp:436
+#: src/options/options_panel.cpp:449
 msgid "%d presses per second"
 msgstr "%d pressions par seconde"
 
-#: src/options/options_panel.cpp:442
+#: src/options/options_panel.cpp:455
 msgid "Turbo on:"
 msgstr "Turbo sur :"
 
-#: src/options/options_panel.cpp:465
+#: src/options/options_panel.cpp:478
 msgid "Fast forward and rewind"
 msgstr "Avance rapide et rembobinage"
 
-#: src/options/options_panel.cpp:466
+#: src/options/options_panel.cpp:479
 msgid "Hold Tab (or click the right stick) to fast forward, and hold ` (the key above Tab, or click the left stick) to rewind. Change the buttons under Shortcuts below."
 msgstr "Maintenez Tab (ou appuyez sur le stick droit) pour l'avance rapide, et maintenez ` (la touche au-dessus de Tab, ou appuyez sur le stick gauche) pour rembobiner. Modifiez les boutons dans Raccourcis ci-dessous."
 
-#: src/options/options_panel.cpp:472
+#: src/options/options_panel.cpp:485
 msgid "Fast forward speed"
 msgstr "Vitesse de l'avance rapide"
 
-#: src/options/options_panel.cpp:475
+#: src/options/options_panel.cpp:488
 msgid "Sound while fast forwarding"
 msgstr "Son pendant l'avance rapide"
 
-#: src/options/options_panel.cpp:476
+#: src/options/options_panel.cpp:489
 msgid "Off: fast forward is silent. On: the game's sound plays faster along with the game."
 msgstr "Désactivé : l'avance rapide est silencieuse. Activé : le son du jeu est accéléré avec le jeu."
 
-#: src/options/options_panel.cpp:479
+#: src/options/options_panel.cpp:492
 msgid "Rewind"
 msgstr "Rembobinage"
 
-#: src/options/options_panel.cpp:480
+#: src/options/options_panel.cpp:493
 msgid "Keeps the last 10 seconds of play so you can step back, at twice normal speed. Rewind is off in RetroAchievements hardcore mode, like save states and cheats."
 msgstr "Conserve les 10 dernières secondes de jeu pour revenir en arrière, à deux fois la vitesse normale. Le rembobinage est désactivé en mode hardcore RetroAchievements, comme les sauvegardes d'état et les codes."
 
-#: src/options/options_panel.cpp:486
+#: src/options/options_panel.cpp:499
 msgid "Shortcuts"
 msgstr "Raccourcis"
 
-#: src/options/options_panel.cpp:487
+#: src/options/options_panel.cpp:500
 msgid "For a controller shortcut, hold the buttons together (up to two) and let go. F1, F11 and Esc are kept for the menu and fullscreen."
 msgstr "Pour un raccourci à la manette, maintenez les boutons ensemble (deux au plus) puis relâchez. F1, F11 et Échap sont réservés au menu et au plein écran."
 
-#: src/options/options_panel.cpp:515
+#: src/options/options_panel.cpp:528
 msgid "Rebind all"
 msgstr "Tout reconfigurer"
 
-#: src/options/options_panel.cpp:517
+#: src/options/options_panel.cpp:530
 msgid "Reset to defaults"
 msgstr "Réinitialiser"
 
-#: src/options/options_panel.cpp:525
+#: src/options/options_panel.cpp:538
 msgid "Stick dead zone"
 msgstr "Zone morte des sticks"
 
-#: src/options/options_panel.cpp:529
+#: src/options/options_panel.cpp:542
 msgid "How far a stick or trigger must move before it counts as a press."
 msgstr "Distance qu'un stick ou une gâchette doit parcourir avant de compter comme une pression."
 
-#: src/options/options_panel.cpp:586
+#: src/options/options_panel.cpp:599
 msgid "Your game file, how it starts, and shortcuts."
 msgstr "Votre fichier de jeu, son démarrage et les raccourcis."
 
-#: src/options/options_panel.cpp:587
+#: src/options/options_panel.cpp:600
 msgid "How the game is drawn on your screen."
 msgstr "L'affichage du jeu sur votre écran."
 
-#: src/options/options_panel.cpp:588
+#: src/options/options_panel.cpp:601
 msgid "How loud the game is."
 msgstr "Le volume du jeu."
 
-#: src/options/options_panel.cpp:589
+#: src/options/options_panel.cpp:602
 msgid "Keyboard and controller buttons, rumble, turbo, fast forward and shortcuts."
 msgstr "Touches du clavier et boutons de la manette, vibrations, turbo, avance rapide et raccourcis."
 
-#: src/options/options_panel.cpp:590
+#: src/options/options_panel.cpp:603
 msgid "Save states: save and load anywhere."
 msgstr "Sauvegardes d'état : sauvegardez et chargez n'importe où."
 
-#: src/options/options_panel.cpp:591
+#: src/options/options_panel.cpp:604
 msgid "Optional changes to the game."
 msgstr "Modifications facultatives du jeu."
 
-#: src/options/options_panel.cpp:592
+#: src/options/options_panel.cpp:605
 msgid "RetroAchievements sign-in and progress."
 msgstr "Connexion et progression RetroAchievements."
 
-#: src/options/options_panel.cpp:593
+#: src/options/options_panel.cpp:606
 msgid "Your version and new releases."
 msgstr "Votre version et les nouvelles versions."
 
-#: src/options/options_panel.cpp:594
+#: src/options/options_panel.cpp:607
 msgid "Version, credits and licenses."
 msgstr "Version, crédits et licences."
 
-#: src/options/options_panel.cpp:601
+#: src/options/options_panel.cpp:614
 msgid "Game Settings"
 msgstr "Réglages du jeu"
 
-#: src/options/options_panel.cpp:602
+#: src/options/options_panel.cpp:615
 msgid "Display Settings"
 msgstr "Réglages de l'affichage"
 
-#: src/options/options_panel.cpp:603
+#: src/options/options_panel.cpp:616
 msgid "Controls Settings"
 msgstr "Réglages des commandes"
 
-#: src/options/options_panel.cpp:604
+#: src/options/options_panel.cpp:617
 msgid "States Settings"
 msgstr "Sauvegardes d'état"
 
-#: src/options/options_panel.cpp:605
+#: src/options/options_panel.cpp:618
 msgid "Cheats/Mods Settings"
 msgstr "Codes et mods"
 
-#: src/options/options_panel.cpp:606
+#: src/options/options_panel.cpp:619
 msgid "Cheats Settings"
 msgstr "Codes"
 
-#: src/options/options_panel.cpp:607
+#: src/options/options_panel.cpp:620
 msgid "Achievements Settings"
 msgstr "Succès"
 
-#: src/options/options_panel.cpp:608
+#: src/options/options_panel.cpp:621
 msgid "Updates Settings"
 msgstr "Mises à jour"
 
-#: src/options/options_panel.cpp:609
+#: src/options/options_panel.cpp:622
 msgid "About Settings"
 msgstr "À propos"
 
-#: src/options/options_panel.cpp:610
+#: src/options/options_panel.cpp:623
 msgid "{0} Settings"
 msgstr "Réglages : {0}"
 
-#: src/options/options_panel.cpp:621
+#: src/options/options_panel.cpp:634
 msgid "Display"
 msgstr "Affichage"
 
-#: src/options/options_panel.cpp:622
+#: src/options/options_panel.cpp:635
 msgid "Sound"
 msgstr "Son"
 
-#: src/options/options_panel.cpp:623
+#: src/options/options_panel.cpp:636
 msgid "Controls"
 msgstr "Commandes"
 
-#: src/options/options_panel.cpp:873
+#: src/options/options_panel.cpp:886
 msgid "Resume game"
 msgstr "Reprendre la partie"
 
-#: src/options/options_panel.cpp:874
+#: src/options/options_panel.cpp:887
 msgid "Close"
 msgstr "Fermer"
 
-#: src/options/options_panel.cpp:894
+#: src/options/options_panel.cpp:907
 msgid "Quit to launcher"
 msgstr "Retour au lanceur"
 
-#: src/options/options_panel.cpp:902
+#: src/options/options_panel.cpp:915
 msgid "F1 or Esc closes this menu"
 msgstr "F1 ou Échap ferme ce menu"
 

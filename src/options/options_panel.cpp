@@ -181,13 +181,26 @@ void display_tab(Config& config) {
                 "of your system's display scaling."));
 
     theme::section(label_id(tr("Look"), "look").c_str());
-    bool gba_colors = s.color == ColorMode::GbaLcd;
-    if (theme::toggle(label_id(tr("Original GBA screen colors"), "gba_colors").c_str(), &gba_colors)) {
-        s.color = gba_colors ? ColorMode::GbaLcd : ColorMode::Raw;
-        changed = true;
+    {
+        const char* labels[] = {tr("Game colors"), tr("Original GBA screen"), tr("Vivid")};
+        if (ImGui::BeginCombo(label_id(tr("Colors"), "colors").c_str(), labels[int(s.color)])) {
+            for (int i = 0; i < int(ColorMode::Count); ++i)
+                if (ImGui::Selectable(labels[i], int(s.color) == i)) {
+                    s.color = ColorMode(i);
+                    changed = true;
+                }
+            ImGui::EndCombo();
+        }
     }
-    help_marker(tr("Softer, less saturated colors like the original unlit GBA screen. The game's "
-                "colors were chosen for that screen, so this is how they were meant to look."));
+    help_marker(tr("Game colors: exactly as the game draws them. Original GBA screen: softer, less "
+                   "saturated colors like the unlit GBA screen the palette was made for. Vivid: "
+                   "deeper, richer colors for a modern monitor, since the game's palette was "
+                   "brightened for that dark screen."));
+    if (s.color == ColorMode::Vivid) {
+        changed |= ImGui::SliderInt(label_id(tr("Vivid strength"), "vivid_strength").c_str(), &s.vivid_strength, 0, 100, "%d%%");
+        help_marker(tr("How far Vivid moves from the game's colors, from the original colors at the "
+                       "left to the full effect at the right."));
+    }
 
     if (ImGui::BeginCombo(label_id(tr("Frame blending"), "blend").c_str(), s.blend == Blend::Off ? tr("Off")
                                            : s.blend == Blend::Mix ? tr("Blend two frames")
