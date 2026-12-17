@@ -64,6 +64,31 @@ static void colors() {
     CHECK(c.lookup(0x0000, ColorMode::Raw) == 0xFF000000u);
     CHECK(c.lookup(0x001F, ColorMode::Raw) == 0xFFFF0000u);  // BGR555 red
     // GBA LCD: white is dimmer and pure red is no longer pure.
+    // Vivid: black/white exact, grays stay gray, red gets deeper but stays red.
+    CHECK(c.lookup(0x7FFF, ColorMode::Vivid) == 0xFFFFFFFFu);
+    CHECK(c.lookup(0x0000, ColorMode::Vivid) == 0xFF000000u);
+    {
+        const std::uint32_t gray = c.lookup(0x4210, ColorMode::Vivid);  // 16,16,16
+        CHECK(((gray >> 16) & 0xFF) == ((gray >> 8) & 0xFF) && ((gray >> 8) & 0xFF) == (gray & 0xFF));
+        auto ch = [](std::uint32_t p, int s) { return int((p >> s) & 0xFF); };
+        const std::uint32_t raw = c.lookup(0x2A1F, ColorMode::Raw), viv = c.lookup(0x2A1F, ColorMode::Vivid);  // pinkish red
+        CHECK(ch(viv, 16) >= ch(raw, 16) - 2);                          // red stays strong
+        CHECK(ch(viv, 8) < ch(raw, 8) && ch(viv, 0) < ch(raw, 0));     // the others drop: more saturated
+        const std::uint32_t lg = c.lookup(0x03E0 | 6 | (6 << 10), ColorMode::Vivid);  // a strong green
+        CHECK(ch(lg, 8) > ch(lg, 16) && ch(lg, 8) > ch(lg, 0));       // still green
+    }
+    // Vivid strength: 0% is the game's colors, and a weaker setting saturates less.
+    {
+        ColorPipeline v;
+        auto ch = [](std::uint32_t p, int s) { return int((p >> s) & 0xFF); };
+        const int full_green = ch(v.lookup(0x2A1F, ColorMode::Vivid), 8);
+        v.set_vivid_strength(50);
+        const int half_green = ch(v.lookup(0x2A1F, ColorMode::Vivid), 8);
+        CHECK(half_green > full_green && half_green < ch(v.lookup(0x2A1F, ColorMode::Raw), 8));
+        v.set_vivid_strength(0);
+        for (std::uint16_t px : {std::uint16_t(0x2A1F), std::uint16_t(0x03E6), std::uint16_t(0x1234)})
+            CHECK(v.lookup(px, ColorMode::Vivid) == v.lookup(px, ColorMode::Raw));
+    }
     const std::uint32_t w = c.lookup(0x7FFF, ColorMode::GbaLcd);
     CHECK((w & 0xFF) < 255 && (w & 0xFF) > 200);
     const std::uint32_t r = c.lookup(0x001F, ColorMode::GbaLcd);

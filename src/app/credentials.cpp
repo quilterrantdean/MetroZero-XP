@@ -11,8 +11,11 @@
 #include <wincred.h>
 #endif
 
+#include "app/i18n.h"
+
 namespace metrozero::credentials {
 namespace fs = std::filesystem;
+using i18n::tr;
 
 #if defined(__APPLE__)
 namespace {
@@ -71,7 +74,7 @@ void erase(const fs::path&, const std::string& user) {
     SecItemDelete(static_cast<CFDictionaryRef>(query.ref));
 }
 
-const char* location() { return "your macOS Keychain"; }
+const char* location() { return tr("your macOS Keychain"); }
 
 #elif defined(_WIN32)
 namespace {
@@ -105,7 +108,7 @@ std::optional<std::string> load(const fs::path&, const std::string& user) {
 
 void erase(const fs::path&, const std::string& user) { CredDeleteW(target(user).c_str(), CRED_TYPE_GENERIC, 0); }
 
-const char* location() { return "Windows Credential Manager"; }
+const char* location() { return tr("Windows Credential Manager"); }
 
 #else
 namespace {
@@ -140,7 +143,7 @@ void erase(const fs::path& pref_dir, const std::string&) {
     fs::remove(token_file(pref_dir), ec);
 }
 
-const char* location() { return "a private file in the settings folder"; }
+const char* location() { return tr("a private file in the settings folder"); }
 #endif
 
 }  // namespace metrozero::credentials

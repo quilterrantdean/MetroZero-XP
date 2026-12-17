@@ -7,10 +7,14 @@
 #include <fstream>
 #include <system_error>
 
+#include "app/i18n.h"
+
 static_assert(metrozero::game::kSaveSize == 32 * 1024, "save_import.cpp messages and size checks assume 32 KiB SRAM");
 
 namespace metrozero {
 namespace fs = std::filesystem;
+using i18n::tr;
+using i18n::trf;
 
 namespace {
 
@@ -41,9 +45,12 @@ bool all_equal(const std::uint8_t* p, std::size_t n, std::uint8_t v) {
 }  // namespace
 
 bool has_game_header(const std::vector<std::uint8_t>& sram) {
-    const std::string_view h = game::kSaveHeader;
     const std::size_t at = game::kSaveHeaderOffset;
-    return h.empty() || (sram.size() >= at + h.size() && std::memcmp(sram.data() + at, h.data(), h.size()) == 0);
+    for (const auto& rel : game::kReleases) {
+        const std::string_view h = rel.save_header;
+        if (sram.size() >= at + h.size() && std::memcmp(sram.data() + at, h.data(), h.size()) == 0) return true;
+    }
+    return false;
 }
 
 NormalizedSave normalize_save(const std::vector<std::uint8_t>& file, const std::string& filename) {
@@ -54,12 +61,13 @@ NormalizedSave normalize_save(const std::vector<std::uint8_t>& file, const std::
     };
     if (is_state_extension(ext) || starts_with("RASTATE", 7) || starts_with("\x89PNG", 4) ||
         starts_with("RZIP", 4)) {
-        r.error = "That is a save state, not a battery save. Save states from other emulators can't be "
-                  "imported; use the in-game save file instead (.sav or .srm).";
+        r.error = tr("That is a save state, not a battery save. Save states from other emulators can't be "
+                     "imported; use the in-game save file instead (.sav or .srm).");
         return r;
     }
 
     std::vector<std::uint8_t> buf = file;
+    bool dsv = false;
 
     // DeSmuME .dsv: raw save followed by a text footer.
     {
@@ -68,7 +76,7 @@ NormalizedSave normalize_save(const std::vector<std::uint8_t>& file, const std::
             auto it = std::search(buf.begin(), buf.end(), kDsvFooter, kDsvFooter + n);
             if (it != buf.end()) {
                 buf.erase(it, buf.end());
-                r.format = "DeSmuME .dsv, ";
+                dsv = true;
             }
         }
     }
@@ -81,8 +89,8 @@ NormalizedSave normalize_save(const std::vector<std::uint8_t>& file, const std::
 
     if (std::size_t b = base_size(kSramSize)) {
         buf.resize(b);
-        r.format += size == kSramSize ? "raw 32 KiB SRAM" : "32 KiB SRAM with " + std::to_string(size - b) +
-                                                                 " extra bytes (ignored)";
+        r.format = size == kSramSize ? std::string(tr("raw 32 KiB SRAM"))
+                                     : trf("32 KiB SRAM with {0} extra bytes (ignored)", size - b);
     } else if (std::size_t b2 = base_size(64 * 1024) ? 64 * 1024 : base_size(128 * 1024) ? 128 * 1024 : 0) {
         const std::uint8_t* tail = buf.data() + kSramSize;
         std::size_t tail_len = b2 - kSramSize;
@@ -91,31 +99,32 @@ NormalizedSave normalize_save(const std::vector<std::uint8_t>& file, const std::
         for (std::size_t off = 0; off < tail_len && mirror; off += kSramSize)
             mirror = std::memcmp(tail + off, buf.data(), kSramSize) == 0;
         if (!padding && !mirror) {
-            r.error = "This save is " + std::to_string(b2 / 1024) +
-                      " KiB and its extra data is not padding. It is probably a Flash save from another "
-                      "game; this game uses 32 KiB SRAM.";
+            r.error = trf("This save is {0} KiB and its extra data is not padding. It is probably a Flash save from "
+                          "another game; this game uses 32 KiB SRAM.",
+                          b2 / 1024);
             return r;
         }
         buf.resize(kSramSize);
-        r.format += std::to_string(b2 / 1024) + " KiB save (" + (mirror ? "mirrored" : "padded") +
-                    "), first 32 KiB used";
+        r.format = mirror ? trf("{0} KiB save (mirrored), first 32 KiB used", b2 / 1024)
+                          : trf("{0} KiB save (padded), first 32 KiB used", b2 / 1024);
     } else if (size == 512 || size == 8192 || (size > 512 && size <= 8192 + 64 && base_size(8192))) {
-        r.error = "This looks like an EEPROM save (" + std::to_string(size) +
-                  " bytes). " + std::string(game::kTitle) + " uses 32 KiB SRAM, so it is from another game.";
+        r.error = trf("This looks like an EEPROM save ({0} bytes). {1} uses 32 KiB SRAM, so it is from another game.",
+                      size, game::kTitle);
         return r;
     } else if (size == 0) {
-        r.error = "The file is empty.";
+        r.error = tr("The file is empty.");
         return r;
     } else {
-        r.error = "Unrecognized save size (" + std::to_string(size) +
-                  " bytes). Expected a 32 KiB SRAM save (.sav or .srm).";
+        r.error = trf("Unrecognized save size ({0} bytes). Expected a 32 KiB SRAM save (.sav or .srm).", size);
         return r;
     }
 
+    if (dsv) r.format = trf("DeSmuME .dsv, {0}", r.format);
+
     if (all_equal(buf.data(), buf.size(), 0xFF) || all_equal(buf.data(), buf.size(), 0x00)) {
-        r.warning = "This save is blank, so importing it starts the game with no progress.";
+        r.warning = tr("This save is blank, so importing it starts the game with no progress.");
     } else if (!has_game_header(buf)) {
-        r.error = "This save doesn't belong to " + std::string(game::kTitle) + " (its game header is missing).";
+        r.error = trf("This save doesn't belong to {0} (its game header is missing).", game::kTitle);
         return r;
     }
     r.data = std::move(buf);

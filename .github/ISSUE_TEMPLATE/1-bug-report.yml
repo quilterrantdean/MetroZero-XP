@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         **Never attach or link a ROM or BIOS file, or share a RetroAchievements password or token.** Issues that do will be deleted.
-        Can't open the app or your ROM isn't accepted? See [Getting started](https://github.com/sweatyeggs69/MetroZero#getting-started) first. Only Metroid: Zero Mission (USA) is supported.
+        Can't open the app or your ROM isn't accepted? See [Getting started](https://github.com/sweatyeggs69/MetroZero#getting-started) first. Metroid: Zero Mission (USA, Europe, Japan, China and the Russian translation) is supported.
 
   - type: checkboxes
     id: checks

@@ -33,15 +33,11 @@ jobs:
           rm -rf "$XP_DEPS" "$XP_BUILD"
           mkdir -p "$XP_DEPS" "$XP_BUILD"
 
-      - name: Test fork updater logic
+      - name: Test fork updater logic and translations
         run: |
-          g++ -std=c++20 -Wall -Wextra -Werror -Isrc \
-            -DMETROZERO_HAVE_ZLIB=0 \
-            -DMETROZERO_TEST_DATA=\"$GITHUB_WORKSPACE/tests/data\" \
-            tests/update_test.cpp src/update/update_core.cpp \
-            src/update/sha256.cpp src/update/fork_install.cpp src/update/fork_helper.cpp \
-            -o "$RUNNER_TEMP/metrozero-update-test"
-          "$RUNNER_TEMP/metrozero-update-test"
+          cmake -S tests/update-native -B "$RUNNER_TEMP/metrozero-native-tests"
+          cmake --build "$RUNNER_TEMP/metrozero-native-tests" --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/metrozero-native-tests" --output-on-failure
 
       - name: Install MinGW-w64 cross-compiler
         timeout-minutes: 10
