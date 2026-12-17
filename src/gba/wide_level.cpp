@@ -27,12 +27,15 @@
 #include <iterator>
 
 #include "gba.h"
+#include "game.h"
 
 namespace metrozero::gba {
 
 namespace {
 constexpr u32 kLayers = 0x0300009C;    // 3 x {u32 map; u16 width; u16 height}
-constexpr u32 kTileset = 0x03005450;   // u32 pointer to the block -> 4 entries table
+// gTilemapAndClipPointers: u32 pointer to the block -> 4 entries table, then (see kClipCollisions)
+// the clip value -> collision type table. Its address depends on the release (game.h).
+u32 tilemap_and_clip(const std::vector<u8>& rom) { return game::layout_of(rom.data(), rom.size()).tilemap_and_clip; }
 constexpr u32 kCamera = 0x030013B4;    // 4 x {u16 x; u16 y} (gBg0XPosition...), in quarter pixels
 constexpr int kMainLayer = 1;
 constexpr u32 kRoomEntry = 0x030000BC;  // gCurrentRoomEntry: u8 tileset, u8 bg0Prop, ...
@@ -52,7 +55,7 @@ constexpr u32 kCurrentArea = 0x03000054;  // gCurrentArea (u8), then gCurrentRoo
 // The clipdata layer follows the 3 block layers in gBgPointersAndDimensions (same layout), and
 // gTilemapAndClipPointers.pClipCollisions (u8 per clip value) follows pTilemap.
 constexpr u32 kClipLayer = kLayers + 3 * 8;
-constexpr u32 kClipCollisions = 0x03005454;
+constexpr u32 kClipCollisions = 4;  // offset in gTilemapAndClipPointers
 constexpr u8 kClipSolid = 1;  // CLIPDATA_TYPE_SOLID
 // Rooms where a doorway past the camera's reach is hidden behind room art, so the door tube
 // showing in the side columns looked out of place (issue #22: the bird statue's head next to
@@ -88,7 +91,7 @@ u16 Gba::wide_level_entry(int bg, s32 tx, s32 ty) const {
 
 u16 Gba::wide_block_entry(u16 block, s32 tx, s32 ty) const {
     const u32 quarter = u32(tx & 1) + u32(ty & 1) * 2;
-    return wide_ram16(wide_ram32(kTileset) + (u32(block) * 4 + quarter) * 2);
+    return wide_ram16(wide_ram32(tilemap_and_clip(rom_)) + (u32(block) * 4 + quarter) * 2);
 }
 
 void Gba::wide_level_detect() {
@@ -104,7 +107,7 @@ void Gba::wide_level_detect() {
     const u16 dispcnt = u16(io_[0] | (io_[1] << 8));
     if ((dispcnt & 7) != 0) return;
 
-    const u32 tileset = wide_ram32(kTileset);
+    const u32 tileset = wide_ram32(tilemap_and_clip(rom_));
     const bool tileset_ok = in_ram(tileset) || ((tileset >> 24) >= 0x08 && (tileset >> 24) <= 0x09);
     bool matched[3] = {false, false, false};
     auto bg_prop = [&](int layer) {  // gCurrentRoomEntry: u8 tileset, then u8 bg0Prop..bg3Prop
@@ -329,7 +332,7 @@ void Gba::wide_level_line(int y) {
     const s32 by = ay >> 4;
     const u32 clip = wide_ram32(kClipLayer);
     const s32 cw = wide_ram16(kClipLayer + 4), ch = wide_ram16(kClipLayer + 6);
-    const u32 coll = wide_ram32(kClipCollisions);
+    const u32 coll = wide_ram32(tilemap_and_clip(rom_) + kClipCollisions);
     if (ay < 0 || (clip >> 24) != 0x02 || cw != L.width || ch != L.height || !in_ram(coll)) return;
     auto solid = [&](s32 bx, s32 row) {
         if (row < 0 || row >= ch) return true;
@@ -356,7 +359,8 @@ s32 Gba::wide_fold(s32 x) const {
 
 // The game only draws a sprite (enemies, items, doors' lights...) while its position is within
 // the 240x160 view plus the sprite's own draw distance (SpriteCheckOnScreen, 0x0800DDD4 in the
-// community decompilation). With wide sides, sprites with a small draw distance popped in only
+// community decompilation's USA ROM; the addresses below are USA ones, and game.h has where the
+// same code sits in each release). With wide sides, sprites with a small draw distance popped in only
 // once they reached the old edge (issue #13: the Morph Ball and Geemers). The patch adds the
 // margin to the horizontal draw distance. It needs one more instruction than the original, so
 // it drops a 16-bit mask of the camera that the two following uses do not need (one is shifted
@@ -384,7 +388,7 @@ s32 Gba::wide_fold(s32 x) const {
 //   0800DE68 lsrs r0, r0, #16        nop
 void Gba::wide_sprite_patch(int margin) {
     if (margin == wide_sprite_margin_) return;
-    static constexpr u32 kAt = 0x0000DE44;
+    const u32 kAt = game::layout_of(rom_.data(), rom_.size()).sprite_check_code;
     static constexpr u16 kOriginal[] = {0x1898, 0x0400, 0x0C03, 0x9C00, 0x18A2, 0x0412, 0x4660, 0x3029, 0x7800, 0x0080,
                                         0x1A19, 0x0409, 0x0C14, 0x27F0, 0x00BF, 0x19C0, 0x1818, 0x0400, 0x0C00};
     static constexpr u16 kPatched[] = {0x189B, 0x9C00, 0x18A2, 0x0412, 0x4660, 0x3029, 0x7800, 0x0080, 0x3000,

@@ -1,0 +1,2516 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+#: src/app/achievements.cpp:101
+msgid "Locked"
+msgstr "Verrouillés"
+
+#: src/app/achievements.cpp:101
+msgid "Unlocked"
+msgstr "Débloqués"
+
+#: src/app/achievements.cpp:101
+msgid "Recently Unlocked"
+msgstr "Débloqués récemment"
+
+#: src/app/achievements.cpp:101
+msgid "Active Challenges"
+msgstr "Défis en cours"
+
+#: src/app/achievements.cpp:101
+msgid "Almost There"
+msgstr "Presque"
+
+#: src/app/achievements.cpp:102
+msgid "Unsupported"
+msgstr "Non pris en charge"
+
+#: src/app/achievements.cpp:102
+msgid "Unofficial"
+msgstr "Non officiels"
+
+#: src/app/achievements.cpp:102
+msgid "Unlocks Not Synced to Server"
+msgstr "Déblocages non synchronisés"
+
+#: src/app/achievements.cpp:228
+msgid "Enter your RetroAchievements username and password."
+msgstr "Saisissez votre nom d'utilisateur et votre mot de passe RetroAchievements."
+
+#: src/app/achievements.cpp:257
+msgid "Signed in, but the login could not be saved; you will be asked again next time."
+msgstr "Connecté, mais la connexion n'a pas pu être enregistrée ; elle vous sera redemandée la prochaine fois."
+
+#: src/app/achievements.cpp:261
+msgid "Signed in to RetroAchievements"
+msgstr "Connecté à RetroAchievements"
+
+#: src/app/achievements.cpp:261
+msgid "{0}, {1} points"
+msgstr "{0}, {1} points"
+
+#: src/app/achievements.cpp:271
+msgid "Sign-in failed: {0}"
+msgstr "Échec de la connexion : {0}"
+
+#: src/app/achievements.cpp:273
+msgid "Could not sign in: {0}"
+msgstr "Connexion impossible : {0}"
+
+#: src/app/achievements.cpp:283
+msgid "Signed out."
+msgstr "Déconnecté."
+
+#: src/app/achievements.cpp:291
+msgid "Loading achievements..."
+msgstr "Chargement des succès..."
+
+#: src/app/achievements.cpp:305
+msgid "RetroAchievements does not know this ROM (MD5 {0})."
+msgstr "RetroAchievements ne connaît pas cette ROM (MD5 {0})."
+
+#: src/app/achievements.cpp:309
+msgid "Could not load achievements: {0}"
+msgstr "Impossible de charger les succès : {0}"
+
+#: src/app/achievements.cpp:318
+msgid "This game has no achievements yet."
+msgstr "Ce jeu n'a pas encore de succès."
+
+#: src/app/achievements.cpp:320
+msgid "{0} of {1} achievements unlocked (hardcore)"
+msgstr "{0} succès débloqués sur {1} (hardcore)"
+
+#: src/app/achievements.cpp:321
+msgid "{0} of {1} achievements unlocked"
+msgstr "{0} succès débloqués sur {1}"
+
+#: src/app/achievements.cpp:329
+msgid "Hardcore mode"
+msgstr "Mode hardcore"
+
+#: src/app/achievements.cpp:329
+msgid "Restarting the game so achievements can be earned."
+msgstr "Le jeu redémarre pour que les succès puissent être obtenus."
+
+#: src/app/achievements.cpp:348
+msgid "1 point."
+msgstr "1 point."
+
+#: src/app/achievements.cpp:348
+msgid "{0} points."
+msgstr "{0} points."
+
+#: src/app/achievements.cpp:355
+msgid "Mastered {0}"
+msgstr "{0} maîtrisé"
+
+#: src/app/achievements.cpp:355
+msgid "Completed {0}"
+msgstr "{0} terminé"
+
+#: src/app/achievements.cpp:355
+msgid "the game"
+msgstr "le jeu"
+
+#: src/app/achievements.cpp:356
+msgid "Every achievement unlocked. Congratulations!"
+msgstr "Tous les succès sont débloqués. Félicitations !"
+
+#: src/app/achievements.cpp:362
+msgid "a set"
+msgstr "un ensemble"
+
+#: src/app/achievements.cpp:363
+msgid "Every achievement in this set unlocked."
+msgstr "Tous les succès de cet ensemble sont débloqués."
+
+#: src/app/achievements.cpp:373
+msgid "Progress: {0}"
+msgstr "Progression : {0}"
+
+#: src/app/achievements.cpp:379
+msgid "Leaderboard attempt started"
+msgstr "Tentative de classement commencée"
+
+#: src/app/achievements.cpp:382
+msgid "Leaderboard attempt failed"
+msgstr "Tentative de classement échouée"
+
+#: src/app/achievements.cpp:386
+msgid "Submitted {0}"
+msgstr "{0} envoyé"
+
+#: src/app/achievements.cpp:391
+msgid "Rank {0} of {1}"
+msgstr "Rang {0} sur {1}"
+
+#: src/app/achievements.cpp:400
+msgid "RetroAchievements error"
+msgstr "Erreur RetroAchievements"
+
+#: src/app/achievements.cpp:401
+msgid "The server refused a request."
+msgstr "Le serveur a refusé une requête."
+
+#: src/app/achievements.cpp:405
+msgid "RetroAchievements is offline"
+msgstr "RetroAchievements est hors ligne"
+
+#: src/app/achievements.cpp:405
+msgid "Unlocks are kept and sent when the connection is back."
+msgstr "Les déblocages sont conservés et envoyés au retour de la connexion."
+
+#: src/app/achievements.cpp:409
+msgid "RetroAchievements is back online"
+msgstr "RetroAchievements est de nouveau en ligne"
+
+#: src/app/achievements.cpp:409
+msgid "Pending unlocks were sent."
+msgstr "Les déblocages en attente ont été envoyés."
+
+#: src/app/achievements.cpp:505
+msgid "Sign in with your RetroAchievements account to earn achievements while you play."
+msgstr "Connectez-vous à votre compte RetroAchievements pour obtenir des succès en jouant."
+
+#: src/app/achievements.cpp:510
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+#: src/app/achievements.cpp:512
+msgid "Password"
+msgstr "Mot de passe"
+
+#: src/app/achievements.cpp:514
+msgid "Signing in..."
+msgstr "Connexion..."
+
+#: src/app/achievements.cpp:514
+msgid "Sign in"
+msgstr "Se connecter"
+
+#: src/app/achievements.cpp:518
+msgid "Create an account"
+msgstr "Créer un compte"
+
+#: src/app/achievements.cpp:521
+msgid "Your password goes only to retroachievements.org and is never saved. MetroZero keeps\njust the sign-in token, in {0}."
+msgstr "Votre mot de passe n'est envoyé qu'à retroachievements.org et n'est jamais enregistré.\nMetroZero ne garde que le jeton de connexion, dans {0}."
+
+#: src/app/achievements.cpp:531
+msgid "Start the game to see its achievements."
+msgstr "Lancez le jeu pour voir ses succès."
+
+#: src/app/achievements.cpp:536
+msgid "Try again"
+msgstr "Réessayer"
+
+#: src/app/achievements.cpp:545
+msgid "{0} has no achievements yet."
+msgstr "{0} n'a pas encore de succès."
+
+#: src/app/achievements.cpp:545
+msgid "This game"
+msgstr "Ce jeu"
+
+#: src/app/achievements.cpp:548
+msgid "{0}: {1} of {2} unlocked, {3} of {4} points"
+msgstr "{0} : {1} débloqués sur {2}, {3} points sur {4}"
+
+#: src/app/achievements.cpp:548
+msgid "Game"
+msgstr "Jeu"
+
+#: src/app/achievements.cpp:583
+msgid "1 pt"
+msgstr "1 pt"
+
+#: src/app/achievements.cpp:583
+msgid "{0} pts"
+msgstr "{0} pts"
+
+#: src/app/achievements.cpp:607
+msgid "No network library was found, so RetroAchievements cannot connect."
+msgstr "Aucune bibliothèque réseau n'a été trouvée : RetroAchievements ne peut pas se connecter."
+
+#: src/app/achievements.cpp:611
+msgid "Achievements on"
+msgstr "Succès activés"
+
+#: src/app/achievements.cpp:611
+msgid "Earn achievements while playing"
+msgstr "Obtenir des succès en jouant"
+
+#: src/app/achievements.cpp:629
+msgid "Saved account: {0}"
+msgstr "Compte enregistré : {0}"
+
+#: src/app/achievements.cpp:633
+msgid "Use another account"
+msgstr "Utiliser un autre compte"
+
+#: src/app/achievements.cpp:646
+msgid "{0}, {1} points ({2} softcore)"
+msgstr "{0}, {1} points ({2} softcore)"
+
+#: src/app/achievements.cpp:651
+msgid "Options"
+msgstr "Options"
+
+#: src/app/achievements.cpp:651
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+#: src/app/achievements.cpp:686
+msgid "Hardcore unlocks are worth more and are marked on your profile. Loading save\nstates is turned off while it is on (your battery save still works)."
+msgstr "Les déblocages hardcore valent plus et sont signalés sur votre profil. Le chargement\nde sauvegardes d'état est désactivé dans ce mode (votre sauvegarde normale fonctionne)."
+
+#: src/app/achievements.cpp:689
+msgid "RetroAchievements does not accept hardcore unlocks from MetroZero yet."
+msgstr "RetroAchievements n'accepte pas encore les déblocages hardcore depuis MetroZero."
+
+#: src/app/achievements.cpp:693
+msgid "Show a notification when an achievement unlocks"
+msgstr "Afficher une notification à chaque succès débloqué"
+
+#: src/app/achievements.cpp:695
+msgid "Show progress updates"
+msgstr "Afficher la progression"
+
+#: src/app/achievements.cpp:697
+msgid "Show leaderboard notices"
+msgstr "Afficher les avis de classement"
+
+#: src/app/achievements.cpp:701
+msgid "Turn on hardcore?"
+msgstr "Activer le mode hardcore ?"
+
+#: src/app/achievements.cpp:705
+msgid "The game restarts from the beginning. Your battery save is kept."
+msgstr "Le jeu redémarre depuis le début. Votre sauvegarde est conservée."
+
+#: src/app/achievements.cpp:706
+msgid "Restart in hardcore"
+msgstr "Redémarrer en hardcore"
+
+#: src/app/achievements.cpp:712
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/app/achievements.cpp:805
+msgid "Loading save states is off in RetroAchievements hardcore mode."
+msgstr "Le chargement des sauvegardes d'état est désactivé en mode hardcore RetroAchievements."
+
+#: src/app/app.cpp:119
+msgid "{0} ({1})"
+msgstr "{0} ({1})"
+
+#: src/app/app.cpp:355
+msgid "States"
+msgstr "États"
+
+#: src/app/app.cpp:356
+msgid "Cheats/Mods"
+msgstr "Codes/Mods"
+
+#: src/app/app.cpp:364
+msgid "Achievements"
+msgstr "Succès"
+
+#: src/app/app.cpp:378
+msgid "Save state slot: {0}"
+msgstr "Emplacement de sauvegarde d'état : {0}"
+
+#: src/app/app.cpp:378
+msgid "Save state slot: {0} (empty)"
+msgstr "Emplacement de sauvegarde d'état : {0} (vide)"
+
+#: src/app/app.cpp:382
+msgid "Updates"
+msgstr "Mises à jour"
+
+#: src/app/app.cpp:383
+msgid "About"
+msgstr "À propos"
+
+#: src/app/app.cpp:387
+msgid "An unofficial project. Not affiliated with Nintendo."
+msgstr "Un projet non officiel. Sans lien avec Nintendo."
+
+#: src/app/app.cpp:389
+msgid "Open in your browser"
+msgstr "Ouvrir dans le navigateur"
+
+#: src/app/app.cpp:401
+msgid "MetroZero license (MIT)"
+msgstr "Licence de MetroZero (MIT)"
+
+#: src/app/app.cpp:402
+msgid "Third-party notices"
+msgstr "Mentions de tiers"
+
+#: src/app/app.cpp:403
+msgid "DM Sans font license (SIL OFL 1.1)"
+msgstr "Licence de la police DM Sans (SIL OFL 1.1)"
+
+#: src/app/app.cpp:404
+msgid "GNU GPL version 3 (xBRZ, and this build as a whole)"
+msgstr "GNU GPL version 3 (xBRZ, et cette version dans son ensemble)"
+
+#: src/app/app.cpp:442
+msgid "The saved ROM changed since it was chosen. Please choose it again."
+msgstr "La ROM enregistrée a changé depuis qu'elle a été choisie. Choisissez-la à nouveau."
+
+#: src/app/app.cpp:465
+msgid "Game Boy Advance ROM"
+msgstr "ROM Game Boy Advance"
+
+#: src/app/app.cpp:466
+msgid "All files"
+msgstr "Tous les fichiers"
+
+#: src/app/app.cpp:498
+msgid "The BIOS file is not the retail GBA BIOS; using the built-in BIOS."
+msgstr "Ce fichier n'est pas le BIOS GBA officiel ; le BIOS intégré est utilisé."
+
+#: src/app/app.cpp:538
+msgid "F1 or Esc: settings menu"
+msgstr "F1 ou Échap : menu des réglages"
+
+#: src/app/app.cpp:909
+msgid "{0}, native on your computer"
+msgstr "{0}, en natif sur votre ordinateur"
+
+#: src/app/app.cpp:912
+msgid "To play, choose your own copy of the game: a ROM file dumped from your cartridge of {0}. The USA, European, Japanese and Chinese releases and the Russian translation all work."
+msgstr "Pour jouer, choisissez votre propre copie du jeu : un fichier ROM extrait de votre cartouche de {0}. Les versions américaine, européenne, japonaise et chinoise ainsi que la traduction russe fonctionnent toutes."
+
+#: src/app/app.cpp:916
+msgid "MetroZero only remembers where the file is. It never copies, uploads or changes it."
+msgstr "MetroZero retient seulement l'emplacement du fichier. Il ne le copie, ne l'envoie et ne le modifie jamais."
+
+#: src/app/app.cpp:922
+msgid "Choose ROM..."
+msgstr "Choisir la ROM..."
+
+#: src/app/app.cpp:931
+msgid "Quit"
+msgstr "Quitter"
+
+#: src/app/app.cpp:938
+msgid "Controller disconnected"
+msgstr "Manette déconnectée"
+
+#: src/app/app.cpp:939
+msgid "Controller connected: {0}"
+msgstr "Manette connectée : {0}"
+
+#: src/app/app.cpp:952
+msgid "just now"
+msgstr "à l'instant"
+
+#: src/app/app.cpp:953
+msgid "1 minute ago"
+msgstr "il y a 1 minute"
+
+#: src/app/app.cpp:953
+msgid "{0} minutes ago"
+msgstr "il y a {0} minutes"
+
+#: src/app/app.cpp:954
+msgid "1 hour ago"
+msgstr "il y a 1 heure"
+
+#: src/app/app.cpp:954
+msgid "{0} hours ago"
+msgstr "il y a {0} heures"
+
+#: src/app/app.cpp:955
+msgid "1 day ago"
+msgstr "il y a 1 jour"
+
+#: src/app/app.cpp:955
+msgid "{0} days ago"
+msgstr "il y a {0} jours"
+
+#: src/app/app.cpp:963
+msgid "What's new in MetroZero {0}"
+msgstr "Nouveautés de MetroZero {0}"
+
+#: src/app/app.cpp:990
+msgid "VERSION {0}"
+msgstr "VERSION {0}"
+
+#: src/app/app.cpp:1065
+msgid "Resume"
+msgstr "Reprendre"
+
+#: src/app/app.cpp:1067
+msgid "Restart"
+msgstr "Recommencer"
+
+#: src/app/app.cpp:1073
+msgid "Continue"
+msgstr "Continuer"
+
+#: src/app/app.cpp:1076
+msgid "Play from the title screen"
+msgstr "Jouer depuis l'écran titre"
+
+#: src/app/app.cpp:1079
+msgid "Play"
+msgstr "Jouer"
+
+#: src/app/app.cpp:1083
+msgid "Settings"
+msgstr "Réglages"
+
+#: src/app/app.cpp:1114
+msgid "ROM verified"
+msgstr "ROM vérifiée"
+
+#: src/app/app.cpp:1116
+msgid "Saved {0}"
+msgstr "Sauvegardé {0}"
+
+#: src/app/app.cpp:1149
+msgid "Automatic ({0})"
+msgstr "Automatique ({0})"
+
+#: src/app/app.cpp:1214
+msgid "unbound"
+msgstr "non attribué"
+
+#: src/app/app.cpp:1217
+msgid "{0} save  {1} new  {2} load  {3}/{4} slot"
+msgstr "{0} sauver  {1} nouvel  {2} charger  {3}/{4} empl."
+
+#: src/app/app.cpp:1220
+msgid "save {0}; save to new slot {1}; load {2}; previous slot {3}; next slot {4}"
+msgstr "sauvegarder {0} ; nouvel emplacement {1} ; charger {2} ; emplacement précédent {3} ; suivant {4}"
+
+#: src/app/app.cpp:1253
+msgid "Slot {0} overwritten"
+msgstr "Emplacement {0} remplacé"
+
+#: src/app/app.cpp:1253
+msgid "State saved to slot {0}"
+msgstr "État sauvegardé dans l'emplacement {0}"
+
+#: src/app/app.cpp:1255
+msgid "Could not save the state"
+msgstr "Impossible de sauvegarder l'état"
+
+#: src/app/app.cpp:1256
+msgid "Overwrote {0}."
+msgstr "{0} remplacé."
+
+#: src/app/app.cpp:1256
+msgid "Saved to {0}."
+msgstr "Sauvegardé dans {0}."
+
+#: src/app/app.cpp:1269
+msgid "All {0} slots are full. Delete one in the States tab, or save over the current slot."
+msgstr "Les {0} emplacements sont pleins. Supprimez-en un dans l'onglet États, ou sauvegardez sur l'emplacement actuel."
+
+#: src/app/app.cpp:1271
+msgid "No empty slot"
+msgstr "Aucun emplacement libre"
+
+#: src/app/app.cpp:1298
+msgid "{0} is empty."
+msgstr "{0} est vide."
+
+#: src/app/app.cpp:1309
+msgid "Could not load the state"
+msgstr "Impossible de charger l'état"
+
+#: src/app/app.cpp:1318
+msgid "State loaded from slot {0}"
+msgstr "État chargé depuis l'emplacement {0}"
+
+#: src/app/app.cpp:1319
+msgid "Loaded {0}."
+msgstr "{0} chargé."
+
+#: src/app/app.cpp:1340
+msgid "{0}: {1}"
+msgstr "{0} : {1}"
+
+#: src/app/app.cpp:1345
+msgid "No ROM is chosen yet."
+msgstr "Aucune ROM n'a encore été choisie."
+
+#: src/app/app.cpp:1360
+msgid "Couldn't auto-load the save state"
+msgstr "Impossible de charger automatiquement la sauvegarde d'état"
+
+#: src/app/app.cpp:1360
+msgid "Couldn't start the game"
+msgstr "Impossible de lancer le jeu"
+
+#: src/app/app.cpp:1377
+msgid "Choose your ROM first (Game tab)."
+msgstr "Choisissez d'abord votre ROM (onglet Jeu)."
+
+#: src/app/app.cpp:1380
+msgid "Shortcuts in game: {0}. Current: {1}. Change them in Controls."
+msgstr "Raccourcis en jeu : {0}. Actuel : {1}. Modifiez-les dans Commandes."
+
+#: src/app/app.cpp:1383
+msgid "Undo last load"
+msgstr "Annuler le dernier chargement"
+
+#: src/app/app.cpp:1388
+msgid "Went back to before the last load."
+msgstr "Retour à l'état d'avant le dernier chargement."
+
+#: src/app/app.cpp:1393
+msgid "Show folder"
+msgstr "Afficher le dossier"
+
+#: src/app/app.cpp:1396
+msgid "Save to new slot"
+msgstr "Sauver dans un nouvel emplacement"
+
+#: src/app/app.cpp:1400
+msgid "Overwrite the current slot"
+msgstr "Remplacer l'emplacement actuel"
+
+#: src/app/app.cpp:1400
+msgid "Save to a new slot each time"
+msgstr "Nouvel emplacement à chaque fois"
+
+#: src/app/app.cpp:1402
+msgid "Save state shortcut:"
+msgstr "Raccourci de sauvegarde d'état :"
+
+#: src/app/app.cpp:1447
+msgid "Unusable"
+msgstr "Inutilisable"
+
+#: src/app/app.cpp:1447
+msgid "Empty"
+msgstr "Vide"
+
+#: src/app/app.cpp:1466
+msgid "%b %d, %H:%M"
+msgstr "%d/%m, %H:%M"
+
+#: src/app/app.cpp:1467
+msgid "{0}  |  {1} played"
+msgstr "{0}  |  {1} de jeu"
+
+#: src/app/app.cpp:1469
+msgid "No state saved yet"
+msgstr "Aucun état sauvegardé"
+
+#: src/app/app.cpp:1477
+msgid "Save"
+msgstr "Sauver"
+
+#: src/app/app.cpp:1481
+msgid "Load"
+msgstr "Charger"
+
+#: src/app/app.cpp:1490
+msgid "Rename..."
+msgstr "Renommer..."
+
+#: src/app/app.cpp:1494
+msgid "Export..."
+msgstr "Exporter..."
+
+#: src/app/app.cpp:1497
+msgid "MetroZero save state"
+msgstr "Sauvegarde d'état MetroZero"
+
+#: src/app/app.cpp:1507
+msgid "Import into this slot..."
+msgstr "Importer dans cet emplacement..."
+
+#: src/app/app.cpp:1520
+msgid "Delete..."
+msgstr "Supprimer..."
+
+#: src/app/app.cpp:1532
+msgid "Rename state"
+msgstr "Renommer l'état"
+
+#: src/app/app.cpp:1534
+msgid "Label for {0}:"
+msgstr "Nom pour {0} :"
+
+#: src/app/app.cpp:1548
+msgid "Delete state?"
+msgstr "Supprimer l'état ?"
+
+#: src/app/app.cpp:1550
+msgid "Delete {0}? It is moved to the Trash."
+msgstr "Supprimer {0} ? Il sera placé dans la corbeille."
+
+#: src/app/app.cpp:1551
+msgid "Delete"
+msgstr "Supprimer"
+
+#: src/app/app.cpp:1554
+msgid "{0} moved to the Trash."
+msgstr "{0} placé dans la corbeille."
+
+#: src/app/app.cpp:1575
+msgid "Could not read {0}"
+msgstr "Impossible de lire {0}"
+
+#: src/app/app.cpp:1594
+msgid "Could not write the save file {0}"
+msgstr "Impossible d'écrire le fichier de sauvegarde {0}"
+
+#: src/app/app.cpp:1604
+msgid "Imported {0}."
+msgstr "{0} importé."
+
+#: src/app/app.cpp:1605
+msgid "Imported {0}. The previous save was backed up."
+msgstr "{0} importé. L'ancienne sauvegarde a été copiée."
+
+#: src/app/app.cpp:1606
+msgid "The game was restarted."
+msgstr "Le jeu a redémarré."
+
+#: src/app/app.cpp:1617
+msgid "There is no save to export yet. Play the game first."
+msgstr "Il n'y a pas encore de sauvegarde à exporter. Jouez d'abord."
+
+#: src/app/app.cpp:1624
+msgid "Could not write {0}"
+msgstr "Impossible d'écrire {0}"
+
+#: src/app/app.cpp:1627
+msgid "Exported to {0} (raw 32 KiB, works in mGBA, VBA-M and RetroArch)."
+msgstr "Exporté vers {0} (32 Kio bruts, compatible mGBA, VBA-M et RetroArch)."
+
+#: src/app/app.cpp:1632
+msgid "Saves"
+msgstr "Sauvegardes"
+
+#: src/app/app.cpp:1635
+msgid "Show save folder"
+msgstr "Afficher le dossier des sauvegardes"
+
+#: src/app/app.cpp:1641
+msgid "Import save..."
+msgstr "Importer une sauvegarde..."
+
+#: src/app/app.cpp:1644
+msgid "Game saves"
+msgstr "Sauvegardes de jeu"
+
+#: src/app/app.cpp:1654
+msgid "Export save..."
+msgstr "Exporter la sauvegarde..."
+
+#: src/app/app.cpp:1657
+msgid "Game save"
+msgstr "Sauvegarde de jeu"
+
+#: src/app/app.cpp:1667
+msgid "Restore backup..."
+msgstr "Restaurer une copie..."
+
+#: src/app/app.cpp:1670
+msgid "Imports .sav / .srm battery saves from mGBA, VBA-M, RetroArch and others."
+msgstr "Importe les sauvegardes .sav / .srm de mGBA, VBA-M, RetroArch et d'autres."
+
+#: src/app/app.cpp:1678
+msgid "Replace your save?"
+msgstr "Remplacer votre sauvegarde ?"
+
+#: src/app/app.cpp:1683
+msgid "Use {0} as your save?"
+msgstr "Utiliser {0} comme sauvegarde ?"
+
+#: src/app/app.cpp:1685
+msgid "Your current save is backed up first (the last 10 are kept)."
+msgstr "Votre sauvegarde actuelle est d'abord copiée (les 10 dernières sont gardées)."
+
+#: src/app/app.cpp:1687
+msgid "Importing restarts the game; unsaved progress is lost."
+msgstr "L'importation redémarre le jeu ; la progression non sauvegardée est perdue."
+
+#: src/app/app.cpp:1691
+msgid "Replace save"
+msgstr "Remplacer"
+
+#: src/app/app.cpp:1704
+msgid "Restore a backup"
+msgstr "Restaurer une copie"
+
+#: src/app/app.cpp:1710
+msgid "No backups yet. One is made every time a save is replaced."
+msgstr "Aucune copie pour l'instant. Une copie est faite à chaque remplacement de sauvegarde."
+
+#: src/app/app.cpp:1723
+msgid "the backup from {0}"
+msgstr "la copie du {0}"
+
+#: src/app/app.cpp:1723
+msgid "backup"
+msgstr "copie"
+
+#: src/app/app.cpp:1750
+msgid "Rewind is turned off (F1 > Controls)"
+msgstr "Le rembobinage est désactivé (F1 > Commandes)"
+
+#: src/app/app.cpp:1751
+msgid "Rewind is off in RetroAchievements hardcore mode"
+msgstr "Le rembobinage est désactivé en mode hardcore RetroAchievements"
+
+#: src/app/app.cpp:1766
+msgid "<< Rewind"
+msgstr "<< Rembobinage"
+
+#: src/app/app.cpp:1766
+msgid "<< Rewind (no older history)"
+msgstr "<< Rembobinage (pas d'historique plus ancien)"
+
+#: src/app/app.cpp:1767
+msgid ">> Fast forward {0}x"
+msgstr ">> Avance rapide x{0}"
+
+#: src/app/app.cpp:1779
+msgid "Supplies"
+msgstr "Ressources"
+
+#: src/app/app.cpp:1784
+msgid "Unlimited health"
+msgstr "Énergie illimitée"
+
+#: src/app/app.cpp:1784
+msgid "Energy stays full, so damage never drains it."
+msgstr "L'énergie reste pleine : les dégâts ne la font jamais baisser."
+
+#: src/app/app.cpp:1785
+msgid "Unlimited missiles"
+msgstr "Missiles illimités"
+
+#: src/app/app.cpp:1785
+msgid "Missiles refill as fast as you fire them. Does not unlock them early."
+msgstr "Les missiles se rechargent aussi vite que vous les tirez. Ne les débloque pas en avance."
+
+#: src/app/app.cpp:1786
+msgid "Unlimited super missiles"
+msgstr "Super missiles illimités"
+
+#: src/app/app.cpp:1786
+msgid "Super missiles refill as fast as you fire them. Does not unlock them early."
+msgstr "Les super missiles se rechargent aussi vite que vous les tirez. Ne les débloque pas en avance."
+
+#: src/app/app.cpp:1787
+msgid "Unlimited power bombs"
+msgstr "Bombes de puissance illimitées"
+
+#: src/app/app.cpp:1787
+msgid "Power bombs refill after each one. Does not unlock them early."
+msgstr "Les bombes de puissance se rechargent après chaque utilisation. Ne les débloque pas en avance."
+
+#: src/app/app.cpp:1801
+msgid "Cheats and mods are off while RetroAchievements hardcore mode is on."
+msgstr "Les codes et les mods sont désactivés en mode hardcore RetroAchievements."
+
+#: src/app/app.cpp:1802
+msgid "Supplies refill up to your current maximum. Cheats stay on until you turn them off."
+msgstr "Les ressources se rechargent jusqu'à votre maximum actuel. Les codes restent actifs jusqu'à ce que vous les désactiviez."
+
+#: src/app/app.cpp:1806
+msgid "Mods"
+msgstr "Mods"
+
+#: src/app/app.cpp:1810
+msgid "Auto Morph Ball"
+msgstr "Boule Morphing automatique"
+
+#: src/app/app.cpp:1812
+msgid "Run into a Morph Ball tunnel and Samus rolls in on her own. Needs the Morph Ball."
+msgstr "Foncez dans un tunnel de Boule Morphing et Samus s'y roule d'elle-même. Nécessite la Boule Morphing."
+
+#: src/app/app.cpp:1828
+msgid "Redux Mode"
+msgstr "Mode Redux"
+
+#: src/app/app.cpp:1836
+msgid "Custom"
+msgstr "Personnalisé"
+
+#: src/app/app.cpp:1839
+msgid "Quality-of-life tweaks for the original game. Change them any time, even mid-game."
+msgstr "Des améliorations de confort pour le jeu original. Modifiables à tout moment, même en pleine partie."
+
+#: src/app/app.cpp:1849
+msgid "Not available for this ROM."
+msgstr "Non disponible pour cette ROM."
+
+#: src/app/app.cpp:1858
+msgid "Inspired by Metroid Zero Mission Redux by ShadowOne333 and the community hacks it collects. These are MetroZero's own versions; no Redux files are used."
+msgstr "Inspiré de Metroid Zero Mission Redux par ShadowOne333 et des hacks de la communauté qu'il rassemble. Ce sont des versions propres à MetroZero ; aucun fichier de Redux n'est utilisé."
+
+#: src/app/app.cpp:1867
+msgid "Game ROM"
+msgstr "ROM du jeu"
+
+#: src/app/app.cpp:1869
+msgid "{0}, verified"
+msgstr "{0}, vérifiée"
+
+#: src/app/app.cpp:1872
+msgid "{0} [{1}] rev {2}"
+msgstr "{0} [{1}] rév. {2}"
+
+#: src/app/app.cpp:1879
+msgid "Your file was a different dump of the same cartridge. {0}."
+msgstr "Votre fichier était un autre dump de la même cartouche. {0}."
+
+#: src/app/app.cpp:1884
+msgid "No ROM chosen"
+msgstr "Aucune ROM choisie"
+
+#: src/app/app.cpp:1886
+msgid "Change ROM..."
+msgstr "Changer de ROM..."
+
+#: src/app/app.cpp:1893
+msgid "Startup"
+msgstr "Démarrage"
+
+#: src/app/app.cpp:1895
+msgid "Auto-load save state on launch"
+msgstr "Charger la sauvegarde d'état au lancement"
+
+#: src/app/app.cpp:1896
+msgid "Opening MetroZero goes straight back to where you left off (your most recent save state)."
+msgstr "MetroZero reprend directement là où vous vous étiez arrêté (votre dernière sauvegarde d'état)."
+
+#: src/app/app.cpp:1897
+msgid "Hold Shift while opening MetroZero to see this menu instead."
+msgstr "Maintenez Maj en ouvrant MetroZero pour afficher ce menu à la place."
+
+#: src/app/app.cpp:1901
+msgid "BIOS (optional)"
+msgstr "BIOS (facultatif)"
+
+#: src/app/app.cpp:1907
+msgid "The BIOS file could not be read; using the built-in BIOS."
+msgstr "Le fichier BIOS est illisible ; le BIOS intégré est utilisé."
+
+#: src/app/app.cpp:1910
+msgid "Built-in BIOS. No file is needed."
+msgstr "BIOS intégré. Aucun fichier n'est nécessaire."
+
+#: src/app/app.cpp:1914
+msgid "Retail GBA BIOS verified: the Game Boy logo plays when the game starts, and the game runs on this BIOS."
+msgstr "BIOS GBA officiel vérifié : le logo Game Boy s'affiche au démarrage et le jeu utilise ce BIOS."
+
+#: src/app/app.cpp:1919
+msgid "Use a BIOS file..."
+msgstr "Utiliser un fichier BIOS..."
+
+#: src/app/app.cpp:1919
+msgid "Use the built-in BIOS"
+msgstr "Utiliser le BIOS intégré"
+
+#: src/app/app.cpp:1924
+msgid "Takes effect the next time the game starts."
+msgstr "Prend effet au prochain lancement du jeu."
+
+#: src/app/app.cpp:1926
+msgid "Shortcut"
+msgstr "Raccourci"
+
+#: src/app/app.cpp:1927
+msgid "A shortcut starts the game directly, skipping the launcher."
+msgstr "Un raccourci lance directement le jeu, sans passer par le lanceur."
+
+#: src/app/app.cpp:1934
+msgid "Applications"
+msgstr "Applications"
+
+#: src/app/app.cpp:1936
+msgid "Start menu"
+msgstr "menu Démarrer"
+
+#: src/app/app.cpp:1938
+msgid "applications menu"
+msgstr "menu des applications"
+
+#: src/app/app.cpp:1949
+msgid "Desktop"
+msgstr "Bureau"
+
+#: src/app/app.cpp:1951
+msgid "Update {0} shortcut"
+msgstr "Mettre à jour le raccourci ({0})"
+
+#: src/app/app.cpp:1951
+msgid "Add to {0}"
+msgstr "Ajouter : {0}"
+
+#: src/app/app.cpp:1962
+msgid "Remove"
+msgstr "Supprimer"
+
+#: src/app/app.cpp:1962
+msgid "Remove shortcut"
+msgstr "Supprimer le raccourci"
+
+#: src/app/app.cpp:1973
+msgid "Replace existing item?"
+msgstr "Remplacer l'élément existant ?"
+
+#: src/app/app.cpp:1978
+msgid "already exists and was not made by MetroZero."
+msgstr "existe déjà et n'a pas été créé par MetroZero."
+
+#: src/app/app.cpp:1979
+msgid "Replace it? The existing item is moved to the Trash."
+msgstr "Le remplacer ? L'élément existant sera placé dans la corbeille."
+
+#: src/app/app.cpp:1980
+msgid "Replace"
+msgstr "Remplacer"
+
+#: src/app/app.cpp:1985
+msgid "Keep it"
+msgstr "Le garder"
+
+#: src/app/app.cpp:1986
+msgid "Left the existing item alone."
+msgstr "L'élément existant n'a pas été touché."
+
+#: src/app/app.cpp:2117
+msgid "Exported {0}."
+msgstr "{0} exporté."
+
+#: src/app/app.cpp:2124
+msgid "Imported into {0}."
+msgstr "Importé dans {0}."
+
+#: src/app/app.cpp:2133
+msgid "Could not read that BIOS file."
+msgstr "Impossible de lire ce fichier BIOS."
+
+#: src/app/app.cpp:2135
+msgid "BIOS set. It is used the next time the game starts."
+msgstr "BIOS défini. Il sera utilisé au prochain lancement du jeu."
+
+#: src/app/credentials.cpp:77
+msgid "your macOS Keychain"
+msgstr "votre trousseau macOS"
+
+#: src/app/credentials.cpp:111
+msgid "Windows Credential Manager"
+msgstr "le Gestionnaire d'identification Windows"
+
+#: src/app/credentials.cpp:146
+msgid "a private file in the settings folder"
+msgstr "un fichier privé dans le dossier des réglages"
+
+#: src/app/http.cpp:74
+msgid "Bad URL"
+msgstr "URL incorrecte"
+
+#: src/app/http.cpp:112
+msgid "Could not reach the server (WinHTTP error {0})"
+msgstr "Impossible de joindre le serveur (erreur WinHTTP {0})"
+
+#: src/app/http.cpp:185
+msgid "Could not start a network request"
+msgstr "Impossible de lancer une requête réseau"
+
+#: src/app/http.cpp:213
+msgid "Could not reach the server ({0})"
+msgstr "Impossible de joindre le serveur ({0})"
+
+#: src/app/http.cpp:254
+msgid "No network library was found on this system"
+msgstr "Aucune bibliothèque réseau n'a été trouvée sur ce système"
+
+#: src/app/platform.cpp:87
+msgid "Windows could not create a shortcut object."
+msgstr "Windows n'a pas pu créer de raccourci."
+
+#: src/app/platform.cpp:104
+msgid "Could not save {0}"
+msgstr "Impossible d'enregistrer {0}"
+
+#: src/app/platform.cpp:138
+msgid "The ROM file could not be found:\n{0}"
+msgstr "Fichier ROM introuvable :\n{0}"
+
+#: src/app/platform.cpp:143
+msgid "That ROM is {0} of {1}.\nMetroZero runs the USA, European, Japanese and Chinese releases (rev 0) and the Russian translation, as exact dumps.\nSHA-1 {2}"
+msgstr "Cette ROM est {0} de {1}.\nMetroZero fait tourner les versions américaine, européenne, japonaise et chinoise (rév. 0) et la traduction russe, en dumps exacts.\nSHA-1 {2}"
+
+#: src/app/platform.cpp:149
+msgid "That file is not a Game Boy Advance ROM."
+msgstr "Ce fichier n'est pas une ROM Game Boy Advance."
+
+#: src/app/platform.cpp:154
+msgid "That ROM is not a supported dump.\nFound: {0} [{1}] rev {2}\nNeeded: {3} (USA, Europe, Japan, China or the Russian translation), rev 0\nSHA-1 {4}"
+msgstr "Cette ROM n'est pas un dump pris en charge.\nTrouvé : {0} [{1}] rév. {2}\nAttendu : {3} (États-Unis, Europe, Japon, Chine ou traduction russe), rév. 0\nSHA-1 {4}"
+
+#: src/app/platform.cpp:314
+msgid "There is no shortcut to remove."
+msgstr "Il n'y a pas de raccourci à supprimer."
+
+#: src/app/platform.cpp:315
+msgid "{0} was not created by MetroZero, so it was left alone."
+msgstr "{0} n'a pas été créé par MetroZero et n'a pas été touché."
+
+#: src/app/platform.cpp:319
+msgid "Could not move {0} to the Trash."
+msgstr "Impossible de placer {0} dans la corbeille."
+
+#: src/app/platform.cpp:323
+msgid "Shortcut moved to the Trash."
+msgstr "Raccourci placé dans la corbeille."
+
+#: src/app/platform.cpp:331
+msgid "Could not find the MetroZero program on disk."
+msgstr "Impossible de trouver le programme MetroZero sur le disque."
+
+#: src/app/platform.cpp:336
+msgid "Creating shortcuts is not available on this system yet."
+msgstr "La création de raccourcis n'est pas encore disponible sur ce système."
+
+#: src/app/platform.cpp:345
+msgid "MetroZero itself is already at {0}."
+msgstr "MetroZero se trouve déjà dans {0}."
+
+#: src/app/platform.cpp:354
+msgid "{0} already exists and was not created by MetroZero. Replace it? (It will be moved to the Trash.)"
+msgstr "{0} existe déjà et n'a pas été créé par MetroZero. Le remplacer ? (Il sera placé dans la corbeille.)"
+
+#: src/app/platform.cpp:359
+msgid "Could not move the existing {0} to the Trash."
+msgstr "Impossible de placer {0} existant dans la corbeille."
+
+#: src/app/platform.cpp:371
+msgid "Could not create {0}: {1}"
+msgstr "Impossible de créer {0} : {1}"
+
+#: src/app/platform.cpp:441
+msgid "Shortcut updated:\n{0}"
+msgstr "Raccourci mis à jour :\n{0}"
+
+#: src/app/platform.cpp:441
+msgid "Shortcut created:\n{0}"
+msgstr "Raccourci créé :\n{0}"
+
+#: src/app/redux.h:72
+msgid "Faster elevators"
+msgstr "Ascenseurs plus rapides"
+
+#: src/app/redux.h:72
+msgid "Elevators move twice as fast."
+msgstr "Les ascenseurs vont deux fois plus vite."
+
+#: src/app/redux.h:73
+msgid "Accurate in-game clock"
+msgstr "Horloge du jeu exacte"
+
+#: src/app/redux.h:73
+msgid "A second is 60 frames, so the clock matches real time."
+msgstr "Une seconde dure 60 images, donc l'horloge suit le temps réel."
+
+#: src/app/redux.h:74
+msgid "Bomb jumps in liquids"
+msgstr "Sauts à la bombe dans les liquides"
+
+#: src/app/redux.h:74
+msgid "Bombs launch the Morph Ball in water and lava, even without the Gravity Suit."
+msgstr "Les bombes propulsent la Boule Morphing dans l'eau et la lave, même sans la Combinaison Gravité."
+
+#: src/app/redux.h:75
+msgid "Morph Ball rests when still"
+msgstr "La Boule Morphing s'arrête à l'arrêt"
+
+#: src/app/redux.h:75
+msgid "The Morph Ball only rolls while it is moving."
+msgstr "La Boule Morphing ne roule que lorsqu'elle se déplace."
+
+#: src/app/redux.h:76
+msgid "No low health alarm"
+msgstr "Pas d'alarme d'énergie faible"
+
+#: src/app/redux.h:76
+msgid "Turns off the beeping when energy is low."
+msgstr "Coupe le bip quand l'énergie est faible."
+
+#: src/app/rumble.h:44
+msgid "Shakes your controller when Samus is hurt, when the screen shakes (explosions, bosses, heavy landings), when a power bomb goes off and, lightly, when she fires a missile. Works with controllers that have rumble motors."
+msgstr "Fait vibrer votre manette quand Samus est blessée, quand l'écran tremble (explosions, boss, atterrissages lourds), quand une bombe de puissance explose et, légèrement, quand elle tire un missile. Fonctionne avec les manettes équipées de moteurs de vibration."
+
+#: src/app/save_import.cpp:64
+msgid "That is a save state, not a battery save. Save states from other emulators can't be imported; use the in-game save file instead (.sav or .srm)."
+msgstr "C'est une sauvegarde d'état, pas une sauvegarde de jeu. Les sauvegardes d'état d'autres émulateurs ne peuvent pas être importées ; utilisez le fichier de sauvegarde du jeu (.sav ou .srm)."
+
+#: src/app/save_import.cpp:92
+msgid "raw 32 KiB SRAM"
+msgstr "SRAM brute de 32 Kio"
+
+#: src/app/save_import.cpp:93
+msgid "32 KiB SRAM with {0} extra bytes (ignored)"
+msgstr "SRAM de 32 Kio avec {0} octets en plus (ignorés)"
+
+#: src/app/save_import.cpp:102
+msgid "This save is {0} KiB and its extra data is not padding. It is probably a Flash save from another game; this game uses 32 KiB SRAM."
+msgstr "Cette sauvegarde fait {0} Kio et ses données en plus ne sont pas du remplissage. C'est sans doute une sauvegarde Flash d'un autre jeu ; ce jeu utilise 32 Kio de SRAM."
+
+#: src/app/save_import.cpp:108
+msgid "{0} KiB save (mirrored), first 32 KiB used"
+msgstr "sauvegarde de {0} Kio (en miroir), 32 premiers Kio utilisés"
+
+#: src/app/save_import.cpp:109
+msgid "{0} KiB save (padded), first 32 KiB used"
+msgstr "sauvegarde de {0} Kio (avec remplissage), 32 premiers Kio utilisés"
+
+#: src/app/save_import.cpp:111
+msgid "This looks like an EEPROM save ({0} bytes). {1} uses 32 KiB SRAM, so it is from another game."
+msgstr "Cela ressemble à une sauvegarde EEPROM ({0} octets). {1} utilise 32 Kio de SRAM, elle vient donc d'un autre jeu."
+
+#: src/app/save_import.cpp:115
+msgid "The file is empty."
+msgstr "Le fichier est vide."
+
+#: src/app/save_import.cpp:118
+msgid "Unrecognized save size ({0} bytes). Expected a 32 KiB SRAM save (.sav or .srm)."
+msgstr "Taille de sauvegarde inconnue ({0} octets). Une sauvegarde SRAM de 32 Kio est attendue (.sav ou .srm)."
+
+#: src/app/save_import.cpp:122
+msgid "DeSmuME .dsv, {0}"
+msgstr "DeSmuME .dsv, {0}"
+
+#: src/app/save_import.cpp:125
+msgid "This save is blank, so importing it starts the game with no progress."
+msgstr "Cette sauvegarde est vierge : l'importer démarre le jeu sans progression."
+
+#: src/app/save_import.cpp:127
+msgid "This save doesn't belong to {0} (its game header is missing)."
+msgstr "Cette sauvegarde n'appartient pas à {0} (l'en-tête du jeu est absent)."
+
+#: src/app/states.cpp:125
+msgid "Not a MetroZero save state file."
+msgstr "Ce n'est pas un fichier de sauvegarde d'état MetroZero."
+
+#: src/app/states.cpp:128
+msgid "This save state file is from a different version of MetroZero."
+msgstr "Ce fichier de sauvegarde d'état vient d'une autre version de MetroZero."
+
+#: src/app/states.cpp:134
+msgid "The save state file is damaged."
+msgstr "Le fichier de sauvegarde d'état est endommagé."
+
+#: src/app/states.cpp:251
+msgid "Slot {0}"
+msgstr "Emplacement {0}"
+
+#: src/app/states.cpp:325
+msgid "Made with a different ROM."
+msgstr "Créé avec une autre ROM."
+
+#: src/app/states.cpp:372
+msgid "That save state was made with a different ROM."
+msgstr "Cette sauvegarde d'état a été créée avec une autre ROM."
+
+#: src/app/states.cpp:391
+msgid "There is nothing to undo."
+msgstr "Il n'y a rien à annuler."
+
+#: src/app/theme.cpp:507
+msgid "None"
+msgstr "Aucune"
+
+#: src/game.h:64
+msgid "USA"
+msgstr "États-Unis"
+
+#: src/game.h:67
+msgid "Europe"
+msgstr "Europe"
+
+#: src/game.h:70
+msgid "Japan"
+msgstr "Japon"
+
+#: src/game.h:73
+msgid "China"
+msgstr "Chine"
+
+#: src/game.h:76
+msgid "Russian translation"
+msgstr "Traduction russe"
+
+#: src/game.h:106
+msgid "the USA beta (prototype)"
+msgstr "la bêta américaine (prototype)"
+
+#: src/game.h:107
+msgid "the European beta (prototype)"
+msgstr "la bêta européenne (prototype)"
+
+#: src/game.h:108
+msgid "another European dump or revision"
+msgstr "un autre dump ou une autre révision européenne"
+
+#: src/game.h:109
+msgid "another Japanese dump or revision"
+msgstr "un autre dump ou une autre révision japonaise"
+
+#: src/game.h:110
+msgid "another Chinese (iQue) dump or revision"
+msgstr "un autre dump ou une autre révision chinoise (iQue)"
+
+#: src/options/input.cpp:77
+msgid "Select"
+msgstr "Select"
+
+#: src/options/input.cpp:78
+msgid "Start"
+msgstr "Start"
+
+#: src/options/input.cpp:79
+msgid "Right"
+msgstr "Droite"
+
+#: src/options/input.cpp:80
+msgid "Left"
+msgstr "Gauche"
+
+#: src/options/input.cpp:81
+msgid "Up"
+msgstr "Haut"
+
+#: src/options/input.cpp:82
+msgid "Down"
+msgstr "Bas"
+
+#: src/options/input.cpp:151
+msgid "A Button"
+msgstr "Bouton A"
+
+#: src/options/input.cpp:152
+msgid "B Button"
+msgstr "Bouton B"
+
+#: src/options/input.cpp:153
+msgid "X Button"
+msgstr "Bouton X"
+
+#: src/options/input.cpp:154
+msgid "Y Button"
+msgstr "Bouton Y"
+
+#: src/options/input.cpp:155
+msgid "Cross"
+msgstr "Croix"
+
+#: src/options/input.cpp:156
+msgid "Circle"
+msgstr "Rond"
+
+#: src/options/input.cpp:157
+msgid "Square"
+msgstr "Carré"
+
+#: src/options/input.cpp:158
+msgid "Triangle"
+msgstr "Triangle"
+
+#: src/options/input.cpp:162
+msgid "South Button"
+msgstr "Bouton sud"
+
+#: src/options/input.cpp:163
+msgid "East Button"
+msgstr "Bouton est"
+
+#: src/options/input.cpp:164
+msgid "West Button"
+msgstr "Bouton ouest"
+
+#: src/options/input.cpp:165
+msgid "North Button"
+msgstr "Bouton nord"
+
+#: src/options/input.cpp:174
+msgid "Up Arrow"
+msgstr "Flèche haut"
+
+#: src/options/input.cpp:175
+msgid "Down Arrow"
+msgstr "Flèche bas"
+
+#: src/options/input.cpp:176
+msgid "Left Arrow"
+msgstr "Flèche gauche"
+
+#: src/options/input.cpp:177
+msgid "Right Arrow"
+msgstr "Flèche droite"
+
+#: src/options/input.cpp:178
+msgid "Enter"
+msgstr "Entrée"
+
+#: src/options/input.cpp:179
+msgid "Keypad Enter"
+msgstr "Entrée (pavé num.)"
+
+#: src/options/input.cpp:180
+msgid "Space"
+msgstr "Espace"
+
+#: src/options/input.cpp:181
+msgid "Page Up"
+msgstr "Page préc."
+
+#: src/options/input.cpp:182
+msgid "Page Down"
+msgstr "Page suiv."
+
+#: src/options/input.cpp:184
+msgid "Left Command"
+msgstr "Commande gauche"
+
+#: src/options/input.cpp:185
+msgid "Right Command"
+msgstr "Commande droite"
+
+#: src/options/input.cpp:186
+msgid "Left Option"
+msgstr "Option gauche"
+
+#: src/options/input.cpp:187
+msgid "Right Option"
+msgstr "Option droite"
+
+#: src/options/input.cpp:189
+msgid "Left Windows"
+msgstr "Windows gauche"
+
+#: src/options/input.cpp:190
+msgid "Right Windows"
+msgstr "Windows droite"
+
+#: src/options/input.cpp:195
+msgid "Key {0}"
+msgstr "Touche {0}"
+
+#: src/options/input.cpp:206
+msgid "Minus Button"
+msgstr "Bouton -"
+
+#: src/options/input.cpp:206
+msgid "Share Button"
+msgstr "Bouton Partage"
+
+#: src/options/input.cpp:206
+msgid "Back Button"
+msgstr "Bouton Retour"
+
+#: src/options/input.cpp:207
+msgid "PS Button"
+msgstr "Bouton PS"
+
+#: src/options/input.cpp:207
+msgid "Home Button"
+msgstr "Bouton Home"
+
+#: src/options/input.cpp:208
+msgid "Plus Button"
+msgstr "Bouton +"
+
+#: src/options/input.cpp:208
+msgid "Options Button"
+msgstr "Bouton Options"
+
+#: src/options/input.cpp:208
+msgid "Start Button"
+msgstr "Bouton Start"
+
+#: src/options/input.cpp:209
+msgid "Left Stick Press"
+msgstr "Clic stick gauche"
+
+#: src/options/input.cpp:210
+msgid "Right Stick Press"
+msgstr "Clic stick droit"
+
+#: src/options/input.cpp:211
+msgid "L Button"
+msgstr "Bouton L"
+
+#: src/options/input.cpp:211
+msgid "Left Bumper"
+msgstr "Gâchette haute gauche"
+
+#: src/options/input.cpp:212
+msgid "R Button"
+msgstr "Bouton R"
+
+#: src/options/input.cpp:212
+msgid "Right Bumper"
+msgstr "Gâchette haute droite"
+
+#: src/options/input.cpp:213
+msgid "Up D-Pad"
+msgstr "Croix haut"
+
+#: src/options/input.cpp:214
+msgid "Down D-Pad"
+msgstr "Croix bas"
+
+#: src/options/input.cpp:215
+msgid "Left D-Pad"
+msgstr "Croix gauche"
+
+#: src/options/input.cpp:216
+msgid "Right D-Pad"
+msgstr "Croix droite"
+
+#: src/options/input.cpp:217
+msgid "Capture Button"
+msgstr "Bouton Capture"
+
+#: src/options/input.cpp:217
+msgid "Mic Button"
+msgstr "Bouton Micro"
+
+#: src/options/input.cpp:218
+msgid "Right Paddle 1"
+msgstr "Palette droite 1"
+
+#: src/options/input.cpp:219
+msgid "Left Paddle 1"
+msgstr "Palette gauche 1"
+
+#: src/options/input.cpp:220
+msgid "Right Paddle 2"
+msgstr "Palette droite 2"
+
+#: src/options/input.cpp:221
+msgid "Left Paddle 2"
+msgstr "Palette gauche 2"
+
+#: src/options/input.cpp:222
+msgid "Touchpad Press"
+msgstr "Clic pavé tactile"
+
+#: src/options/input.cpp:223
+msgid "Extra Button 2"
+msgstr "Bouton supplémentaire 2"
+
+#: src/options/input.cpp:224
+msgid "Extra Button 3"
+msgstr "Bouton supplémentaire 3"
+
+#: src/options/input.cpp:225
+msgid "Extra Button 4"
+msgstr "Bouton supplémentaire 4"
+
+#: src/options/input.cpp:226
+msgid "Extra Button 5"
+msgstr "Bouton supplémentaire 5"
+
+#: src/options/input.cpp:227
+msgid "Extra Button 6"
+msgstr "Bouton supplémentaire 6"
+
+#: src/options/input.cpp:228
+msgid "Controller Button {0}"
+msgstr "Bouton de manette {0}"
+
+#: src/options/input.cpp:235
+msgid "Left Stick Left"
+msgstr "Stick gauche à gauche"
+
+#: src/options/input.cpp:235
+msgid "Left Stick Right"
+msgstr "Stick gauche à droite"
+
+#: src/options/input.cpp:236
+msgid "Left Stick Up"
+msgstr "Stick gauche en haut"
+
+#: src/options/input.cpp:236
+msgid "Left Stick Down"
+msgstr "Stick gauche en bas"
+
+#: src/options/input.cpp:237
+msgid "Right Stick Left"
+msgstr "Stick droit à gauche"
+
+#: src/options/input.cpp:237
+msgid "Right Stick Right"
+msgstr "Stick droit à droite"
+
+#: src/options/input.cpp:238
+msgid "Right Stick Up"
+msgstr "Stick droit en haut"
+
+#: src/options/input.cpp:238
+msgid "Right Stick Down"
+msgstr "Stick droit en bas"
+
+#: src/options/input.cpp:240
+msgid "ZL Button"
+msgstr "Bouton ZL"
+
+#: src/options/input.cpp:240
+msgid "Left Trigger"
+msgstr "Gâchette gauche"
+
+#: src/options/input.cpp:242
+msgid "ZR Button"
+msgstr "Bouton ZR"
+
+#: src/options/input.cpp:242
+msgid "Right Trigger"
+msgstr "Gâchette droite"
+
+#: src/options/input.cpp:243
+msgid "Controller Axis {0}"
+msgstr "Axe de manette {0}"
+
+#: src/options/input.cpp:247
+msgid "Joystick Button {0}"
+msgstr "Bouton de joystick {0}"
+
+#: src/options/input.cpp:249
+msgid "Joystick Axis {0}"
+msgstr "Axe de joystick {0}"
+
+#: src/options/input.cpp:256
+msgid "Joystick Hat {0} {1}"
+msgstr "Chapeau de joystick {0} {1}"
+
+#: src/options/input.cpp:260
+msgid "Middle Mouse Button"
+msgstr "Bouton central de la souris"
+
+#: src/options/input.cpp:261
+msgid "Mouse Button 4"
+msgstr "Bouton de souris 4"
+
+#: src/options/input.cpp:262
+msgid "Mouse Button 5"
+msgstr "Bouton de souris 5"
+
+#: src/options/input.cpp:263
+msgid "Mouse Button {0}"
+msgstr "Bouton de souris {0}"
+
+#: src/options/input.cpp:352
+msgid "Missile toggle"
+msgstr "Basculer les missiles"
+
+#: src/options/input.cpp:353
+msgid "Aim diagonally up"
+msgstr "Viser en diagonale vers le haut"
+
+#: src/options/input.cpp:354
+msgid "Aim diagonally down"
+msgstr "Viser en diagonale vers le bas"
+
+#: src/options/input.cpp:355
+msgid "Morph Ball"
+msgstr "Boule Morphing"
+
+#: src/options/input.cpp:372
+msgid "Save state"
+msgstr "Sauvegarder l'état"
+
+#: src/options/input.cpp:374
+msgid "Load state"
+msgstr "Charger l'état"
+
+#: src/options/input.cpp:375
+msgid "Previous slot"
+msgstr "Emplacement précédent"
+
+#: src/options/input.cpp:376
+msgid "Next slot"
+msgstr "Emplacement suivant"
+
+#: src/options/input.cpp:377
+msgid "Fast forward (hold)"
+msgstr "Avance rapide (maintenir)"
+
+#: src/options/input.cpp:378
+msgid "Fast forward (toggle)"
+msgstr "Avance rapide (activer/désactiver)"
+
+#: src/options/input.cpp:379
+msgid "Rewind (hold)"
+msgstr "Rembobiner (maintenir)"
+
+#: src/options/input.cpp:380
+msgid "Settings menu"
+msgstr "Menu des réglages"
+
+#: src/options/input.cpp:381
+msgid "Back to launcher"
+msgstr "Retour au lanceur"
+
+#: src/options/input.cpp:896
+msgid "{0} unbound"
+msgstr "{0} : aucune touche"
+
+#: src/options/input.cpp:935
+msgid "Remap cancelled"
+msgstr "Configuration annulée"
+
+#: src/options/input.cpp:961
+msgid "Rebinding controls. Esc keeps the current binding."
+msgstr "Configuration des commandes. Échap garde la touche actuelle."
+
+#: src/options/input.cpp:966
+msgid "Press a key for {0}  (now: {1})"
+msgstr "Appuyez sur une touche pour {0}  (actuel : {1})"
+
+#: src/options/input.cpp:967
+msgid "Press a controller button for {0}  (now: {1})"
+msgstr "Appuyez sur un bouton de manette pour {0}  (actuel : {1})"
+
+#: src/options/input.cpp:978
+msgid "Press a key or controller button(s) for {0}  (now: {1})"
+msgstr "Appuyez sur une touche ou des boutons de manette pour {0}  (actuel : {1})"
+
+#: src/options/input.cpp:981
+msgid "Press a key or controller button for {0}  (now: {1})"
+msgstr "Appuyez sur une touche ou un bouton de manette pour {0}  (actuel : {1})"
+
+#: src/options/input.cpp:984
+msgid "Press a key or pad button for {0}  (now: {1})"
+msgstr "Appuyez sur une touche ou un bouton pour {0}  (actuel : {1})"
+
+#: src/options/input.cpp:1019
+msgid "Controls saved"
+msgstr "Commandes enregistrées"
+
+#: src/options/input.cpp:1057
+msgid "Fast forward on"
+msgstr "Avance rapide activée"
+
+#: src/options/input.cpp:1057
+msgid "Fast forward off"
+msgstr "Avance rapide désactivée"
+
+#: src/options/input.cpp:1073
+msgid "Controls reset to defaults"
+msgstr "Commandes réinitialisées"
+
+#: src/options/input.cpp:1125
+msgid "gamepad"
+msgstr "manette"
+
+#: src/options/options_panel.cpp:118
+msgid "Off (original 3:2)"
+msgstr "Désactivé (3:2 d'origine)"
+
+#: src/options/options_panel.cpp:129
+msgid "Size and shape"
+msgstr "Taille et format"
+
+#: src/options/options_panel.cpp:131
+msgid "Pixel perfect (integer scaling)"
+msgstr "Pixels parfaits (échelle entière)"
+
+#: src/options/options_panel.cpp:132
+msgid "Every GBA pixel becomes an exact block of screen pixels, so nothing shimmers or blurs. Leaves a small border when the window is not an exact multiple."
+msgstr "Chaque pixel GBA devient un bloc exact de pixels de l'écran : rien ne scintille ni ne floute. Laisse une petite bordure si la fenêtre n'est pas un multiple exact."
+
+#: src/options/options_panel.cpp:134
+msgid "Fit to window"
+msgstr "Ajuster à la fenêtre"
+
+#: src/options/options_panel.cpp:135
+msgid "Fills as much of the window as possible. Pixel edges are softened very slightly so every pixel stays the same size."
+msgstr "Remplit la fenêtre autant que possible. Les bords des pixels sont très légèrement adoucis pour que tous les pixels gardent la même taille."
+
+#: src/options/options_panel.cpp:142
+msgid "Widescreen view"
+msgstr "Vue panoramique"
+
+#: src/options/options_panel.cpp:152
+msgid "Shows more of the level at the left and right instead of stretching the picture. Pixels always stay square, and the HUD stays where it was. Menus and the title screen stay 3:2. Wider shapes are not offered: the game stops drawing enemies a little past the original view, so they would pop in at the sides."
+msgstr "Montre davantage du niveau à gauche et à droite au lieu d'étirer l'image. Les pixels restent carrés et l'interface ne bouge pas. Les menus et l'écran titre restent en 3:2. Les formats plus larges ne sont pas proposés : le jeu cesse d'afficher les ennemis un peu au-delà de la vue d'origine, ils apparaîtraient donc brusquement sur les côtés."
+
+#: src/options/options_panel.cpp:160
+msgid "Fullscreen"
+msgstr "Plein écran"
+
+#: src/options/options_panel.cpp:164
+msgid "F11 also switches fullscreen."
+msgstr "F11 bascule aussi en plein écran."
+
+#: src/options/options_panel.cpp:166
+msgid "Interface"
+msgstr "Interface"
+
+#: src/options/options_panel.cpp:167
+msgid "Menu size"
+msgstr "Taille des menus"
+
+#: src/options/options_panel.cpp:168
+msgid "Auto"
+msgstr "Auto"
+
+#: src/options/options_panel.cpp:178
+msgid "Size of the launcher and these menus. Auto follows your system's display scaling and grows with the window, so the menus look the same in a small window and fullscreen on a large screen. The percentages are fixed sizes on top of your system's display scaling."
+msgstr "Taille du lanceur et de ces menus. Auto suit la mise à l'échelle de l'affichage de votre système et s'agrandit avec la fenêtre : les menus ont le même aspect dans une petite fenêtre et en plein écran sur un grand écran. Les pourcentages sont des tailles fixes appliquées en plus de la mise à l'échelle de votre système."
+
+#: src/options/options_panel.cpp:183
+msgid "Look"
+msgstr "Rendu"
+
+#: src/options/options_panel.cpp:185
+msgid "Game colors"
+msgstr "Couleurs du jeu"
+
+#: src/options/options_panel.cpp:185
+msgid "Original GBA screen"
+msgstr "Écran GBA d'origine"
+
+#: src/options/options_panel.cpp:185
+msgid "Vivid"
+msgstr "Vives"
+
+#: src/options/options_panel.cpp:186
+msgid "Colors"
+msgstr "Couleurs"
+
+#: src/options/options_panel.cpp:195
+msgid "Game colors: exactly as the game draws them. Original GBA screen: softer, less saturated colors like the unlit GBA screen the palette was made for. Vivid: deeper, richer colors for a modern monitor, since the game's palette was brightened for that dark screen."
+msgstr "Couleurs du jeu : exactement comme le jeu les dessine. Écran GBA d'origine : couleurs plus douces et moins saturées, comme l'écran GBA non éclairé pour lequel la palette a été conçue. Vives : couleurs plus profondes et plus riches pour un écran moderne, car la palette du jeu a été éclaircie pour cet écran sombre."
+
+#: src/options/options_panel.cpp:200
+msgid "Vivid strength"
+msgstr "Intensité des couleurs vives"
+
+#: src/options/options_panel.cpp:201
+msgid "How far Vivid moves from the game's colors, from the original colors at the left to the full effect at the right."
+msgstr "Jusqu'où les couleurs vives s'éloignent de celles du jeu : couleurs d'origine à gauche, effet complet à droite."
+
+#: src/options/options_panel.cpp:205
+msgid "Frame blending"
+msgstr "Fusion d'images"
+
+#: src/options/options_panel.cpp:205
+msgid "Off"
+msgstr "Désactivé"
+
+#: src/options/options_panel.cpp:206
+msgid "Blend two frames"
+msgstr "Fusionner deux images"
+
+#: src/options/options_panel.cpp:207
+msgid "LCD ghosting"
+msgstr "Rémanence LCD"
+
+#: src/options/options_panel.cpp:216
+msgid "GBA games flicker some sprites every other frame on purpose, counting on the slow GBA screen to smooth it out. Blending averages frames to match. LCD ghosting also leaves short trails like the real screen."
+msgstr "Les jeux GBA font clignoter certains sprites une image sur deux exprès, en comptant sur la lenteur de l'écran GBA pour lisser l'effet. La fusion fait la moyenne des images pour l'imiter. La rémanence LCD laisse aussi de courtes traînées, comme le vrai écran."
+
+#: src/options/options_panel.cpp:222
+msgid "Smoothing filter"
+msgstr "Filtre de lissage"
+
+#: src/options/options_panel.cpp:227
+msgid "Rounds off the jagged steps on curves and diagonal edges while keeping the picture sharp, for a smoother, painted look. xBRZ keeps more fine detail; HQx is softer. Off shows the original pixels. Turning a filter on turns the screen overlay off, since the two don't work together."
+msgstr "Arrondit les marches en escalier des courbes et des bords en diagonale tout en gardant une image nette, pour un rendu plus lisse, comme peint. xBRZ conserve plus de détails fins ; HQx est plus doux. Désactivé affiche les pixels d'origine. Activer un filtre désactive le filtre d'écran, car les deux ne fonctionnent pas ensemble."
+
+#: src/options/options_panel.cpp:232
+msgid "Pixel grid"
+msgstr "Grille de pixels"
+
+#: src/options/options_panel.cpp:232
+msgid "LCD subpixels"
+msgstr "Sous-pixels LCD"
+
+#: src/options/options_panel.cpp:232
+msgid "Scanlines"
+msgstr "Lignes de balayage"
+
+#: src/options/options_panel.cpp:234
+msgid "Screen overlay"
+msgstr "Filtre d'écran"
+
+#: src/options/options_panel.cpp:239
+msgid "Pixel grid draws thin lines between pixels like the GBA's visible pixel gaps. LCD subpixels adds red, green and blue stripes. Overlays need at least 2x scaling (3x for subpixels). Turning an overlay on turns the smoothing filter off."
+msgstr "Grille de pixels trace de fines lignes entre les pixels, comme les espaces visibles entre les pixels de la GBA. Sous-pixels LCD ajoute des bandes rouges, vertes et bleues. Les filtres d'écran nécessitent une échelle d'au moins 2x (3x pour les sous-pixels). Activer un filtre d'écran désactive le filtre de lissage."
+
+#: src/options/options_panel.cpp:243
+msgid "Overlay strength"
+msgstr "Intensité du filtre"
+
+#: src/options/options_panel.cpp:249
+msgid "On-screen messages"
+msgstr "Messages à l'écran"
+
+#: src/options/options_panel.cpp:251
+msgid "Startup hint"
+msgstr "Aide au démarrage"
+
+#: src/options/options_panel.cpp:252
+msgid "The \"F1 or Esc: settings menu\" reminder shown for a few seconds when the game starts."
+msgstr "Le rappel \"F1 ou Échap : menu des réglages\" affiché quelques secondes au lancement du jeu."
+
+#: src/options/options_panel.cpp:254
+msgid "Controller connected"
+msgstr "Manette connectée"
+
+#: src/options/options_panel.cpp:255
+msgid "The message when a controller is connected or disconnected."
+msgstr "Le message affiché quand une manette est connectée ou déconnectée."
+
+#: src/options/options_panel.cpp:257
+msgid "Save and load"
+msgstr "Sauvegarde et chargement"
+
+#: src/options/options_panel.cpp:258
+msgid "The notice with a thumbnail after saving or loading a state, or changing the save state slot. Problems, like a full or empty slot, always show."
+msgstr "L'avis avec miniature affiché après la sauvegarde ou le chargement d'un état, ou un changement d'emplacement de sauvegarde d'état. Les problèmes, comme un emplacement plein ou vide, s'affichent toujours."
+
+#: src/options/options_panel.cpp:271
+msgid "Press any key..."
+msgstr "Appuyez sur une touche..."
+
+#: src/options/options_panel.cpp:279
+msgid "Keyboard / Mouse"
+msgstr "Clavier / Souris"
+
+#: src/options/options_panel.cpp:280
+msgid "Controller"
+msgstr "Manette"
+
+#: src/options/options_panel.cpp:314
+msgid "Volume"
+msgstr "Volume"
+
+#: src/options/options_panel.cpp:316
+msgid "Game volume"
+msgstr "Volume du jeu"
+
+#: src/options/options_panel.cpp:317
+msgid "Muted"
+msgstr "Muet"
+
+#: src/options/options_panel.cpp:319
+msgid "How loud the game is, from muted to full volume. Your system volume still applies on top. Select the slider and press Enter or A, then Left and Right, to change it with the keyboard or a controller."
+msgstr "Le volume du jeu, de muet au maximum. Le volume de votre système s'applique en plus. Sélectionnez le curseur et appuyez sur Entrée ou A, puis sur Gauche et Droite, pour le régler au clavier ou à la manette."
+
+#: src/options/options_panel.cpp:327
+msgid "Rumble"
+msgstr "Vibrations"
+
+#: src/options/options_panel.cpp:329
+msgid "Controller rumble"
+msgstr "Vibrations de la manette"
+
+#: src/options/options_panel.cpp:337
+msgid "Rumble strength"
+msgstr "Intensité des vibrations"
+
+#: src/options/options_panel.cpp:340
+msgid "How hard the controller shakes. Select the slider and press Enter or A, then Left and Right, to change it with the keyboard or a controller."
+msgstr "La force des vibrations de la manette. Sélectionnez le curseur et appuyez sur Entrée ou A, puis sur Gauche et Droite, pour la régler au clavier ou à la manette."
+
+#: src/options/options_panel.cpp:342
+msgid "Test rumble"
+msgstr "Tester les vibrations"
+
+#: src/options/options_panel.cpp:346
+msgid "No controller connected"
+msgstr "Aucune manette connectée"
+
+#: src/options/options_panel.cpp:353
+msgid "Buttons"
+msgstr "Boutons"
+
+#: src/options/options_panel.cpp:355
+msgid "Select a binding and press Enter, A or click it, then press the new key or controller button. Keyboard and controller bindings are kept apart, so both keep working. Delete (Backspace) or X on a controller clears one."
+msgstr "Sélectionnez une commande et appuyez sur Entrée, A ou cliquez dessus, puis appuyez sur la nouvelle touche ou le nouveau bouton. Clavier et manette sont configurés séparément, les deux restent actifs. Suppr (Retour arrière) ou X sur une manette efface une commande."
+
+#: src/options/options_panel.cpp:358
+msgid "Controllers connected: {0}"
+msgstr "Manettes connectées : {0}"
+
+#: src/options/options_panel.cpp:359
+msgid "Any button your controller reports can be bound, including paddles, back buttons and extra buttons. Mouse buttons 4 and 5 go in the keyboard column. Buttons remapped by Steam Input or another remapper work as whatever they send."
+msgstr "Tout bouton signalé par votre manette peut être assigné, y compris les palettes, boutons arrière et boutons supplémentaires. Les boutons de souris 4 et 5 vont dans la colonne clavier. Les boutons réassignés par Steam Input ou un autre outil fonctionnent comme ce qu'ils envoient."
+
+#: src/options/options_panel.cpp:364
+msgid "GBA button"
+msgstr "Bouton GBA"
+
+#: src/options/options_panel.cpp:389
+msgid "Extra controls"
+msgstr "Commandes supplémentaires"
+
+#: src/options/options_panel.cpp:390
+msgid "Optional buttons for things the GBA does with held buttons. They start unbound, and are a good use for paddles, back buttons and other extras."
+msgstr "Des boutons optionnels pour ce que la GBA fait en maintenant des boutons. Ils ne sont pas assignés au départ et conviennent bien aux palettes, boutons arrière et autres extras."
+
+#: src/options/options_panel.cpp:392
+msgid "How they work"
+msgstr "Fonctionnement"
+
+#: src/options/options_panel.cpp:393
+msgid "Missile toggle: press once to arm missiles and again to go back to the beam, instead of holding R. In morph ball it arms power bombs, like holding R.\n\nAim diagonally up / down: hold to aim, instead of holding L (and L + Down).\n\nMorph Ball: press once to morph (on the ground, once you have the Morph Ball) and again to stand back up, instead of pressing Down twice and Up."
+msgstr "Basculer les missiles : appuyez une fois pour armer les missiles et une seconde fois pour revenir au rayon, au lieu de maintenir R. En Boule Morphing, cela arme les bombes de puissance, comme en maintenant R.\n\nViser en diagonale vers le haut / le bas : maintenez pour viser, au lieu de maintenir L (et L + Bas).\n\nBoule Morphing : appuyez une fois pour vous mettre en boule (au sol, une fois la Boule Morphing obtenue) et une seconde fois pour vous relever, au lieu d'appuyer deux fois sur Bas puis sur Haut."
+
+#: src/options/options_panel.cpp:399
+msgid "Action"
+msgstr "Action"
+
+#: src/options/options_panel.cpp:422
+msgid "Right stick aims diagonally"
+msgstr "Le stick droit vise en diagonale"
+
+#: src/options/options_panel.cpp:426
+msgid "Push the right stick up or down to aim diagonally up or down. Leave it off if you bound the right stick to GBA buttons."
+msgstr "Poussez le stick droit vers le haut ou le bas pour viser en diagonale vers le haut ou le bas. Laissez désactivé si vous avez assigné le stick droit à des boutons GBA."
+
+#: src/options/options_panel.cpp:434
+msgid "Turbo"
+msgstr "Turbo"
+
+#: src/options/options_panel.cpp:438
+msgid "Turbo buttons"
+msgstr "Boutons turbo"
+
+#: src/options/options_panel.cpp:442
+msgid "While you hold a turbo button, the game sees it pressed over and over. Handy for rapid fire, but turn it off for a button you need to hold, such as B to inhale."
+msgstr "Tant que vous maintenez un bouton turbo, le jeu le voit pressé en boucle. Pratique pour le tir rapide, mais désactivez-le pour un bouton à maintenir, comme B pour aspirer."
+
+#: src/options/options_panel.cpp:448
+msgid "Turbo rate"
+msgstr "Vitesse du turbo"
+
+#: src/options/options_panel.cpp:449
+msgid "%d press per second"
+msgstr "%d pression par seconde"
+
+#: src/options/options_panel.cpp:449
+msgid "%d presses per second"
+msgstr "%d pressions par seconde"
+
+#: src/options/options_panel.cpp:455
+msgid "Turbo on:"
+msgstr "Turbo sur :"
+
+#: src/options/options_panel.cpp:478
+msgid "Fast forward and rewind"
+msgstr "Avance rapide et rembobinage"
+
+#: src/options/options_panel.cpp:479
+msgid "Hold Tab (or click the right stick) to fast forward, and hold ` (the key above Tab, or click the left stick) to rewind. Change the buttons under Shortcuts below."
+msgstr "Maintenez Tab (ou appuyez sur le stick droit) pour l'avance rapide, et maintenez ` (la touche au-dessus de Tab, ou appuyez sur le stick gauche) pour rembobiner. Modifiez les boutons dans Raccourcis ci-dessous."
+
+#: src/options/options_panel.cpp:485
+msgid "Fast forward speed"
+msgstr "Vitesse de l'avance rapide"
+
+#: src/options/options_panel.cpp:488
+msgid "Sound while fast forwarding"
+msgstr "Son pendant l'avance rapide"
+
+#: src/options/options_panel.cpp:489
+msgid "Off: fast forward is silent. On: the game's sound plays faster along with the game."
+msgstr "Désactivé : l'avance rapide est silencieuse. Activé : le son du jeu est accéléré avec le jeu."
+
+#: src/options/options_panel.cpp:492
+msgid "Rewind"
+msgstr "Rembobinage"
+
+#: src/options/options_panel.cpp:493
+msgid "Keeps the last 10 seconds of play so you can step back, at twice normal speed. Rewind is off in RetroAchievements hardcore mode, like save states and cheats."
+msgstr "Conserve les 10 dernières secondes de jeu pour revenir en arrière, à deux fois la vitesse normale. Le rembobinage est désactivé en mode hardcore RetroAchievements, comme les sauvegardes d'état et les codes."
+
+#: src/options/options_panel.cpp:499
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+#: src/options/options_panel.cpp:500
+msgid "For a controller shortcut, hold the buttons together (up to two) and let go. F1, F11 and Esc are kept for the menu and fullscreen."
+msgstr "Pour un raccourci à la manette, maintenez les boutons ensemble (deux au plus) puis relâchez. F1, F11 et Échap sont réservés au menu et au plein écran."
+
+#: src/options/options_panel.cpp:528
+msgid "Rebind all"
+msgstr "Tout reconfigurer"
+
+#: src/options/options_panel.cpp:530
+msgid "Reset to defaults"
+msgstr "Réinitialiser"
+
+#: src/options/options_panel.cpp:538
+msgid "Stick dead zone"
+msgstr "Zone morte des sticks"
+
+#: src/options/options_panel.cpp:542
+msgid "How far a stick or trigger must move before it counts as a press."
+msgstr "Distance qu'un stick ou une gâchette doit parcourir avant de compter comme une pression."
+
+#: src/options/options_panel.cpp:599
+msgid "Your game file, how it starts, and shortcuts."
+msgstr "Votre fichier de jeu, son démarrage et les raccourcis."
+
+#: src/options/options_panel.cpp:600
+msgid "How the game is drawn on your screen."
+msgstr "L'affichage du jeu sur votre écran."
+
+#: src/options/options_panel.cpp:601
+msgid "How loud the game is."
+msgstr "Le volume du jeu."
+
+#: src/options/options_panel.cpp:602
+msgid "Keyboard and controller buttons, rumble, turbo, fast forward and shortcuts."
+msgstr "Touches du clavier et boutons de la manette, vibrations, turbo, avance rapide et raccourcis."
+
+#: src/options/options_panel.cpp:603
+msgid "Save states: save and load anywhere."
+msgstr "Sauvegardes d'état : sauvegardez et chargez n'importe où."
+
+#: src/options/options_panel.cpp:604
+msgid "Optional changes to the game."
+msgstr "Modifications facultatives du jeu."
+
+#: src/options/options_panel.cpp:605
+msgid "RetroAchievements sign-in and progress."
+msgstr "Connexion et progression RetroAchievements."
+
+#: src/options/options_panel.cpp:606
+msgid "Your version and new releases."
+msgstr "Votre version et les nouvelles versions."
+
+#: src/options/options_panel.cpp:607
+msgid "Version, credits and licenses."
+msgstr "Version, crédits et licences."
+
+#: src/options/options_panel.cpp:614
+msgid "Game Settings"
+msgstr "Réglages du jeu"
+
+#: src/options/options_panel.cpp:615
+msgid "Display Settings"
+msgstr "Réglages de l'affichage"
+
+#: src/options/options_panel.cpp:616
+msgid "Controls Settings"
+msgstr "Réglages des commandes"
+
+#: src/options/options_panel.cpp:617
+msgid "States Settings"
+msgstr "Sauvegardes d'état"
+
+#: src/options/options_panel.cpp:618
+msgid "Cheats/Mods Settings"
+msgstr "Codes et mods"
+
+#: src/options/options_panel.cpp:619
+msgid "Cheats Settings"
+msgstr "Codes"
+
+#: src/options/options_panel.cpp:620
+msgid "Achievements Settings"
+msgstr "Succès"
+
+#: src/options/options_panel.cpp:621
+msgid "Updates Settings"
+msgstr "Mises à jour"
+
+#: src/options/options_panel.cpp:622
+msgid "About Settings"
+msgstr "À propos"
+
+#: src/options/options_panel.cpp:623
+msgid "{0} Settings"
+msgstr "Réglages : {0}"
+
+#: src/options/options_panel.cpp:634
+msgid "Display"
+msgstr "Affichage"
+
+#: src/options/options_panel.cpp:635
+msgid "Sound"
+msgstr "Son"
+
+#: src/options/options_panel.cpp:636
+msgid "Controls"
+msgstr "Commandes"
+
+#: src/options/options_panel.cpp:886
+msgid "Resume game"
+msgstr "Reprendre la partie"
+
+#: src/options/options_panel.cpp:887
+msgid "Close"
+msgstr "Fermer"
+
+#: src/options/options_panel.cpp:907
+msgid "Quit to launcher"
+msgstr "Retour au lanceur"
+
+#: src/options/options_panel.cpp:915
+msgid "F1 or Esc closes this menu"
+msgstr "F1 ou Échap ferme ce menu"
+
+#: src/update/http.cpp:34
+msgid "Refusing to download from a non-HTTPS address."
+msgstr "Téléchargement refusé depuis une adresse non HTTPS."
+
+#: src/update/http.cpp:58
+msgid "Couldn't reach the update server. Check your internet connection."
+msgstr "Impossible de joindre le serveur de mises à jour. Vérifiez votre connexion Internet."
+
+#: src/update/http.cpp:59
+msgid "The update server took too long to answer."
+msgstr "Le serveur de mises à jour a mis trop de temps à répondre."
+
+#: src/update/http.cpp:60
+msgid "The secure connection to the update server failed."
+msgstr "La connexion sécurisée au serveur de mises à jour a échoué."
+
+#: src/update/http.cpp:63
+msgid "Download failed ({0}, error {1})."
+msgstr "Échec du téléchargement ({0}, erreur {1})."
+
+#: src/update/http.cpp:83
+msgid "Bad download address."
+msgstr "Adresse de téléchargement incorrecte."
+
+#: src/update/http.cpp:126
+msgid "The update server answered with HTTP {0}."
+msgstr "Le serveur de mises à jour a répondu avec le code HTTP {0}."
+
+#: src/update/http.cpp:138
+msgid "Couldn't write the download to disk."
+msgstr "Impossible d'écrire le téléchargement sur le disque."
+
+#: src/update/http.cpp:145
+msgid "Cancelled."
+msgstr "Annulé."
+
+#: src/update/http.cpp:194
+msgid "Downloading updates needs the curl command, which wasn't found."
+msgstr "Le téléchargement des mises à jour nécessite la commande curl, introuvable."
+
+#: src/update/http.cpp:243
+msgid "Download failed (curl {0})."
+msgstr "Échec du téléchargement (curl {0})."
+
+#: src/update/http.cpp:243
+msgid "Download failed (curl {0}): {1}"
+msgstr "Échec du téléchargement (curl {0}) : {1}"
+
+#: src/update/update_core.cpp:262
+msgid "The update server sent a reply MetroZero couldn't read."
+msgstr "Le serveur de mises à jour a envoyé une réponse que MetroZero n'a pas pu lire."
+
+#: src/update/update_core.cpp:274
+msgid "No releases have been published yet."
+msgstr "Aucune version n'a encore été publiée."
+
+#: src/update/update_core.cpp:275
+msgid "The update server's reply had no version in it."
+msgstr "La réponse du serveur de mises à jour ne contenait pas de version."
+
+#: src/update/update_core.cpp:276
+msgid "The update server said: {0}"
+msgstr "Le serveur de mises à jour a répondu : {0}"
+
+#: src/update/update_core.cpp:416
+msgid "Couldn't open the downloaded update."
+msgstr "Impossible d'ouvrir la mise à jour téléchargée."
+
+#: src/update/update_core.cpp:419
+msgid "The downloaded update is not a valid zip file."
+msgstr "La mise à jour téléchargée n'est pas un fichier zip valide."
+
+#: src/update/update_core.cpp:428
+msgid "Couldn't create a folder for the update: {0}"
+msgstr "Impossible de créer un dossier pour la mise à jour : {0}"
+
+#: src/update/update_core.cpp:430
+msgid "The update's zip file is damaged."
+msgstr "Le fichier zip de la mise à jour est endommagé."
+
+#: src/update/update_core.cpp:439
+msgid "The update's zip file uses a format MetroZero doesn't support (zip64)."
+msgstr "Le fichier zip de la mise à jour utilise un format que MetroZero ne gère pas (zip64)."
+
+#: src/update/update_core.cpp:444
+msgid "The update contains an unsafe file name: {0}"
+msgstr "La mise à jour contient un nom de fichier dangereux : {0}"
+
+#: src/update/update_core.cpp:453
+msgid "The update's zip file is cut short."
+msgstr "Le fichier zip de la mise à jour est incomplet."
+
+#: src/update/update_core.cpp:462
+msgid "Couldn't unpack the update."
+msgstr "Impossible de décompresser la mise à jour."
+
+#: src/update/update_core.cpp:470
+msgid "Couldn't unpack {0} from the update."
+msgstr "Impossible d'extraire {0} de la mise à jour."
+
+#: src/update/update_core.cpp:472
+msgid "This build of MetroZero can't unpack zip updates."
+msgstr "Cette version de MetroZero ne peut pas décompresser les mises à jour zip."
+
+#: src/update/update_core.cpp:475
+msgid "The update's zip file uses an unsupported compression method."
+msgstr "Le fichier zip de la mise à jour utilise une compression non prise en charge."
+
+#: src/update/update_core.cpp:477
+msgid "The update's zip file is damaged ({0})."
+msgstr "Le fichier zip de la mise à jour est endommagé ({0})."
+
+#: src/update/update_core.cpp:480
+msgid "Couldn't write {0}."
+msgstr "Impossible d'écrire {0}."
+
+#: src/update/update_ui.cpp:77
+msgid "Not checked yet."
+msgstr "Pas encore vérifié."
+
+#: src/update/update_ui.cpp:78
+msgid "Checking for updates..."
+msgstr "Recherche de mises à jour..."
+
+#: src/update/update_ui.cpp:80
+msgid "You have the latest version ({0})."
+msgstr "Vous avez la dernière version ({0})."
+
+#: src/update/update_ui.cpp:83
+msgid "MetroZero {0} is available. You have {1}."
+msgstr "MetroZero {0} est disponible. Vous avez la {1}."
+
+#: src/update/update_ui.cpp:86
+msgid "Downloading MetroZero {0}..."
+msgstr "Téléchargement de MetroZero {0}..."
+
+#: src/update/update_ui.cpp:88
+msgid "{0} of {1}"
+msgstr "{0} sur {1}"
+
+#: src/update/update_ui.cpp:94
+msgid "Checking the download..."
+msgstr "Vérification du téléchargement..."
+
+#: src/update/update_ui.cpp:96
+msgid "MetroZero {0} is downloaded and verified."
+msgstr "MetroZero {0} est téléchargé et vérifié."
+
+#: src/update/update_ui.cpp:97
+msgid "MetroZero saves your game, then restarts as the new version. Saves, save states and settings are kept."
+msgstr "MetroZero sauvegarde votre partie, puis redémarre avec la nouvelle version. Sauvegardes, sauvegardes d'état et réglages sont conservés."
+
+#: src/update/update_ui.cpp:102
+msgid "Couldn't check for updates right now."
+msgstr "Impossible de rechercher les mises à jour pour le moment."
+
+#: src/update/update_ui.cpp:104
+msgid "The update failed."
+msgstr "La mise à jour a échoué."
+
+#: src/update/update_ui.cpp:116
+msgid "Download and install"
+msgstr "Télécharger et installer"
+
+#: src/update/update_ui.cpp:122
+msgid "View on GitHub"
+msgstr "Voir sur GitHub"
+
+#: src/update/update_ui.cpp:122
+msgid "Open the download page"
+msgstr "Ouvrir la page de téléchargement"
+
+#: src/update/update_ui.cpp:125
+msgid "Skip this version"
+msgstr "Ignorer cette version"
+
+#: src/update/update_ui.cpp:129
+msgid "(skipped: you won't be reminded about {0})"
+msgstr "(ignorée : aucun rappel pour la {0})"
+
+#: src/update/update_ui.cpp:133
+msgid "Restart and update"
+msgstr "Redémarrer et mettre à jour"
+
+#: src/update/update_ui.cpp:139
+msgid "Couldn't install the update: {0} Nothing was changed."
+msgstr "Impossible d'installer la mise à jour : {0} Rien n'a été modifié."
+
+#: src/update/update_ui.cpp:156
+msgid "What's new in {0}"
+msgstr "Nouveautés de la {0}"
+
+#: src/update/update_ui.cpp:175
+msgid "Update available"
+msgstr "Mise à jour disponible"
+
+#: src/update/update_ui.cpp:175
+msgid "MetroZero {0} is out. Open Settings (F1), Updates tab."
+msgstr "MetroZero {0} est sorti. Ouvrez les Réglages (F1), onglet Mises à jour."
+
+#: src/update/update_ui.cpp:180
+msgid "Version"
+msgstr "Version"
+
+#: src/update/update_ui.cpp:185
+msgid "Check for updates"
+msgstr "Rechercher des mises à jour"
+
+#: src/update/update_ui.cpp:192
+msgid "Automatic checks"
+msgstr "Vérifications automatiques"
+
+#: src/update/update_ui.cpp:194
+msgid "Check for updates when MetroZero opens"
+msgstr "Rechercher des mises à jour à l'ouverture de MetroZero"
+
+#: src/update/update_ui.cpp:196
+msgid "MetroZero asks GitHub whether a newer version is out. Nothing about you, your game or your saves is sent, and nothing installs without your OK."
+msgstr "MetroZero demande à GitHub si une version plus récente existe. Rien sur vous, votre jeu ou vos sauvegardes n'est envoyé, et rien ne s'installe sans votre accord."
+
+#: src/update/update_ui.cpp:208
+msgid "MetroZero {0} is ready to install"
+msgstr "MetroZero {0} est prêt à être installé"
+
+#: src/update/update_ui.cpp:209
+msgid "MetroZero {0} is available"
+msgstr "MetroZero {0} est disponible"
+
+#: src/update/update_ui.cpp:210
+msgid "Install..."
+msgstr "Installer..."
+
+#: src/update/update_ui.cpp:210
+msgid "Update..."
+msgstr "Mettre à jour..."
+
+#: src/update/update_ui.cpp:221
+msgid "Update MetroZero"
+msgstr "Mettre à jour MetroZero"
+
+#: src/update/updater.cpp:98
+msgid "This copy of MetroZero isn't an app bundle, so it can't update itself."
+msgstr "Cette copie de MetroZero n'est pas une app empaquetée : elle ne peut pas se mettre à jour."
+
+#: src/update/updater.cpp:103
+msgid "macOS is running MetroZero from a temporary location. Move MetroZero to your Applications folder, open it from there, and it can update itself."
+msgstr "macOS exécute MetroZero depuis un emplacement temporaire. Placez MetroZero dans votre dossier Applications et ouvrez-le depuis là pour qu'il puisse se mettre à jour."
+
+#: src/update/updater.cpp:112
+msgid "MetroZero is running from the disk image. Drag it to Applications to get automatic updates."
+msgstr "MetroZero s'exécute depuis l'image disque. Glissez-le dans Applications pour avoir les mises à jour automatiques."
+
+#: src/update/updater.cpp:113
+msgid "MetroZero can't write to {0}, so it can't update itself there."
+msgstr "MetroZero ne peut pas écrire dans {0} : il ne peut donc pas s'y mettre à jour."
+
+#: src/update/updater.cpp:119
+msgid "Couldn't find the MetroZero program on disk."
+msgstr "Impossible de trouver le programme MetroZero sur le disque."
+
+#: src/update/updater.cpp:127
+msgid "MetroZero can't write to its folder ({0}), so it can't update itself there."
+msgstr "MetroZero ne peut pas écrire dans son dossier ({0}) : il ne peut donc pas s'y mettre à jour."
+
+#: src/update/updater.cpp:132
+msgid "There are no MetroZero downloads for this kind of computer yet."
+msgstr "Il n'existe pas encore de téléchargement MetroZero pour ce type d'ordinateur."
+
+#: src/update/updater.cpp:137
+msgid "Only the AppImage version of MetroZero updates itself. Update this copy the way you installed it."
+msgstr "Seule la version AppImage de MetroZero se met à jour toute seule. Mettez à jour cette copie comme vous l'avez installée."
+
+#: src/update/updater.cpp:290
+msgid "Couldn't check for updates right now (GitHub is limiting requests). MetroZero will try again the next time it opens."
+msgstr "Impossible de rechercher les mises à jour pour le moment (GitHub limite les requêtes). MetroZero réessaiera à la prochaine ouverture."
+
+#: src/update/updater.cpp:293
+msgid "Couldn't check for updates right now (GitHub had a problem). Try again later."
+msgstr "Impossible de rechercher les mises à jour pour le moment (problème chez GitHub). Réessayez plus tard."
+
+#: src/update/updater.cpp:305
+msgid "Couldn't understand the version number \"{0}\"."
+msgstr "Numéro de version incompréhensible : \"{0}\"."
+
+#: src/update/updater.cpp:332
+msgid "This release has no download for your computer."
+msgstr "Cette version n'a pas de téléchargement pour votre ordinateur."
+
+#: src/update/updater.cpp:333
+msgid "This release has no checksum file, so it can't be installed automatically."
+msgstr "Cette version n'a pas de fichier de somme de contrôle : elle ne peut pas être installée automatiquement."
+
+#: src/update/updater.cpp:334
+msgid "This release's download is hosted somewhere unexpected, so it won't be installed automatically."
+msgstr "Le téléchargement de cette version est hébergé à un endroit inattendu : il ne sera pas installé automatiquement."
+
+#: src/update/updater.cpp:366
+msgid "Couldn't download the checksums: {0}"
+msgstr "Impossible de télécharger les sommes de contrôle : {0}"
+
+#: src/update/updater.cpp:371
+msgid "The release's checksum file doesn't list {0}, so it won't be installed."
+msgstr "Le fichier de sommes de contrôle de la version ne mentionne pas {0} : il ne sera pas installé."
+
+#: src/update/updater.cpp:402
+msgid "The download didn't match the release's SHA-256 checksum, so it was thrown away. Nothing was changed. Try again later."
+msgstr "Le téléchargement ne correspond pas à la somme SHA-256 de la version : il a été supprimé. Rien n'a été modifié. Réessayez plus tard."
+
+#: src/update/updater.cpp:414
+msgid "Couldn't open the downloaded disk image."
+msgstr "Impossible d'ouvrir l'image disque téléchargée."
+
+#: src/update/updater.cpp:433
+msgid "The downloaded disk image doesn't contain MetroZero."
+msgstr "L'image disque téléchargée ne contient pas MetroZero."
+
+#: src/update/updater.cpp:438
+msgid "Couldn't copy the new version next to the current one."
+msgstr "Impossible de copier la nouvelle version à côté de l'actuelle."
+
+#: src/update/updater.cpp:450
+msgid "The download isn't a Windows program."
+msgstr "Le téléchargement n'est pas un programme Windows."
+
+#: src/update/updater.cpp:464
+msgid "The download isn't an AppImage."
+msgstr "Le téléchargement n'est pas un AppImage."
+
+#: src/update/updater.cpp:470
+msgid "Couldn't make the new AppImage executable."
+msgstr "Impossible de rendre le nouvel AppImage exécutable."
+
+#: src/update/updater.cpp:491
+msgid "The update isn't ready yet."
+msgstr "La mise à jour n'est pas encore prête."
+
+#: src/update/updater.cpp:500
+msgid "Couldn't move the current version aside: {0}"
+msgstr "Impossible de déplacer la version actuelle : {0}"
+
+#: src/update/updater.cpp:505
+msgid "Couldn't put the new version in place: {0}"
+msgstr "Impossible de mettre la nouvelle version en place : {0}"
+
+#: src/update/updater.cpp:523
+msgid "Couldn't replace the AppImage: {0}"
+msgstr "Impossible de remplacer l'AppImage : {0}"

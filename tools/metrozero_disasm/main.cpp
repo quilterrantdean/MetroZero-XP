@@ -767,8 +767,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     if (!loaded.rom.hash_matches) {
-        std::cerr << "error: ROM SHA-1 " << loaded.rom.sha1 << " does not match the expected dump "
-                  << (*metrozero::kExpectedSha1 ? metrozero::kExpectedSha1 : metrozero::game::kGameCode) << "\n";
+        std::cerr << "error: ROM SHA-1 " << loaded.rom.sha1 << " is not a supported dump (see src/game.h)\n";
         return 1;
     }
     const auto& rom = loaded.rom.data;

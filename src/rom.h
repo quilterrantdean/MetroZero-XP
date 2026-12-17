@@ -8,8 +8,7 @@
 
 namespace metrozero {
 
-// Fingerprint of the supported dump (see game.h). The ROM itself is never shipped.
-inline constexpr const char* kExpectedSha1 = game::kExpectedSha1;
+// The supported dumps are listed in game.h (game::kReleases). The ROM itself is never shipped.
 inline constexpr std::size_t kExpectedSize = game::kRomSize;
 
 struct RomHeader {
@@ -26,14 +25,13 @@ struct Rom {
     RomHeader header;
     std::string sha1;
     bool hash_matches = false;
-    // True when hash_matches was decided by the header only, because game::kExpectedSha1 is
-    // not pinned yet. Shown to the user so an unverified dump is never reported as verified.
-    bool header_only = false;
+    // The release the file is (or was cleaned up into) when hash_matches, else nullptr.
+    const game::Release* release = nullptr;
     // What load_rom changed to turn the file into the supported dump, for the user ("Removed a
     // 512-byte copier header"). Empty when the file was already the exact dump.
     std::string fixes;
     // SHA-1 of the file as read, before any fixes. sha1 above is always the cleaned-up data, so
-    // saves and the stored ROM choice stay keyed to the one supported dump.
+    // saves and the stored ROM choice stay keyed to the supported dump of that release.
     std::string file_sha1;
     // Set when the file is a different version of the game ("the European release").
     std::string other_release;
@@ -60,12 +58,13 @@ struct DumpFix {
 DumpFix normalize_dump(const std::vector<std::uint8_t>& raw, const std::string& expected_sha1,
                        std::size_t expected_size, const std::uint8_t (&canonical_header)[32]);
 
-// The 32 header bytes at 0xA0 of the supported dump, built from game.h.
-void canonical_header(std::uint8_t (&out)[32]);
+// The 32 header bytes at 0xA0 of a release's supported dump, built from game.h.
+void canonical_header(const game::Release& release, std::uint8_t (&out)[32]);
 
 // Reads the file, parses the GBA cartridge header and hashes it.
 // ok is true only when the file is a valid GBA ROM; check rom.hash_matches
-// to know whether it is (or was cleaned up into) the exact dump this project targets.
+// to know whether it is (or was cleaned up into) the exact dump of one of the supported releases,
+// and rom.release for which one.
 RomLoadResult load_rom(const std::filesystem::path& path);
 
 // Looks for a ROM next to the executable, in the working directory and in ./rom.

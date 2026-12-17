@@ -26,9 +26,8 @@ struct NormalizedSave {
 // with a clear message. `filename` is only used to recognize the format (extension).
 NormalizedSave normalize_save(const std::vector<std::uint8_t>& file, const std::string& filename);
 
-// True if the SRAM holds the header this game writes on first boot (game::kSaveHeader at
-// game::kSaveHeaderOffset).
-// Always true while game::kSaveHeader is empty.
+// True if the SRAM holds the header this game writes on first boot (a release's save_header at
+// game::kSaveHeaderOffset, any release: the save layout is the same in all of them).
 bool has_game_header(const std::vector<std::uint8_t>& sram);
 
 // Copies `save` to <backups>/<stem>-YYYYmmdd-HHMMSS.sav and keeps the newest `keep` backups for

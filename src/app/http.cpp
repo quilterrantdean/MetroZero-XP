@@ -19,7 +19,11 @@
 #include <dlfcn.h>
 #endif
 
+#include "app/i18n.h"
+
 namespace metrozero::http {
+using i18n::tr;
+using i18n::trf;
 namespace {
 
 struct Job {
@@ -144,7 +148,7 @@ void perform(Job& job, const std::string& agent) {
     parts.lpszExtraInfo = extra;
     parts.dwExtraInfoLength = DWORD(std::size(extra));
     if (!WinHttpCrackUrl(url.c_str(), 0, 0, &parts)) {
-        r.error = "Bad URL";
+        r.error = tr("Bad URL");
         return;
     }
     std::wstring object = std::wstring(path) + extra;
@@ -182,7 +186,7 @@ void perform(Job& job, const std::string& agent) {
             r.body.resize(at + got);
         }
     } else {
-        r.error = "Could not reach the server (WinHTTP error " + std::to_string(GetLastError()) + ")";
+        r.error = trf("Could not reach the server (WinHTTP error {0})", std::to_string(GetLastError()));
     }
     if (req) WinHttpCloseHandle(req);
     if (connect) WinHttpCloseHandle(connect);
@@ -255,7 +259,7 @@ void perform(Job& job, const std::string& agent) {
     Response& r = job.response;
     CURL* h = c.easy_init();
     if (!h) {
-        r.error = "Could not start a network request";
+        r.error = tr("Could not start a network request");
         return;
     }
     curl_slist* headers = nullptr;
@@ -283,7 +287,7 @@ void perform(Job& job, const std::string& agent) {
         c.easy_getinfo(h, kInfoResponseCode, &code);
         r.status = int(code);
     } else {
-        r.error = std::string("Could not reach the server (") + c.easy_strerror(rc) + ")";
+        r.error = trf("Could not reach the server ({0})", c.easy_strerror(rc));
         r.body.clear();
     }
     if (headers) c.slist_free_all(headers);
@@ -324,7 +328,7 @@ void request(std::string url, std::string post_data, std::string content_type, C
     State& s = state();
     Job job{std::move(url), std::move(post_data), std::move(content_type), std::move(done), {}};
     if (!backend_ready()) {  // still answered through pump(), never re-entrantly
-        job.response.error = "No network library was found on this system";
+        job.response.error = tr("No network library was found on this system");
         std::lock_guard<std::mutex> lock(s.mutex);
         ++s.pending;
         s.finished.push_back(std::move(job));

@@ -3,6 +3,7 @@
 #include <cstring>
 #include <filesystem>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "app/save_import.h"
@@ -19,10 +20,11 @@ int failures = 0;
 
 using Buf = std::vector<std::uint8_t>;
 
-Buf fake_sram() {
+constexpr std::string_view kSaveHeader = metrozero::game::kReleases[0].save_header;
+
+Buf fake_sram(std::string_view header = kSaveHeader) {
     Buf b(metrozero::kSramSize, 0xFF);
-    std::memcpy(b.data() + metrozero::game::kSaveHeaderOffset, metrozero::game::kSaveHeader.data(),
-                metrozero::game::kSaveHeader.size());
+    std::memcpy(b.data() + metrozero::game::kSaveHeaderOffset, header.data(), header.size());
     b[0x40] = 0x01;  // some non-blank data even while the header is not set
     for (int i = 0; i < 116; ++i) b[0x200 + i] = std::uint8_t(i * 7);
     return b;
@@ -89,9 +91,11 @@ int main() {
         CHECK(!normalize_save(Buf(), "x.sav").ok);
     }
     {  // Zero Mission's save signature: the version string after the options block's checksum
-        using metrozero::game::kSaveHeader;
         using metrozero::game::kSaveHeaderOffset;
         CHECK(kSaveHeader == "ZeroMissionUSAver005");
+        // The European and Japanese (and Chinese) releases write their own version string.
+        CHECK(metrozero::has_game_header(fake_sram("ZeroMissionEURver005")));
+        CHECK(metrozero::has_game_header(fake_sram("ZeroMissionJPNver005")));
         Buf ok = fake_sram();
         CHECK(metrozero::has_game_header(ok));
         CHECK(normalize_save(ok, "x.sav").ok);

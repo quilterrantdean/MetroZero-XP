@@ -15,6 +15,7 @@
 #include "update/fork_install.h"
 #include "update/fork_helper.h"
 #include "update/sha256.h"
+#include "app/i18n.h"
 #include "update/update_core.h"
 
 #if defined(__APPLE__)
@@ -31,6 +32,8 @@
 
 namespace metrozero::update {
 namespace fs = std::filesystem;
+using i18n::tr;
+using i18n::trf;
 
 namespace {
 
@@ -85,7 +88,7 @@ Plan make_plan() {
 #if defined(_WIN32)
     p.target = running_executable();
     if (p.target.empty()) {
-        p.reason = "Couldn't find the running executable.";
+        p.reason = tr("Couldn't find the running executable.");
         return p;
     }
     p.dir = p.target.parent_path();
@@ -94,13 +97,13 @@ Plan make_plan() {
     const fs::path probe = p.dir / (".metrozero-write-test-" + std::to_string(SDL_GetTicksNS()));
     std::error_code ec;
     if (!fs::create_directory(probe, ec) || ec) {
-        p.reason = "MetroZero can't write to its folder, so it can't install updates there.";
+        p.reason = tr("MetroZero can't write to its folder, so it can't install updates there.");
         return p;
     }
     fs::remove(probe, ec);
     p.ok = true;
 #else
-    p.reason = "This fork publishes Windows XP x86 builds only.";
+    p.reason = tr("This fork publishes Windows XP x86 builds only.");
 #endif
     return p;
 }
@@ -238,15 +241,15 @@ void Updater::check(bool manual) {
                 s->update([](Status& st) {
                     st.state = State::UpToDate;
                     st.latest.clear();
-                    st.message = "No releases have been published yet.";
+                    st.message = tr("No releases have been published yet.");
                 });
                 return;
             }
             if (http_status == 403 || http_status == 429)
-                err = "Couldn't check for updates right now (GitHub is limiting requests). "
-                      "MetroZero will try again the next time it opens.";
+                err = tr("Couldn't check for updates right now (GitHub is limiting requests). "
+                         "MetroZero will try again the next time it opens.");
             else if (http_status >= 500)
-                err = "Couldn't check for updates right now (GitHub had a problem). Try again later.";
+                err = tr("Couldn't check for updates right now (GitHub had a problem). Try again later.");
             s->fail(err);
             return;
         }
@@ -258,7 +261,7 @@ void Updater::check(bool manual) {
         auto latest = parse_fork_version(rel->tag);
         auto current = parse_fork_version(s->status.current);
         if (!latest || !current) {
-            s->fail("Couldn't understand the version number \"" + rel->tag + "\".");
+            s->fail(trf("Couldn't understand the version number \"{0}\".", rel->tag));
             return;
         }
         bool newer = !rel->draft && !rel->prerelease && compare_versions(*latest, *current) > 0;
@@ -288,10 +291,10 @@ void Updater::check(bool manual) {
             st.progress = -1;
             st.message.clear();
             st.state = newer ? State::Available : State::UpToDate;
-            if (newer && !asset) st.message = "This release has no download for your computer.";
-            else if (newer && !sums) st.message = "This release has no checksum file, so it can't be installed automatically.";
-            else if (newer && !ca) st.message = "This release has no certificate bundle, so it cannot be installed automatically.";
-            else if (newer && !bad_url.empty()) st.message = "This release's download is hosted somewhere unexpected, so it won't be installed automatically.";
+            if (newer && !asset) st.message = tr("This release has no download for your computer.");
+            else if (newer && !sums) st.message = tr("This release has no checksum file, so it can't be installed automatically.");
+            else if (newer && !ca) st.message = tr("This release has no certificate bundle, so it cannot be installed automatically.");
+            else if (newer && !bad_url.empty()) st.message = tr("This release's download is hosted somewhere unexpected, so it won't be installed automatically.");
         });
     });
 }
@@ -329,13 +332,13 @@ void Updater::download() {
         });
         std::string err, sums;
         if (!http_get(sums_url, &sums, s->http(), &err)) {
-            s->fail("Couldn't download the checksums: " + err);
+            s->fail(trf("Couldn't download the checksums: {0}", err));
             return;
         }
         std::string expected = checksum_for(sums, asset_name);
         const std::string expected_ca = checksum_for(sums, "cacert.pem");
         if (expected.empty() || expected_ca.empty()) {
-            s->fail("The release must list checksums for both the XP executable and cacert.pem.");
+            s->fail(tr("The release must list checksums for both the XP executable and cacert.pem."));
             return;
         }
 
@@ -366,8 +369,8 @@ void Updater::download() {
         std::string got = sha256_file_hex(file);
         if ((size && !ec && file_size != size) || got != expected || (!digest.empty() && got != digest)) {
             fs::remove(file, ec);
-            s->fail("The download didn't match the release's SHA-256 checksum, so it was thrown away. "
-                    "Nothing was changed. Try again later.");
+            s->fail(tr("The download didn't match the release's SHA-256 checksum, so it was thrown away. "
+                       "Nothing was changed. Try again later."));
             return;
         }
 
@@ -378,7 +381,7 @@ void Updater::download() {
         if (run_command({"/usr/bin/hdiutil", "attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint",
                          mnt.string(), file.string()},
                         &out) != 0) {
-            s->fail("Couldn't open the downloaded disk image.");
+            s->fail(tr("Couldn't open the downloaded disk image."));
             return;
         }
         fs::path app;
@@ -397,12 +400,12 @@ void Updater::download() {
         run_command({"/usr/bin/hdiutil", "detach", mnt.string(), "-force"}, &out);
         fs::remove_all(work, ec);
         if (app.empty()) {
-            s->fail("The downloaded disk image doesn't contain MetroZero.");
+            s->fail(tr("The downloaded disk image doesn't contain MetroZero."));
             return;
         }
         if (!copied || !fs::exists(plan.stage / "Contents" / "MacOS", ec)) {
             fs::remove_all(plan.stage, ec);
-            s->fail("Couldn't copy the new version next to the current one.");
+            s->fail(tr("Couldn't copy the new version next to the current one."));
             return;
         }
 #elif defined(_WIN32)
@@ -416,13 +419,13 @@ void Updater::download() {
         if (!http_download(ca_url, ca_stage, s->http(), &err)) {
             fs::remove(file, ec);
             fs::remove(ca_stage, ec);
-            s->fail("Couldn't download the certificate bundle: " + err);
+            s->fail(trf("Couldn't download the certificate bundle: {0}", err));
             return;
         }
         if (sha256_file_hex(ca_stage) != expected_ca || fs::file_size(ca_stage, ec) == 0 || ec) {
             fs::remove(file, ec);
             fs::remove(ca_stage, ec);
-            s->fail("The certificate bundle did not match its SHA-256 checksum. Nothing was installed.");
+            s->fail(tr("The certificate bundle did not match its SHA-256 checksum. Nothing was installed."));
             return;
         }
         fs::remove_all(work, ec);
@@ -435,13 +438,13 @@ void Updater::download() {
             if (!f || head[0] != 0x7f || head[1] != 'E' || head[2] != 'L' || head[3] != 'F' || head[8] != 'A' ||
                 head[9] != 'I' || head[10] != 2) {
                 fs::remove(file, ec);
-                s->fail("The download isn't an AppImage.");
+                s->fail(tr("The download isn't an AppImage."));
                 return;
             }
         }
         if (chmod(file.c_str(), 0755) != 0) {
             fs::remove(file, ec);
-            s->fail("Couldn't make the new AppImage executable.");
+            s->fail(tr("Couldn't make the new AppImage executable."));
             return;
         }
         fs::remove_all(work, ec);
@@ -470,27 +473,27 @@ bool Updater::install(std::string* error, bool restart) {
         std::lock_guard<std::mutex> lock(s_->mutex);
         exe_hash = s_->verified_exe_sha256;
         ca_hash = s_->verified_ca_sha256;
-        if (s_->status.state != State::Ready) return fail("The update isn't ready yet.");
+        if (s_->status.state != State::Ready) return fail(tr("The update isn't ready yet."));
         plan = s_->plan;
     }
-    if (busy()) return fail("The update isn't ready yet.");
+    if (busy()) return fail(tr("The update isn't ready yet."));
     std::error_code ec;
 #if defined(__APPLE__)
     fs::path old = plan.dir / ".MetroZero-old.app";
     fs::remove_all(old, ec);
     fs::rename(plan.target, old, ec);
-    if (ec) return fail("Couldn't move the current version aside: " + ec.message());
+    if (ec) return fail(trf("Couldn't move the current version aside: {0}", ec.message()));
     fs::rename(plan.stage, plan.target, ec);
     if (ec) {
         std::error_code ec2;
         fs::rename(old, plan.target, ec2);
-        return fail("Couldn't put the new version in place: " + ec.message());
+        return fail(trf("Couldn't put the new version in place: {0}", ec.message()));
     }
 #elif defined(_WIN32)
     if (!schedule_xp_update(plan.target, exe_hash, ca_hash, restart, error)) return false;
 #else
     fs::rename(plan.stage, plan.target, ec);
-    if (ec) return fail("Couldn't replace the AppImage: " + ec.message());
+    if (ec) return fail(trf("Couldn't replace the AppImage: {0}", ec.message()));
 #endif
     (void)restart;
     installed_ = true;

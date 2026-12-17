@@ -1,11 +1,13 @@
 // Redux Mode: ROM tweaks apply and revert cleanly, refuse a ROM they do not match, and the host
 // tweak (still Morph Ball) changes only what it should. No ROM needed; set METROZERO_ROM to a
-// Metroid: Zero Mission (USA) dump to also check that every tweak matches it.
+// Metroid: Zero Mission dump (any supported release; several separated by ':') to also check
+// that every tweak matches it.
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
 #include <iterator>
+#include <string>
 #include <vector>
 
 #include "app/redux.h"
@@ -21,7 +23,7 @@ std::vector<std::uint8_t> fake_rom() {
     std::vector<std::uint8_t> rom(8u << 20, 0xAA);
     for (const auto& t : redux::kTweaks)
         for (const auto& p : t.patches)
-            for (std::size_t i = 0; i < p.size; ++i) rom[p.address - 0x08000000u + i] = p.original[i];
+            for (std::size_t i = 0; i < p.size; ++i) rom[p.address[0] - 0x08000000u + i] = p.original[i];
     return rom;
 }
 
@@ -38,7 +40,7 @@ int main() {
         CHECK((t.kind == redux::Kind::Rom) == !t.patches.empty());
         for (const auto& p : t.patches) {
             CHECK(p.size > 0 && p.size <= 8);
-            CHECK(p.address >= 0x08000000u && p.address + p.size <= 0x08800000u);
+            for (std::uint32_t a : p.address) CHECK(a >= 0x08000000u && a + p.size <= 0x08800000u);
             bool differs = false;
             for (std::size_t k = 0; k < p.size; ++k) differs |= p.original[k] != p.replacement[k];
             CHECK(differs);
@@ -59,7 +61,7 @@ int main() {
     CHECK(rom != clean);
     CHECK(!redux::sync(rom, all, ok));  // already applied
     for (const auto& t : redux::kTweaks)
-        for (const auto& p : t.patches) CHECK(rom[p.address - 0x08000000u] == p.replacement[0]);
+        for (const auto& p : t.patches) CHECK(rom[p.address[0] - 0x08000000u] == p.replacement[0]);
     CHECK(redux::sync(rom, none, ok));
     CHECK(rom == clean);
 
@@ -75,7 +77,7 @@ int main() {
     // A ROM that does not match is never written.
     auto other = clean;
     const auto& elev = redux::kTweaks[redux::index_of("fast_elevators")];
-    other[elev.patches[0].address - 0x08000000u] ^= 0xFF;
+    other[elev.patches[0].address[0] - 0x08000000u] ^= 0xFF;
     CHECK(!redux::available(other, elev));
     redux::Flags ok_other = ok;
     ok_other[redux::index_of("fast_elevators")] = redux::available(other, elev);
@@ -106,15 +108,23 @@ int main() {
         CHECK(iwram[redux::kSamusAnimFrame] == 1);
     }
 
-    // Optional: every tweak matches a real dump.
-    if (const char* path = std::getenv("METROZERO_ROM")) {
-        std::ifstream in(path, std::ios::binary);
-        std::vector<std::uint8_t> real((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-        CHECK(real.size() == (8u << 20));
-        for (const auto& t : redux::kTweaks) {
-            const bool matches = redux::available(real, t);
-            if (!matches) std::fprintf(stderr, "tweak %s does not match %s\n", t.id, path);
-            CHECK(matches);
+    // Optional: every tweak matches real dumps.
+    if (const char* paths = std::getenv("METROZERO_ROM")) {
+        std::string list = paths;
+        for (std::size_t start = 0; start <= list.size();) {
+            std::size_t end = list.find(':', start);
+            if (end == std::string::npos) end = list.size();
+            const std::string path = list.substr(start, end - start);
+            start = end + 1;
+            if (path.empty()) continue;
+            std::ifstream in(path, std::ios::binary);
+            std::vector<std::uint8_t> real((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+            CHECK(real.size() == (8u << 20));
+            for (const auto& t : redux::kTweaks) {
+                const bool matches = redux::available(real, t);
+                if (!matches) std::fprintf(stderr, "tweak %s does not match %s\n", t.id, path.c_str());
+                CHECK(matches);
+            }
         }
     }
 

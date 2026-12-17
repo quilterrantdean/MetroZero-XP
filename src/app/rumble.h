@@ -37,10 +37,13 @@ inline constexpr bool kDefaultOn = true;
 inline constexpr int kDefaultStrength = 75;
 inline constexpr int kMinStrength = 10;
 // Shown next to the Controller rumble toggle.
+#ifndef N_
+#define N_(text) text  // marks text for translation (see app/i18n.h)
+#endif
 inline constexpr const char* kEventsHelp =
-    "Shakes your controller when Samus is hurt, when the screen shakes (explosions, bosses, "
-    "heavy landings), when a power bomb goes off and, lightly, when she fires a missile. "
-    "Works with controllers that have rumble motors.";
+    N_("Shakes your controller when Samus is hurt, when the screen shakes (explosions, bosses, "
+       "heavy landings), when a power bomb goes off and, lightly, when she fires a missile. "
+       "Works with controllers that have rumble motors.");
 
 // ---- Patterns (the same in every port) ----
 //
