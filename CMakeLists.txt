@@ -343,7 +343,7 @@ if(TARGET SDL3::SDL3)
     if(METROZERO_PACKAGE AND WIN32)
         # Release file: the single self-contained MetroZero.exe (static runtime, SDL, zlib; licenses
         # embedded, see F1 > About and --licenses), copied under its release name.
-        set(metrozero_release_exe "${CMAKE_CURRENT_BINARY_DIR}/MetroZero-${PROJECT_VERSION}-Windows-x64.exe")
+        set(metrozero_release_exe "${CMAKE_CURRENT_BINARY_DIR}/MetroZero-Windows-x64.exe")
         add_custom_target(package_exe
             COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:metrozero>" "${metrozero_release_exe}"
             DEPENDS metrozero

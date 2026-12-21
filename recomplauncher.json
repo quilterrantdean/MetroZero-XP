@@ -4,7 +4,7 @@
   "name": "MetroZero",
   "repo": "sweatyeggs69/MetroZero",
   "start": {
-    "program": ["MetroZero.exe", "usr/bin/metrozero", "metrozero", "AppRun"],
+    "program": ["MetroZero.exe", "MetroZero-Windows-x64.exe", "usr/bin/metrozero", "metrozero", "AppRun"],
     "args": []
   },
   "config": [

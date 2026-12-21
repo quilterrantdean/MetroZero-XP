@@ -108,8 +108,23 @@ int main() {
     CHECK(err == "No releases have been published yet.");
     CHECK(!parse_release_json("<html>rate limited</html>", &err));
     CHECK(!parse_release_json(R"({"tag_name": "v1", )", &err));
-    CHECK(asset_name(Platform::Windows, "1.0.0") == "MetroZero-1.0.0-Windows-x64.exe");
-    CHECK(asset_name(Platform::Other, "1.0.0").empty());
+    CHECK(asset_name(Platform::Windows) == "MetroZero-Windows-x64.exe");
+    CHECK(asset_name(Platform::MacOS) == "MetroZero-macOS.dmg");
+    CHECK(asset_name(Platform::LinuxX64) == "MetroZero-Linux-x64.AppImage");
+    CHECK(asset_name(Platform::Other).empty());
+    // Current releases name files without the version; the plain name wins over a versioned one.
+    {
+        Release plain;
+        plain.tag = "v1.3.0";
+        plain.assets.push_back({"MetroZero-1.3.0-Windows-x64.exe", "https://example.invalid/old", 1, ""});
+        plain.assets.push_back({"MetroZero-Windows-x64.exe", "https://example.invalid/new", 2, ""});
+        plain.assets.push_back({"MetroZero-Linux-x64.AppImage", "https://example.invalid/lin", 3, ""});
+        const Asset* w = pick_asset(plain, Platform::Windows);
+        CHECK(w && w->name == "MetroZero-Windows-x64.exe");
+        const Asset* l = pick_asset(plain, Platform::LinuxX64);
+        CHECK(l && l->name == "MetroZero-Linux-x64.AppImage");
+        CHECK(pick_asset(plain, Platform::MacOS) == nullptr);
+    }
 
     // SHA256SUMS.txt (sha256sum output, plus variations).
     std::string sums =
