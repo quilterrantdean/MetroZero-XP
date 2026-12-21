@@ -3,6 +3,11 @@
 The launcher shows the notes for a new version once, the first time it starts after an update.
 Each release adds a `## X.Y.Z` section at the top. A version with no section shows nothing.
 
+## 1.8.1
+
+- **Simpler download names**: Release files no longer have the version number in their names, so launchers and tools that update the game can always find the latest download.
+- **Quitting closes fully**: The game no longer stays running in the background after you quit.
+
 ## 1.8.0
 
 - **More releases of the game**: The European, Japanese and Chinese (iQue) releases now run, and so does the Russian fan translation. Every feature works with all of them: cheats, Redux Mode, widescreen, Auto Morph Ball, rumble and RetroAchievements (for the releases it knows).
