@@ -5,7 +5,7 @@ if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
     set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Minimum macOS version")
 endif()
 
-project(metrozero LANGUAGES C CXX VERSION 1.8.0)
+project(metrozero LANGUAGES C CXX VERSION 1.8.1)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -414,7 +414,7 @@ if(TARGET SDL3::SDL3)
     if(METROZERO_PACKAGE AND WIN32)
         # Release file: the single self-contained MetroZero.exe (static runtime, SDL, zlib; licenses
         # embedded, see F1 > About and --licenses), copied under its release name.
-        set(metrozero_release_exe "${CMAKE_CURRENT_BINARY_DIR}/MetroZero-${PROJECT_VERSION}-Windows-x64.exe")
+        set(metrozero_release_exe "${CMAKE_CURRENT_BINARY_DIR}/MetroZero-Windows-x64.exe")
         add_custom_target(package_exe
             COMMAND "${CMAKE_COMMAND}" -E copy "$<TARGET_FILE:metrozero>" "${metrozero_release_exe}"
             DEPENDS metrozero
