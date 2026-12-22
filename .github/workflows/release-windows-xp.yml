@@ -10,8 +10,10 @@ name: Release Windows XP (follow upstream)
 #
 # Before building, the workflow syncs the upstream release tag into the branch
 # it runs on (merge + push using GITHUB_TOKEN), so the fork always uses the
-# latest upstream release without any manual sync. Pushes made with
-# GITHUB_TOKEN do not trigger other workflows, so this does not re-run
+# latest upstream release without any manual sync when code merges cleanly.
+# .github/workflows/ is fork-owned: upstream workflow changes are excluded
+# in the merge commit itself; code conflicts still require manual review.
+# Pushes made with GITHUB_TOKEN do not trigger other workflows, so this does not re-run
 # build-windows-xp.yml; that workflow keeps handling ordinary push builds
 # unchanged.
 #
@@ -132,6 +134,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Test fork-owned workflow sync policy
+        run: python3 -B -m unittest discover -s tests -p 'test_sync_upstream.py' -v
+
       - name: Sync upstream release into ${{ github.ref_name }}
         id: sync
         env:
@@ -149,14 +154,13 @@ jobs:
           if git merge-base --is-ancestor "$upstream_sha" HEAD; then
             echo "Fork already contains ${TAG}; no sync needed."
           else
-            if ! git merge --no-edit -m "Merge upstream release ${TAG}" "$upstream_sha"; then
-              git merge --abort || true
-              echo "::error::Merge conflict while syncing ${UPSTREAM}@${TAG} into ${GITHUB_REF_NAME}. Merge upstream manually, resolve the conflicts, then re-run this workflow."
-              exit 1
-            fi
+            # Keep the complete fork-owned workflows tree. The helper stops
+            # before committing, including fast-forwards, and aborts code conflicts.
+            python3 tools/sync_upstream.py "$upstream_sha" \
+              --message "Merge upstream release ${TAG} (preserve fork workflows)"
             echo "Pushing sync merge to ${GITHUB_REF_NAME}..."
             if ! git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
-              echo "::error::Could not push the sync merge to ${GITHUB_REF_NAME} (branch protection?). Allow GitHub Actions to push to this branch, or merge ${UPSTREAM} manually, then re-run this workflow."
+              echo "::error::Could not push the sync merge to ${GITHUB_REF_NAME}. See the preceding git rejection for the exact cause (permissions, branch rules, or a concurrent push). Fork workflows were preserved."
               exit 1
             fi
             echo "Synced ${TAG} into ${GITHUB_REF_NAME}."

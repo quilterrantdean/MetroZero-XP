@@ -33,6 +33,9 @@ jobs:
           rm -rf "$XP_DEPS" "$XP_BUILD"
           mkdir -p "$XP_DEPS" "$XP_BUILD"
 
+      - name: Test fork-owned workflow sync policy
+        run: python3 -B -m unittest discover -s tests -p 'test_sync_upstream.py' -v
+
       - name: Test fork updater logic and translations
         run: |
           cmake -S tests/update-native -B "$RUNNER_TEMP/metrozero-native-tests"
