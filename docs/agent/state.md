@@ -1,6 +1,10 @@
 # State of the branch
 
-Last verified: 2026-11-26 (release runs and build history via `gh`; SDL patch regression tests locally; XP runtime behaviour reported by the owner).
+Last verified: 2026-11-26 (current workflow-sync implementation and local regression tests; run 50935520122 and its supplied raw log inspected).
+
+## Fork-owned workflow sync fix
+
+Current session branch: `arena/cca5ceed-metrozero-xp`, based on main `fce580f`. Owner requested exclusion of upstream workflows after release run 50935520122 merged v1.8.1 locally but its push was rejected for modifying `.github/workflows/build.yml` without Workflows permission. Added `tools/sync_upstream.py`: stop merge before commit (including fast-forwards), restore the fork's entire workflow tree, abort all remaining code conflicts, then create the merge. Existing workflow files are preserved, not removed. Both XP workflows run five offline regression tests. Tests pass, including a separate real v1.8.1 merge in an isolated clone with no workflow diff and upstream ancestry preserved. No main push/release performed. GITHUB_TOKEN push and XP compilation of v1.8.1 are not yet validated. See `upstream-and-releases.md` for details; historical state below is retained as context.
 
 ## Upstream v1.8.0 integration (pre-merge test)
 

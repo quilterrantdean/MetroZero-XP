@@ -8,6 +8,16 @@ Last verified: 2026-11-26.
 - `quilterrantdean/MetroZero-XP` publishes XP builds. `main` is the release branch; `windows-xp-pentium4` is the older line.
 - `release-windows-xp.yml` polls upstream and supports manual dispatch. It syncs the selected upstream release, builds/verifies XP binaries, then publishes a fork release tagged `<upstream-tag>-xp`. `force` replaces an existing release; it does not clear dependency caches.
 
+## Fork-owned workflows during upstream sync
+
+Owner-approved policy: preserve **all of `.github/workflows/` from the fork**, including existing upstream-origin workflows. Upstream additions, edits, deletions and conflicts in that directory are excluded from automated integration; this does not delete existing fork workflows. Code outside that directory follows normal Git merging and unresolved conflicts abort the entire merge.
+
+Release run 50935520122 detected v1.8.1 and merged successfully, but GitHub refused the push because it modified upstream `.github/workflows/build.yml` without Workflows permission. `contents: write` does not grant that permission. The generic branch-protection diagnostic was misleading.
+
+`tools/sync_upstream.py` performs a clean-tree check, then `git merge --no-ff --no-commit`, restores the complete pre-merge workflow tree, rejects remaining conflicts, verifies no staged workflow diff, and creates a two-parent merge commit. `--no-ff` prevents a fast-forward bypassing the restore. No temporary commit carrying changed workflow content is created. The upstream commit remains an ancestor, so subsequent syncs do not repeatedly merge the same release. Fetch, push, permissions and publication stay in the workflow; no new credentials are needed by this design. The push error now points to Git's actual rejection instead of assuming branch protection.
+
+Validation: five offline Git regression tests (workflow modify/add/delete/conflict, fast-forward, missing directory, code-conflict abort, dirty-tree protection) pass. Also tested actual fork base `fce580f` + upstream v1.8.1 (`85a2069`) in an isolated local clone: successful merge, clean tree, upstream ancestry retained, and byte-identical workflow tree. This is a local merge validation, not proof of a successful GITHUB_TOKEN push or XP build; validate the next release run after owner merge. No v1.8.1 integration into the session branch, main push or publication was performed as part of that isolated test.
+
 ## In-application updates (owner-approved 2026-11-26)
 
 **Keep Download and install functional, using this fork's XP binaries, never upstream x64.** The previous manual-download-only implementation misunderstood the request and is superseded.
