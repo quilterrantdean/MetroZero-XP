@@ -359,647 +359,647 @@ msgstr "Licence de la police DM Sans (SIL OFL 1.1)"
 msgid "GNU GPL version 3 (xBRZ, and this build as a whole)"
 msgstr "GNU GPL version 3 (xBRZ, et cette version dans son ensemble)"
 
-#: src/app/app.cpp:442
+#: src/app/app.cpp:446
 msgid "The saved ROM changed since it was chosen. Please choose it again."
 msgstr "La ROM enregistrée a changé depuis qu'elle a été choisie. Choisissez-la à nouveau."
 
-#: src/app/app.cpp:465
+#: src/app/app.cpp:469
 msgid "Game Boy Advance ROM"
 msgstr "ROM Game Boy Advance"
 
-#: src/app/app.cpp:466
+#: src/app/app.cpp:470
 msgid "All files"
 msgstr "Tous les fichiers"
 
-#: src/app/app.cpp:498
+#: src/app/app.cpp:502
 msgid "The BIOS file is not the retail GBA BIOS; using the built-in BIOS."
 msgstr "Ce fichier n'est pas le BIOS GBA officiel ; le BIOS intégré est utilisé."
 
-#: src/app/app.cpp:538
+#: src/app/app.cpp:542
 msgid "F1 or Esc: settings menu"
 msgstr "F1 ou Échap : menu des réglages"
 
-#: src/app/app.cpp:909
+#: src/app/app.cpp:913
 msgid "{0}, native on your computer"
 msgstr "{0}, en natif sur votre ordinateur"
 
-#: src/app/app.cpp:912
+#: src/app/app.cpp:916
 msgid "To play, choose your own copy of the game: a ROM file dumped from your cartridge of {0}. The USA, European, Japanese and Chinese releases and the Russian translation all work."
 msgstr "Pour jouer, choisissez votre propre copie du jeu : un fichier ROM extrait de votre cartouche de {0}. Les versions américaine, européenne, japonaise et chinoise ainsi que la traduction russe fonctionnent toutes."
 
-#: src/app/app.cpp:916
+#: src/app/app.cpp:920
 msgid "MetroZero only remembers where the file is. It never copies, uploads or changes it."
 msgstr "MetroZero retient seulement l'emplacement du fichier. Il ne le copie, ne l'envoie et ne le modifie jamais."
 
-#: src/app/app.cpp:922
+#: src/app/app.cpp:926
 msgid "Choose ROM..."
 msgstr "Choisir la ROM..."
 
-#: src/app/app.cpp:931
+#: src/app/app.cpp:935
 msgid "Quit"
 msgstr "Quitter"
 
-#: src/app/app.cpp:938
+#: src/app/app.cpp:942
 msgid "Controller disconnected"
 msgstr "Manette déconnectée"
 
-#: src/app/app.cpp:939
+#: src/app/app.cpp:943
 msgid "Controller connected: {0}"
 msgstr "Manette connectée : {0}"
 
-#: src/app/app.cpp:952
+#: src/app/app.cpp:956
 msgid "just now"
 msgstr "à l'instant"
 
-#: src/app/app.cpp:953
+#: src/app/app.cpp:957
 msgid "1 minute ago"
 msgstr "il y a 1 minute"
 
-#: src/app/app.cpp:953
+#: src/app/app.cpp:957
 msgid "{0} minutes ago"
 msgstr "il y a {0} minutes"
 
-#: src/app/app.cpp:954
+#: src/app/app.cpp:958
 msgid "1 hour ago"
 msgstr "il y a 1 heure"
 
-#: src/app/app.cpp:954
+#: src/app/app.cpp:958
 msgid "{0} hours ago"
 msgstr "il y a {0} heures"
 
-#: src/app/app.cpp:955
+#: src/app/app.cpp:959
 msgid "1 day ago"
 msgstr "il y a 1 jour"
 
-#: src/app/app.cpp:955
+#: src/app/app.cpp:959
 msgid "{0} days ago"
 msgstr "il y a {0} jours"
 
-#: src/app/app.cpp:963
+#: src/app/app.cpp:967
 msgid "What's new in MetroZero {0}"
 msgstr "Nouveautés de MetroZero {0}"
 
-#: src/app/app.cpp:990
+#: src/app/app.cpp:994
 msgid "VERSION {0}"
 msgstr "VERSION {0}"
 
-#: src/app/app.cpp:1065
+#: src/app/app.cpp:1069
 msgid "Resume"
 msgstr "Reprendre"
 
-#: src/app/app.cpp:1067
+#: src/app/app.cpp:1071
 msgid "Restart"
 msgstr "Recommencer"
 
-#: src/app/app.cpp:1073
+#: src/app/app.cpp:1077
 msgid "Continue"
 msgstr "Continuer"
 
-#: src/app/app.cpp:1076
+#: src/app/app.cpp:1080
 msgid "Play from the title screen"
 msgstr "Jouer depuis l'écran titre"
 
-#: src/app/app.cpp:1079
+#: src/app/app.cpp:1083
 msgid "Play"
 msgstr "Jouer"
 
-#: src/app/app.cpp:1083
+#: src/app/app.cpp:1087
 msgid "Settings"
 msgstr "Réglages"
 
-#: src/app/app.cpp:1114
+#: src/app/app.cpp:1118
 msgid "ROM verified"
 msgstr "ROM vérifiée"
 
-#: src/app/app.cpp:1116
+#: src/app/app.cpp:1120
 msgid "Saved {0}"
 msgstr "Sauvegardé {0}"
 
-#: src/app/app.cpp:1149
+#: src/app/app.cpp:1153
 msgid "Automatic ({0})"
 msgstr "Automatique ({0})"
 
-#: src/app/app.cpp:1214
+#: src/app/app.cpp:1218
 msgid "unbound"
 msgstr "non attribué"
 
-#: src/app/app.cpp:1217
+#: src/app/app.cpp:1221
 msgid "{0} save  {1} new  {2} load  {3}/{4} slot"
 msgstr "{0} sauver  {1} nouvel  {2} charger  {3}/{4} empl."
 
-#: src/app/app.cpp:1220
+#: src/app/app.cpp:1224
 msgid "save {0}; save to new slot {1}; load {2}; previous slot {3}; next slot {4}"
 msgstr "sauvegarder {0} ; nouvel emplacement {1} ; charger {2} ; emplacement précédent {3} ; suivant {4}"
 
-#: src/app/app.cpp:1253
+#: src/app/app.cpp:1257
 msgid "Slot {0} overwritten"
 msgstr "Emplacement {0} remplacé"
 
-#: src/app/app.cpp:1253
+#: src/app/app.cpp:1257
 msgid "State saved to slot {0}"
 msgstr "État sauvegardé dans l'emplacement {0}"
 
-#: src/app/app.cpp:1255
+#: src/app/app.cpp:1259
 msgid "Could not save the state"
 msgstr "Impossible de sauvegarder l'état"
 
-#: src/app/app.cpp:1256
+#: src/app/app.cpp:1260
 msgid "Overwrote {0}."
 msgstr "{0} remplacé."
 
-#: src/app/app.cpp:1256
+#: src/app/app.cpp:1260
 msgid "Saved to {0}."
 msgstr "Sauvegardé dans {0}."
 
-#: src/app/app.cpp:1269
+#: src/app/app.cpp:1273
 msgid "All {0} slots are full. Delete one in the States tab, or save over the current slot."
 msgstr "Les {0} emplacements sont pleins. Supprimez-en un dans l'onglet États, ou sauvegardez sur l'emplacement actuel."
 
-#: src/app/app.cpp:1271
+#: src/app/app.cpp:1275
 msgid "No empty slot"
 msgstr "Aucun emplacement libre"
 
-#: src/app/app.cpp:1298
+#: src/app/app.cpp:1302
 msgid "{0} is empty."
 msgstr "{0} est vide."
 
-#: src/app/app.cpp:1309
+#: src/app/app.cpp:1313
 msgid "Could not load the state"
 msgstr "Impossible de charger l'état"
 
-#: src/app/app.cpp:1318
+#: src/app/app.cpp:1322
 msgid "State loaded from slot {0}"
 msgstr "État chargé depuis l'emplacement {0}"
 
-#: src/app/app.cpp:1319
+#: src/app/app.cpp:1323
 msgid "Loaded {0}."
 msgstr "{0} chargé."
 
-#: src/app/app.cpp:1340
+#: src/app/app.cpp:1344
 msgid "{0}: {1}"
 msgstr "{0} : {1}"
 
-#: src/app/app.cpp:1345
+#: src/app/app.cpp:1349
 msgid "No ROM is chosen yet."
 msgstr "Aucune ROM n'a encore été choisie."
 
-#: src/app/app.cpp:1360
+#: src/app/app.cpp:1364
 msgid "Couldn't auto-load the save state"
 msgstr "Impossible de charger automatiquement la sauvegarde d'état"
 
-#: src/app/app.cpp:1360
+#: src/app/app.cpp:1364
 msgid "Couldn't start the game"
 msgstr "Impossible de lancer le jeu"
 
-#: src/app/app.cpp:1377
+#: src/app/app.cpp:1381
 msgid "Choose your ROM first (Game tab)."
 msgstr "Choisissez d'abord votre ROM (onglet Jeu)."
 
-#: src/app/app.cpp:1380
+#: src/app/app.cpp:1384
 msgid "Shortcuts in game: {0}. Current: {1}. Change them in Controls."
 msgstr "Raccourcis en jeu : {0}. Actuel : {1}. Modifiez-les dans Commandes."
 
-#: src/app/app.cpp:1383
+#: src/app/app.cpp:1387
 msgid "Undo last load"
 msgstr "Annuler le dernier chargement"
 
-#: src/app/app.cpp:1388
+#: src/app/app.cpp:1392
 msgid "Went back to before the last load."
 msgstr "Retour à l'état d'avant le dernier chargement."
 
-#: src/app/app.cpp:1393
+#: src/app/app.cpp:1397
 msgid "Show folder"
 msgstr "Afficher le dossier"
 
-#: src/app/app.cpp:1396
+#: src/app/app.cpp:1400
 msgid "Save to new slot"
 msgstr "Sauver dans un nouvel emplacement"
 
-#: src/app/app.cpp:1400
+#: src/app/app.cpp:1404
 msgid "Overwrite the current slot"
 msgstr "Remplacer l'emplacement actuel"
 
-#: src/app/app.cpp:1400
+#: src/app/app.cpp:1404
 msgid "Save to a new slot each time"
 msgstr "Nouvel emplacement à chaque fois"
 
-#: src/app/app.cpp:1402
+#: src/app/app.cpp:1406
 msgid "Save state shortcut:"
 msgstr "Raccourci de sauvegarde d'état :"
 
-#: src/app/app.cpp:1447
+#: src/app/app.cpp:1451
 msgid "Unusable"
 msgstr "Inutilisable"
 
-#: src/app/app.cpp:1447
+#: src/app/app.cpp:1451
 msgid "Empty"
 msgstr "Vide"
 
-#: src/app/app.cpp:1466
+#: src/app/app.cpp:1470
 msgid "%b %d, %H:%M"
 msgstr "%d/%m, %H:%M"
 
-#: src/app/app.cpp:1467
+#: src/app/app.cpp:1471
 msgid "{0}  |  {1} played"
 msgstr "{0}  |  {1} de jeu"
 
-#: src/app/app.cpp:1469
+#: src/app/app.cpp:1473
 msgid "No state saved yet"
 msgstr "Aucun état sauvegardé"
 
-#: src/app/app.cpp:1477
+#: src/app/app.cpp:1481
 msgid "Save"
 msgstr "Sauver"
 
-#: src/app/app.cpp:1481
+#: src/app/app.cpp:1485
 msgid "Load"
 msgstr "Charger"
 
-#: src/app/app.cpp:1490
+#: src/app/app.cpp:1494
 msgid "Rename..."
 msgstr "Renommer..."
 
-#: src/app/app.cpp:1494
+#: src/app/app.cpp:1498
 msgid "Export..."
 msgstr "Exporter..."
 
-#: src/app/app.cpp:1497
+#: src/app/app.cpp:1501
 msgid "MetroZero save state"
 msgstr "Sauvegarde d'état MetroZero"
 
-#: src/app/app.cpp:1507
+#: src/app/app.cpp:1511
 msgid "Import into this slot..."
 msgstr "Importer dans cet emplacement..."
 
-#: src/app/app.cpp:1520
+#: src/app/app.cpp:1524
 msgid "Delete..."
 msgstr "Supprimer..."
 
-#: src/app/app.cpp:1532
+#: src/app/app.cpp:1536
 msgid "Rename state"
 msgstr "Renommer l'état"
 
-#: src/app/app.cpp:1534
+#: src/app/app.cpp:1538
 msgid "Label for {0}:"
 msgstr "Nom pour {0} :"
 
-#: src/app/app.cpp:1548
+#: src/app/app.cpp:1552
 msgid "Delete state?"
 msgstr "Supprimer l'état ?"
 
-#: src/app/app.cpp:1550
+#: src/app/app.cpp:1554
 msgid "Delete {0}? It is moved to the Trash."
 msgstr "Supprimer {0} ? Il sera placé dans la corbeille."
 
-#: src/app/app.cpp:1551
+#: src/app/app.cpp:1555
 msgid "Delete"
 msgstr "Supprimer"
 
-#: src/app/app.cpp:1554
+#: src/app/app.cpp:1558
 msgid "{0} moved to the Trash."
 msgstr "{0} placé dans la corbeille."
 
-#: src/app/app.cpp:1575
+#: src/app/app.cpp:1579
 msgid "Could not read {0}"
 msgstr "Impossible de lire {0}"
 
-#: src/app/app.cpp:1594
+#: src/app/app.cpp:1598
 msgid "Could not write the save file {0}"
 msgstr "Impossible d'écrire le fichier de sauvegarde {0}"
 
-#: src/app/app.cpp:1604
+#: src/app/app.cpp:1608
 msgid "Imported {0}."
 msgstr "{0} importé."
 
-#: src/app/app.cpp:1605
+#: src/app/app.cpp:1609
 msgid "Imported {0}. The previous save was backed up."
 msgstr "{0} importé. L'ancienne sauvegarde a été copiée."
 
-#: src/app/app.cpp:1606
+#: src/app/app.cpp:1610
 msgid "The game was restarted."
 msgstr "Le jeu a redémarré."
 
-#: src/app/app.cpp:1617
+#: src/app/app.cpp:1621
 msgid "There is no save to export yet. Play the game first."
 msgstr "Il n'y a pas encore de sauvegarde à exporter. Jouez d'abord."
 
-#: src/app/app.cpp:1624
+#: src/app/app.cpp:1628
 msgid "Could not write {0}"
 msgstr "Impossible d'écrire {0}"
 
-#: src/app/app.cpp:1627
+#: src/app/app.cpp:1631
 msgid "Exported to {0} (raw 32 KiB, works in mGBA, VBA-M and RetroArch)."
 msgstr "Exporté vers {0} (32 Kio bruts, compatible mGBA, VBA-M et RetroArch)."
 
-#: src/app/app.cpp:1632
+#: src/app/app.cpp:1636
 msgid "Saves"
 msgstr "Sauvegardes"
 
-#: src/app/app.cpp:1635
+#: src/app/app.cpp:1639
 msgid "Show save folder"
 msgstr "Afficher le dossier des sauvegardes"
 
-#: src/app/app.cpp:1641
+#: src/app/app.cpp:1645
 msgid "Import save..."
 msgstr "Importer une sauvegarde..."
 
-#: src/app/app.cpp:1644
+#: src/app/app.cpp:1648
 msgid "Game saves"
 msgstr "Sauvegardes de jeu"
 
-#: src/app/app.cpp:1654
+#: src/app/app.cpp:1658
 msgid "Export save..."
 msgstr "Exporter la sauvegarde..."
 
-#: src/app/app.cpp:1657
+#: src/app/app.cpp:1661
 msgid "Game save"
 msgstr "Sauvegarde de jeu"
 
-#: src/app/app.cpp:1667
+#: src/app/app.cpp:1671
 msgid "Restore backup..."
 msgstr "Restaurer une copie..."
 
-#: src/app/app.cpp:1670
+#: src/app/app.cpp:1674
 msgid "Imports .sav / .srm battery saves from mGBA, VBA-M, RetroArch and others."
 msgstr "Importe les sauvegardes .sav / .srm de mGBA, VBA-M, RetroArch et d'autres."
 
-#: src/app/app.cpp:1678
+#: src/app/app.cpp:1682
 msgid "Replace your save?"
 msgstr "Remplacer votre sauvegarde ?"
 
-#: src/app/app.cpp:1683
+#: src/app/app.cpp:1687
 msgid "Use {0} as your save?"
 msgstr "Utiliser {0} comme sauvegarde ?"
 
-#: src/app/app.cpp:1685
+#: src/app/app.cpp:1689
 msgid "Your current save is backed up first (the last 10 are kept)."
 msgstr "Votre sauvegarde actuelle est d'abord copiée (les 10 dernières sont gardées)."
 
-#: src/app/app.cpp:1687
+#: src/app/app.cpp:1691
 msgid "Importing restarts the game; unsaved progress is lost."
 msgstr "L'importation redémarre le jeu ; la progression non sauvegardée est perdue."
 
-#: src/app/app.cpp:1691
+#: src/app/app.cpp:1695
 msgid "Replace save"
 msgstr "Remplacer"
 
-#: src/app/app.cpp:1704
+#: src/app/app.cpp:1708
 msgid "Restore a backup"
 msgstr "Restaurer une copie"
 
-#: src/app/app.cpp:1710
+#: src/app/app.cpp:1714
 msgid "No backups yet. One is made every time a save is replaced."
 msgstr "Aucune copie pour l'instant. Une copie est faite à chaque remplacement de sauvegarde."
 
-#: src/app/app.cpp:1723
+#: src/app/app.cpp:1727
 msgid "the backup from {0}"
 msgstr "la copie du {0}"
 
-#: src/app/app.cpp:1723
+#: src/app/app.cpp:1727
 msgid "backup"
 msgstr "copie"
 
-#: src/app/app.cpp:1750
+#: src/app/app.cpp:1754
 msgid "Rewind is turned off (F1 > Controls)"
 msgstr "Le rembobinage est désactivé (F1 > Commandes)"
 
-#: src/app/app.cpp:1751
+#: src/app/app.cpp:1755
 msgid "Rewind is off in RetroAchievements hardcore mode"
 msgstr "Le rembobinage est désactivé en mode hardcore RetroAchievements"
 
-#: src/app/app.cpp:1766
+#: src/app/app.cpp:1770
 msgid "<< Rewind"
 msgstr "<< Rembobinage"
 
-#: src/app/app.cpp:1766
+#: src/app/app.cpp:1770
 msgid "<< Rewind (no older history)"
 msgstr "<< Rembobinage (pas d'historique plus ancien)"
 
-#: src/app/app.cpp:1767
+#: src/app/app.cpp:1771
 msgid ">> Fast forward {0}x"
 msgstr ">> Avance rapide x{0}"
 
-#: src/app/app.cpp:1779
+#: src/app/app.cpp:1783
 msgid "Supplies"
 msgstr "Ressources"
 
-#: src/app/app.cpp:1784
+#: src/app/app.cpp:1788
 msgid "Unlimited health"
 msgstr "Énergie illimitée"
 
-#: src/app/app.cpp:1784
+#: src/app/app.cpp:1788
 msgid "Energy stays full, so damage never drains it."
 msgstr "L'énergie reste pleine : les dégâts ne la font jamais baisser."
 
-#: src/app/app.cpp:1785
+#: src/app/app.cpp:1789
 msgid "Unlimited missiles"
 msgstr "Missiles illimités"
 
-#: src/app/app.cpp:1785
+#: src/app/app.cpp:1789
 msgid "Missiles refill as fast as you fire them. Does not unlock them early."
 msgstr "Les missiles se rechargent aussi vite que vous les tirez. Ne les débloque pas en avance."
 
-#: src/app/app.cpp:1786
+#: src/app/app.cpp:1790
 msgid "Unlimited super missiles"
 msgstr "Super missiles illimités"
 
-#: src/app/app.cpp:1786
+#: src/app/app.cpp:1790
 msgid "Super missiles refill as fast as you fire them. Does not unlock them early."
 msgstr "Les super missiles se rechargent aussi vite que vous les tirez. Ne les débloque pas en avance."
 
-#: src/app/app.cpp:1787
+#: src/app/app.cpp:1791
 msgid "Unlimited power bombs"
 msgstr "Bombes de puissance illimitées"
 
-#: src/app/app.cpp:1787
+#: src/app/app.cpp:1791
 msgid "Power bombs refill after each one. Does not unlock them early."
 msgstr "Les bombes de puissance se rechargent après chaque utilisation. Ne les débloque pas en avance."
 
-#: src/app/app.cpp:1801
+#: src/app/app.cpp:1805
 msgid "Cheats and mods are off while RetroAchievements hardcore mode is on."
 msgstr "Les codes et les mods sont désactivés en mode hardcore RetroAchievements."
 
-#: src/app/app.cpp:1802
+#: src/app/app.cpp:1806
 msgid "Supplies refill up to your current maximum. Cheats stay on until you turn them off."
 msgstr "Les ressources se rechargent jusqu'à votre maximum actuel. Les codes restent actifs jusqu'à ce que vous les désactiviez."
 
-#: src/app/app.cpp:1806
+#: src/app/app.cpp:1810
 msgid "Mods"
 msgstr "Mods"
 
-#: src/app/app.cpp:1810
+#: src/app/app.cpp:1814
 msgid "Auto Morph Ball"
 msgstr "Boule Morphing automatique"
 
-#: src/app/app.cpp:1812
+#: src/app/app.cpp:1816
 msgid "Run into a Morph Ball tunnel and Samus rolls in on her own. Needs the Morph Ball."
 msgstr "Foncez dans un tunnel de Boule Morphing et Samus s'y roule d'elle-même. Nécessite la Boule Morphing."
 
-#: src/app/app.cpp:1828
+#: src/app/app.cpp:1832
 msgid "Redux Mode"
 msgstr "Mode Redux"
 
-#: src/app/app.cpp:1836
+#: src/app/app.cpp:1840
 msgid "Custom"
 msgstr "Personnalisé"
 
-#: src/app/app.cpp:1839
+#: src/app/app.cpp:1843
 msgid "Quality-of-life tweaks for the original game. Change them any time, even mid-game."
 msgstr "Des améliorations de confort pour le jeu original. Modifiables à tout moment, même en pleine partie."
 
-#: src/app/app.cpp:1849
+#: src/app/app.cpp:1853
 msgid "Not available for this ROM."
 msgstr "Non disponible pour cette ROM."
 
-#: src/app/app.cpp:1858
+#: src/app/app.cpp:1862
 msgid "Inspired by Metroid Zero Mission Redux by ShadowOne333 and the community hacks it collects. These are MetroZero's own versions; no Redux files are used."
 msgstr "Inspiré de Metroid Zero Mission Redux par ShadowOne333 et des hacks de la communauté qu'il rassemble. Ce sont des versions propres à MetroZero ; aucun fichier de Redux n'est utilisé."
 
-#: src/app/app.cpp:1867
+#: src/app/app.cpp:1871
 msgid "Game ROM"
 msgstr "ROM du jeu"
 
-#: src/app/app.cpp:1869
+#: src/app/app.cpp:1873
 msgid "{0}, verified"
 msgstr "{0}, vérifiée"
 
-#: src/app/app.cpp:1872
+#: src/app/app.cpp:1876
 msgid "{0} [{1}] rev {2}"
 msgstr "{0} [{1}] rév. {2}"
 
-#: src/app/app.cpp:1879
+#: src/app/app.cpp:1883
 msgid "Your file was a different dump of the same cartridge. {0}."
 msgstr "Votre fichier était un autre dump de la même cartouche. {0}."
 
-#: src/app/app.cpp:1884
+#: src/app/app.cpp:1888
 msgid "No ROM chosen"
 msgstr "Aucune ROM choisie"
 
-#: src/app/app.cpp:1886
+#: src/app/app.cpp:1890
 msgid "Change ROM..."
 msgstr "Changer de ROM..."
 
-#: src/app/app.cpp:1893
+#: src/app/app.cpp:1897
 msgid "Startup"
 msgstr "Démarrage"
 
-#: src/app/app.cpp:1895
+#: src/app/app.cpp:1899
 msgid "Auto-load save state on launch"
 msgstr "Charger la sauvegarde d'état au lancement"
 
-#: src/app/app.cpp:1896
+#: src/app/app.cpp:1900
 msgid "Opening MetroZero goes straight back to where you left off (your most recent save state)."
 msgstr "MetroZero reprend directement là où vous vous étiez arrêté (votre dernière sauvegarde d'état)."
 
-#: src/app/app.cpp:1897
+#: src/app/app.cpp:1901
 msgid "Hold Shift while opening MetroZero to see this menu instead."
 msgstr "Maintenez Maj en ouvrant MetroZero pour afficher ce menu à la place."
 
-#: src/app/app.cpp:1901
+#: src/app/app.cpp:1905
 msgid "BIOS (optional)"
 msgstr "BIOS (facultatif)"
 
-#: src/app/app.cpp:1907
+#: src/app/app.cpp:1911
 msgid "The BIOS file could not be read; using the built-in BIOS."
 msgstr "Le fichier BIOS est illisible ; le BIOS intégré est utilisé."
 
-#: src/app/app.cpp:1910
+#: src/app/app.cpp:1914
 msgid "Built-in BIOS. No file is needed."
 msgstr "BIOS intégré. Aucun fichier n'est nécessaire."
 
-#: src/app/app.cpp:1914
+#: src/app/app.cpp:1918
 msgid "Retail GBA BIOS verified: the Game Boy logo plays when the game starts, and the game runs on this BIOS."
 msgstr "BIOS GBA officiel vérifié : le logo Game Boy s'affiche au démarrage et le jeu utilise ce BIOS."
 
-#: src/app/app.cpp:1919
+#: src/app/app.cpp:1923
 msgid "Use a BIOS file..."
 msgstr "Utiliser un fichier BIOS..."
 
-#: src/app/app.cpp:1919
+#: src/app/app.cpp:1923
 msgid "Use the built-in BIOS"
 msgstr "Utiliser le BIOS intégré"
 
-#: src/app/app.cpp:1924
+#: src/app/app.cpp:1928
 msgid "Takes effect the next time the game starts."
 msgstr "Prend effet au prochain lancement du jeu."
 
-#: src/app/app.cpp:1926
+#: src/app/app.cpp:1930
 msgid "Shortcut"
 msgstr "Raccourci"
 
-#: src/app/app.cpp:1927
+#: src/app/app.cpp:1931
 msgid "A shortcut starts the game directly, skipping the launcher."
 msgstr "Un raccourci lance directement le jeu, sans passer par le lanceur."
 
-#: src/app/app.cpp:1934
+#: src/app/app.cpp:1938
 msgid "Applications"
 msgstr "Applications"
 
-#: src/app/app.cpp:1936
+#: src/app/app.cpp:1940
 msgid "Start menu"
 msgstr "menu Démarrer"
 
-#: src/app/app.cpp:1938
+#: src/app/app.cpp:1942
 msgid "applications menu"
 msgstr "menu des applications"
 
-#: src/app/app.cpp:1949
+#: src/app/app.cpp:1953
 msgid "Desktop"
 msgstr "Bureau"
 
-#: src/app/app.cpp:1951
+#: src/app/app.cpp:1955
 msgid "Update {0} shortcut"
 msgstr "Mettre à jour le raccourci ({0})"
 
-#: src/app/app.cpp:1951
+#: src/app/app.cpp:1955
 msgid "Add to {0}"
 msgstr "Ajouter : {0}"
 
-#: src/app/app.cpp:1962
+#: src/app/app.cpp:1966
 msgid "Remove"
 msgstr "Supprimer"
 
-#: src/app/app.cpp:1962
+#: src/app/app.cpp:1966
 msgid "Remove shortcut"
 msgstr "Supprimer le raccourci"
 
-#: src/app/app.cpp:1973
+#: src/app/app.cpp:1977
 msgid "Replace existing item?"
 msgstr "Remplacer l'élément existant ?"
 
-#: src/app/app.cpp:1978
+#: src/app/app.cpp:1982
 msgid "already exists and was not made by MetroZero."
 msgstr "existe déjà et n'a pas été créé par MetroZero."
 
-#: src/app/app.cpp:1979
+#: src/app/app.cpp:1983
 msgid "Replace it? The existing item is moved to the Trash."
 msgstr "Le remplacer ? L'élément existant sera placé dans la corbeille."
 
-#: src/app/app.cpp:1980
+#: src/app/app.cpp:1984
 msgid "Replace"
 msgstr "Remplacer"
 
-#: src/app/app.cpp:1985
+#: src/app/app.cpp:1989
 msgid "Keep it"
 msgstr "Le garder"
 
-#: src/app/app.cpp:1986
+#: src/app/app.cpp:1990
 msgid "Left the existing item alone."
 msgstr "L'élément existant n'a pas été touché."
 
-#: src/app/app.cpp:2117
+#: src/app/app.cpp:2121
 msgid "Exported {0}."
 msgstr "{0} exporté."
 
-#: src/app/app.cpp:2124
+#: src/app/app.cpp:2128
 msgid "Imported into {0}."
 msgstr "Importé dans {0}."
 
-#: src/app/app.cpp:2133
+#: src/app/app.cpp:2137
 msgid "Could not read that BIOS file."
 msgstr "Impossible de lire ce fichier BIOS."
 
-#: src/app/app.cpp:2135
+#: src/app/app.cpp:2139
 msgid "BIOS set. It is used the next time the game starts."
 msgstr "BIOS défini. Il sera utilisé au prochain lancement du jeu."
 
@@ -1035,75 +1035,75 @@ msgstr "Impossible de joindre le serveur ({0})"
 msgid "No network library was found on this system"
 msgstr "Aucune bibliothèque réseau n'a été trouvée sur ce système"
 
-#: src/app/platform.cpp:87
+#: src/app/platform.cpp:90
 msgid "Windows could not create a shortcut object."
 msgstr "Windows n'a pas pu créer de raccourci."
 
-#: src/app/platform.cpp:104
+#: src/app/platform.cpp:107
 msgid "Could not save {0}"
 msgstr "Impossible d'enregistrer {0}"
 
-#: src/app/platform.cpp:138
+#: src/app/platform.cpp:141
 msgid "The ROM file could not be found:\n{0}"
 msgstr "Fichier ROM introuvable :\n{0}"
 
-#: src/app/platform.cpp:143
+#: src/app/platform.cpp:146
 msgid "That ROM is {0} of {1}.\nMetroZero runs the USA, European, Japanese and Chinese releases (rev 0) and the Russian translation, as exact dumps.\nSHA-1 {2}"
 msgstr "Cette ROM est {0} de {1}.\nMetroZero fait tourner les versions américaine, européenne, japonaise et chinoise (rév. 0) et la traduction russe, en dumps exacts.\nSHA-1 {2}"
 
-#: src/app/platform.cpp:149
+#: src/app/platform.cpp:152
 msgid "That file is not a Game Boy Advance ROM."
 msgstr "Ce fichier n'est pas une ROM Game Boy Advance."
 
-#: src/app/platform.cpp:154
+#: src/app/platform.cpp:157
 msgid "That ROM is not a supported dump.\nFound: {0} [{1}] rev {2}\nNeeded: {3} (USA, Europe, Japan, China or the Russian translation), rev 0\nSHA-1 {4}"
 msgstr "Cette ROM n'est pas un dump pris en charge.\nTrouvé : {0} [{1}] rév. {2}\nAttendu : {3} (États-Unis, Europe, Japon, Chine ou traduction russe), rév. 0\nSHA-1 {4}"
 
-#: src/app/platform.cpp:314
+#: src/app/platform.cpp:333
 msgid "There is no shortcut to remove."
 msgstr "Il n'y a pas de raccourci à supprimer."
 
-#: src/app/platform.cpp:315
+#: src/app/platform.cpp:334
 msgid "{0} was not created by MetroZero, so it was left alone."
 msgstr "{0} n'a pas été créé par MetroZero et n'a pas été touché."
 
-#: src/app/platform.cpp:319
+#: src/app/platform.cpp:338
 msgid "Could not move {0} to the Trash."
 msgstr "Impossible de placer {0} dans la corbeille."
 
-#: src/app/platform.cpp:323
+#: src/app/platform.cpp:342
 msgid "Shortcut moved to the Trash."
 msgstr "Raccourci placé dans la corbeille."
 
-#: src/app/platform.cpp:331
+#: src/app/platform.cpp:350
 msgid "Could not find the MetroZero program on disk."
 msgstr "Impossible de trouver le programme MetroZero sur le disque."
 
-#: src/app/platform.cpp:336
+#: src/app/platform.cpp:355
 msgid "Creating shortcuts is not available on this system yet."
 msgstr "La création de raccourcis n'est pas encore disponible sur ce système."
 
-#: src/app/platform.cpp:345
+#: src/app/platform.cpp:364
 msgid "MetroZero itself is already at {0}."
 msgstr "MetroZero se trouve déjà dans {0}."
 
-#: src/app/platform.cpp:354
+#: src/app/platform.cpp:373
 msgid "{0} already exists and was not created by MetroZero. Replace it? (It will be moved to the Trash.)"
 msgstr "{0} existe déjà et n'a pas été créé par MetroZero. Le remplacer ? (Il sera placé dans la corbeille.)"
 
-#: src/app/platform.cpp:359
+#: src/app/platform.cpp:378
 msgid "Could not move the existing {0} to the Trash."
 msgstr "Impossible de placer {0} existant dans la corbeille."
 
-#: src/app/platform.cpp:371
+#: src/app/platform.cpp:390
 msgid "Could not create {0}: {1}"
 msgstr "Impossible de créer {0} : {1}"
 
-#: src/app/platform.cpp:441
+#: src/app/platform.cpp:460
 msgid "Shortcut updated:\n{0}"
 msgstr "Raccourci mis à jour :\n{0}"
 
-#: src/app/platform.cpp:441
+#: src/app/platform.cpp:460
 msgid "Shortcut created:\n{0}"
 msgstr "Raccourci créé :\n{0}"
 
@@ -1823,13 +1823,17 @@ msgstr "Rémanence LCD"
 msgid "GBA games flicker some sprites every other frame on purpose, counting on the slow GBA screen to smooth it out. Blending averages frames to match. LCD ghosting also leaves short trails like the real screen."
 msgstr "Les jeux GBA font clignoter certains sprites une image sur deux exprès, en comptant sur la lenteur de l'écran GBA pour lisser l'effet. La fusion fait la moyenne des images pour l'imiter. La rémanence LCD laisse aussi de courtes traînées, comme le vrai écran."
 
+#: src/options/options_panel.cpp:220
+msgid "Bilinear"
+msgstr "Bilinéaire"
+
 #: src/options/options_panel.cpp:222
 msgid "Smoothing filter"
 msgstr "Filtre de lissage"
 
 #: src/options/options_panel.cpp:227
-msgid "Rounds off the jagged steps on curves and diagonal edges while keeping the picture sharp, for a smoother, painted look. xBRZ keeps more fine detail; HQx is softer. Off shows the original pixels. Turning a filter on turns the screen overlay off, since the two don't work together."
-msgstr "Arrondit les marches en escalier des courbes et des bords en diagonale tout en gardant une image nette, pour un rendu plus lisse, comme peint. xBRZ conserve plus de détails fins ; HQx est plus doux. Désactivé affiche les pixels d'origine. Activer un filtre désactive le filtre d'écran, car les deux ne fonctionnent pas ensemble."
+msgid "Rounds off the jagged steps on curves and diagonal edges while keeping the picture sharp, for a smoother, painted look. xBRZ keeps more fine detail; HQx is softer. Bilinear evenly blurs the pixels for a soft look. Off shows the original pixels. Turning a filter on turns the screen overlay off, since the two don't work together."
+msgstr "Arrondit les marches en escalier des courbes et des bords en diagonale tout en gardant une image nette, pour un rendu plus lisse, comme peint. xBRZ conserve plus de détails fins ; HQx est plus doux. Bilinéaire floute les pixels de façon uniforme pour un rendu doux. Désactivé affiche les pixels d'origine. Activer un filtre désactive le filtre d'écran, car les deux ne fonctionnent pas ensemble."
 
 #: src/options/options_panel.cpp:232
 msgid "Pixel grid"
@@ -2231,55 +2235,55 @@ msgstr "La réponse du serveur de mises à jour ne contenait pas de version."
 msgid "The update server said: {0}"
 msgstr "Le serveur de mises à jour a répondu : {0}"
 
-#: src/update/update_core.cpp:416
+#: src/update/update_core.cpp:415
 msgid "Couldn't open the downloaded update."
 msgstr "Impossible d'ouvrir la mise à jour téléchargée."
 
-#: src/update/update_core.cpp:419
+#: src/update/update_core.cpp:418
 msgid "The downloaded update is not a valid zip file."
 msgstr "La mise à jour téléchargée n'est pas un fichier zip valide."
 
-#: src/update/update_core.cpp:428
+#: src/update/update_core.cpp:427
 msgid "Couldn't create a folder for the update: {0}"
 msgstr "Impossible de créer un dossier pour la mise à jour : {0}"
 
-#: src/update/update_core.cpp:430
+#: src/update/update_core.cpp:429
 msgid "The update's zip file is damaged."
 msgstr "Le fichier zip de la mise à jour est endommagé."
 
-#: src/update/update_core.cpp:439
+#: src/update/update_core.cpp:438
 msgid "The update's zip file uses a format MetroZero doesn't support (zip64)."
 msgstr "Le fichier zip de la mise à jour utilise un format que MetroZero ne gère pas (zip64)."
 
-#: src/update/update_core.cpp:444
+#: src/update/update_core.cpp:443
 msgid "The update contains an unsafe file name: {0}"
 msgstr "La mise à jour contient un nom de fichier dangereux : {0}"
 
-#: src/update/update_core.cpp:453
+#: src/update/update_core.cpp:452
 msgid "The update's zip file is cut short."
 msgstr "Le fichier zip de la mise à jour est incomplet."
 
-#: src/update/update_core.cpp:462
+#: src/update/update_core.cpp:461
 msgid "Couldn't unpack the update."
 msgstr "Impossible de décompresser la mise à jour."
 
-#: src/update/update_core.cpp:470
+#: src/update/update_core.cpp:469
 msgid "Couldn't unpack {0} from the update."
 msgstr "Impossible d'extraire {0} de la mise à jour."
 
-#: src/update/update_core.cpp:472
+#: src/update/update_core.cpp:471
 msgid "This build of MetroZero can't unpack zip updates."
 msgstr "Cette version de MetroZero ne peut pas décompresser les mises à jour zip."
 
-#: src/update/update_core.cpp:475
+#: src/update/update_core.cpp:474
 msgid "The update's zip file uses an unsupported compression method."
 msgstr "Le fichier zip de la mise à jour utilise une compression non prise en charge."
 
-#: src/update/update_core.cpp:477
+#: src/update/update_core.cpp:476
 msgid "The update's zip file is damaged ({0})."
 msgstr "Le fichier zip de la mise à jour est endommagé ({0})."
 
-#: src/update/update_core.cpp:480
+#: src/update/update_core.cpp:479
 msgid "Couldn't write {0}."
 msgstr "Impossible d'écrire {0}."
 
@@ -2439,78 +2443,78 @@ msgstr "Il n'existe pas encore de téléchargement MetroZero pour ce type d'ordi
 msgid "Only the AppImage version of MetroZero updates itself. Update this copy the way you installed it."
 msgstr "Seule la version AppImage de MetroZero se met à jour toute seule. Mettez à jour cette copie comme vous l'avez installée."
 
-#: src/update/updater.cpp:290
+#: src/update/updater.cpp:296
 msgid "Couldn't check for updates right now (GitHub is limiting requests). MetroZero will try again the next time it opens."
 msgstr "Impossible de rechercher les mises à jour pour le moment (GitHub limite les requêtes). MetroZero réessaiera à la prochaine ouverture."
 
-#: src/update/updater.cpp:293
+#: src/update/updater.cpp:299
 msgid "Couldn't check for updates right now (GitHub had a problem). Try again later."
 msgstr "Impossible de rechercher les mises à jour pour le moment (problème chez GitHub). Réessayez plus tard."
 
-#: src/update/updater.cpp:305
+#: src/update/updater.cpp:311
 msgid "Couldn't understand the version number \"{0}\"."
 msgstr "Numéro de version incompréhensible : \"{0}\"."
 
-#: src/update/updater.cpp:332
+#: src/update/updater.cpp:338
 msgid "This release has no download for your computer."
 msgstr "Cette version n'a pas de téléchargement pour votre ordinateur."
 
-#: src/update/updater.cpp:333
+#: src/update/updater.cpp:339
 msgid "This release has no checksum file, so it can't be installed automatically."
 msgstr "Cette version n'a pas de fichier de somme de contrôle : elle ne peut pas être installée automatiquement."
 
-#: src/update/updater.cpp:334
+#: src/update/updater.cpp:340
 msgid "This release's download is hosted somewhere unexpected, so it won't be installed automatically."
 msgstr "Le téléchargement de cette version est hébergé à un endroit inattendu : il ne sera pas installé automatiquement."
 
-#: src/update/updater.cpp:366
+#: src/update/updater.cpp:372
 msgid "Couldn't download the checksums: {0}"
 msgstr "Impossible de télécharger les sommes de contrôle : {0}"
 
-#: src/update/updater.cpp:371
+#: src/update/updater.cpp:377
 msgid "The release's checksum file doesn't list {0}, so it won't be installed."
 msgstr "Le fichier de sommes de contrôle de la version ne mentionne pas {0} : il ne sera pas installé."
 
-#: src/update/updater.cpp:402
+#: src/update/updater.cpp:408
 msgid "The download didn't match the release's SHA-256 checksum, so it was thrown away. Nothing was changed. Try again later."
 msgstr "Le téléchargement ne correspond pas à la somme SHA-256 de la version : il a été supprimé. Rien n'a été modifié. Réessayez plus tard."
 
-#: src/update/updater.cpp:414
+#: src/update/updater.cpp:420
 msgid "Couldn't open the downloaded disk image."
 msgstr "Impossible d'ouvrir l'image disque téléchargée."
 
-#: src/update/updater.cpp:433
+#: src/update/updater.cpp:439
 msgid "The downloaded disk image doesn't contain MetroZero."
 msgstr "L'image disque téléchargée ne contient pas MetroZero."
 
-#: src/update/updater.cpp:438
+#: src/update/updater.cpp:444
 msgid "Couldn't copy the new version next to the current one."
 msgstr "Impossible de copier la nouvelle version à côté de l'actuelle."
 
-#: src/update/updater.cpp:450
+#: src/update/updater.cpp:456
 msgid "The download isn't a Windows program."
 msgstr "Le téléchargement n'est pas un programme Windows."
 
-#: src/update/updater.cpp:464
+#: src/update/updater.cpp:470
 msgid "The download isn't an AppImage."
 msgstr "Le téléchargement n'est pas un AppImage."
 
-#: src/update/updater.cpp:470
+#: src/update/updater.cpp:476
 msgid "Couldn't make the new AppImage executable."
 msgstr "Impossible de rendre le nouvel AppImage exécutable."
 
-#: src/update/updater.cpp:491
+#: src/update/updater.cpp:497
 msgid "The update isn't ready yet."
 msgstr "La mise à jour n'est pas encore prête."
 
-#: src/update/updater.cpp:500
+#: src/update/updater.cpp:506
 msgid "Couldn't move the current version aside: {0}"
 msgstr "Impossible de déplacer la version actuelle : {0}"
 
-#: src/update/updater.cpp:505
+#: src/update/updater.cpp:511
 msgid "Couldn't put the new version in place: {0}"
 msgstr "Impossible de mettre la nouvelle version en place : {0}"
 
-#: src/update/updater.cpp:523
+#: src/update/updater.cpp:529
 msgid "Couldn't replace the AppImage: {0}"
 msgstr "Impossible de remplacer l'AppImage : {0}"
